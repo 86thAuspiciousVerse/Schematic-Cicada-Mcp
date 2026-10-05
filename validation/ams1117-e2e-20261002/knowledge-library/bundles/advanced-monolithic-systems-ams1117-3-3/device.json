@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "advanced-monolithic-systems-ams1117-3-3",
+  "manufacturer": "Advanced Monolithic Systems, Inc.",
+  "family": "AMS1117",
+  "aliases": [
+    "ams1117",
+    "AMS1117-3.3",
+    "AMS1117 3.3V fixed regulator"
+  ],
+  "variants": [
+    {
+      "variant_id": "AMS1117-3.3",
+      "part_number": "AMS1117-3.3",
+      "packages": [
+        "SOT-223"
+      ],
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            1
+          ],
+          "locator": "Manufacturer heading and ORDERING INFORMATION, 3.3V row, SOT-223 column; checked against original page and table images",
+          "block_ids": [
+            "p1b0",
+            "p1b23"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ams1117-original",
+      "document_id": "ams1117",
+      "title": "Advanced Monolithic Systems AMS1117 — 1A LOW DROPOUT VOLTAGE REGULATOR",
+      "revision": null,
+      "variant_ids": [
+        "AMS1117-3.3"
+      ]
+    }
+  ],
+  "coverage": {
+    "scope": "Advanced Monolithic Systems AMS1117-3.3 SOT-223局部器件知识：订购身份、引脚、固定接法依据、输出稳定性、压差、负载适用性和热设计原文；非完整系列知识，不包含具体任务工作点计算。",
+    "reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "gaps": [
+      "原文未发现明确修订号或发布日期，revision保留null。",
+      "订购表确认AMS1117-3.3本身就是SOT-223列的料号；AMS1117CD-3.3对应TO-252，AMS1117CS-3.3对应8L SOIC。未确认额外包装、卷带或采购后缀，不添加猜测后缀。",
+      "SOT-223引脚图未直接标注tab电气功能；TAB IS OUTPUT文字位于TO-252图，不能据此建立已确认的SOT-223 tab映射。",
+      "原文没有独立固定型典型应用图；固定型基本接法由已确认引脚功能、固定型说明和稳定性要求综合推导。",
+      "输入电容容量、类型、ESR和耐压未确认；输出电容ESR数值窗口、容差、耐压及陶瓷或铝电解替代条件未确认。",
+      "第6页仅针对最小工作电流曲线的可调型范围核对，未抽取全部性能或温度曲线；第7页仅阅读SOT-223尺寸图；第8页SOIC尺寸未详细阅读。",
+      "使用方需根据实际输入、负载及散热条件自行计算工作点；本包仅提供原文参数及适用条件。"
+    ]
+  }
+}

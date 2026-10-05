@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-02",
+  "scope": "auxiliary source power evidence and ordinary component/pin annotation dependencies",
+  "binary_version_directory": "tooling/konnect-build-v14/debug",
+  "binary_sha256": "0591A0E5285D4CE4D654B6A9950BED449C6582DCBC337B2DE3092437A2B11919",
+  "topology_module_tests": {"passed": 193, "failed": 0, "ignored": 2},
+  "legacy_v1_golden_snapshot": "62fcde8fcbaf6cbb77ee0abc36d02eacc37a13de593ba803258be5b1a8180df9",
+  "legacy_hash_compatibility_verified": true,
+  "auxiliary_only_snapshot_change_verified": true,
+  "annotation_unit_checks": [
+    "power presence/identity/ordinary-pin attachment watches",
+    "deletion and same-reference replacement do not inherit watch",
+    "same UUID original state restores match",
+    "unknown cannot be captured or rebound; stored baseline remains",
+    "known empty member list is not unknown",
+    "ordinary pin can remain explanation target"
+  ],
+  "independent_static_review": "no blocking findings",
+  "real_stdio_reading": {
+    "result": "passed",
+    "file": "temporary saved warm copy, 12 power symbols, attachment unknown",
+    "live": "current warm, 12 power symbols including 2 PWR_FLAGs",
+    "flags_reviewed": "FLG01 on +5V ordinary pin set; FLG02 on GND ordinary pin set",
+    "evidence_file": "power-evidence-smoke.json",
+    "graph_or_annotation_mutation": false,
+    "ack": false
+  },
+  "context_mcp_regression": "passed over four independent processes and disposable file",
+  "skill_validation": "passed with existing local validation dependencies and UTF-8 mode",
+  "specalign": "valid, project errors/unresolved 0; added proposed DESIGN-POWER-ANNOTATION-EVIDENCE-V1 only",
+  "current_codex_connection_reloaded": true,
+  "current_codex_annotation_baseline": {
+    "evidence_file": "warm-power-annotation-baseline-check.json",
+    "annotation_id": "input-power-assertion-test",
+    "status": "matched",
+    "watched_fields": ["present", "lib_id", "connected_pins"],
+    "original_three_annotations": "unchanged and matched",
+    "ordinary_topology_and_metadata": "unchanged",
+    "acknowledged_sequence": 44
+  },
+  "real_editor_annotation_delete_restore_test": "passed: manual deletion needs_review; original UUID undo restoration matched without rebind",
+  "real_editor_restoration_evidence": "warm-power-annotation-restoration-check.json",
+  "real_editor_deletion_evidence": "warm-power-annotation-deletion-check.json",
+  "limitations": [
+    "current adapter hidden-reference scope, not general power/ERC role classification",
+    "file power attachment unknown",
+    "direct power annotation targets and power-selection reason mapping not implemented",
+    "full native multi-pin power attachment not implemented",
+    "smoke counts and exact flag networks reviewed manually, not automatic oracle",
+    "ordering unit test currently reverses singleton membership"
+  ],
+  "exploration_scope_deviation": {
+    "explorer_performed_unsolicited_live_context_ack": true,
+    "user_informed": true,
+    "main_fresh_read_sequence": 41,
+    "main_checked": "same semantic snapshot, six components/three nets, empty selection, three matched reasons",
+    "main_acknowledged_only_fresh_delivery": "68ff738b-d029-4ede-815a-39954479fcdb"
+  }
+}

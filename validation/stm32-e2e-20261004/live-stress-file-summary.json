@@ -1,0 +1,1267 @@
+{
+  "component_count": 47,
+  "components": [
+    {
+      "footprint": "",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 241.3,
+          "y": 62.230000000000004
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 241.3,
+          "y": 69.85000000000001
+        }
+      ],
+      "reference": "C7",
+      "value": "1u"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 111.76,
+          "y": 134.62
+        }
+      ],
+      "reference": "#PWR19",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Switch:SW_Push",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "1",
+          "net": "GND",
+          "number": "1",
+          "x": 58.42,
+          "y": 105.41
+        },
+        {
+          "name": "2",
+          "net": "NRST",
+          "number": "2",
+          "x": 68.58,
+          "y": 105.41
+        }
+      ],
+      "reference": "SW1",
+      "value": "RESET"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:PWR_FLAG",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "+5V",
+          "number": "1",
+          "x": 35.56,
+          "y": 52.07
+        }
+      ],
+      "reference": "#FLG01",
+      "value": "PWR_FLAG"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:+5V",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "+5V",
+          "number": "1",
+          "x": 53.34,
+          "y": 45.72
+        }
+      ],
+      "reference": "#PWR04",
+      "value": "+5V"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "OSC_IN",
+          "number": "1",
+          "x": 54.61,
+          "y": 168.91
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 54.61,
+          "y": 176.53
+        }
+      ],
+      "reference": "C11",
+      "value": "22p (provisional)"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "NRST",
+          "number": "1",
+          "x": 99.06,
+          "y": 106.67999999999999
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 99.06,
+          "y": 114.3
+        }
+      ],
+      "reference": "C10",
+      "value": "100n"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 60.96,
+          "y": 53.34
+        }
+      ],
+      "reference": "#PWR06",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 86.36,
+          "y": 59.69
+        }
+      ],
+      "reference": "#PWR08",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 58.42,
+          "y": 105.41
+        }
+      ],
+      "reference": "#PWR18",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 99.06,
+          "y": 114.3
+        }
+      ],
+      "reference": "#PWR17",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Device:C_Polarized",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 86.36,
+          "y": 52.07
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 86.36,
+          "y": 59.690000000000005
+        }
+      ],
+      "reference": "C2",
+      "value": "22u/10V tantalum"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 77.47,
+          "y": 176.53
+        }
+      ],
+      "reference": "#PWR22",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Connector_Generic:Conn_01x02",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "Pin_1",
+          "net": "+5V",
+          "number": "1",
+          "x": 25.4,
+          "y": 45.72
+        },
+        {
+          "name": "Pin_2",
+          "net": "GND",
+          "number": "2",
+          "x": 25.4,
+          "y": 43.18
+        }
+      ],
+      "reference": "J1",
+      "value": "5V INPUT"
+    },
+    {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "lib_id": "Device:R",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "BOOT0",
+          "number": "1",
+          "x": 111.76,
+          "y": 127
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 111.76,
+          "y": 134.62
+        }
+      ],
+      "reference": "R1",
+      "value": "10k"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 25.4,
+          "y": 43.18
+        }
+      ],
+      "reference": "#PWR10",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:+3V3",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 160.02,
+          "y": 59.69
+        }
+      ],
+      "reference": "#PWR02",
+      "value": "+3V3"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:+3V3",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 220.98,
+          "y": 100.33
+        }
+      ],
+      "reference": "#PWR23",
+      "value": "+3V3"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:+3V3",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 195.58,
+          "y": 62.23
+        }
+      ],
+      "reference": "#PWR15",
+      "value": "+3V3"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:+3V3",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 195.58,
+          "y": 31.75
+        }
+      ],
+      "reference": "#PWR11",
+      "value": "+3V3"
+    },
+    {
+      "footprint": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+      "lib_id": "MCU_ST_STM32F1:STM32F103C8Tx",
+      "pin_count": 48,
+      "pins": [
+        {
+          "name": "VBAT",
+          "net": "+3V3",
+          "number": "1",
+          "x": 154.94,
+          "y": 59.69
+        },
+        {
+          "name": "PC13",
+          "net": "~",
+          "number": "2",
+          "x": 142.24,
+          "y": 85.09
+        },
+        {
+          "name": "PC14",
+          "net": "~",
+          "number": "3",
+          "x": 142.24,
+          "y": 87.63
+        },
+        {
+          "name": "PC15",
+          "net": "~",
+          "number": "4",
+          "x": 142.24,
+          "y": 90.17
+        },
+        {
+          "name": "PD0",
+          "net": "OSC_IN",
+          "number": "5",
+          "x": 142.24,
+          "y": 77.47
+        },
+        {
+          "name": "PD1",
+          "net": "OSC_OUT",
+          "number": "6",
+          "x": 142.24,
+          "y": 80.00999999999999
+        },
+        {
+          "name": "NRST",
+          "net": "NRST",
+          "number": "7",
+          "x": 142.24,
+          "y": 67.31
+        },
+        {
+          "name": "VSSA",
+          "net": "GND",
+          "number": "8",
+          "x": 162.56,
+          "y": 140.97
+        },
+        {
+          "name": "VDDA",
+          "net": "+3V3",
+          "number": "9",
+          "x": 165.10000000000002,
+          "y": 59.69
+        },
+        {
+          "name": "PA0",
+          "net": "~",
+          "number": "10",
+          "x": 177.8,
+          "y": 67.31
+        },
+        {
+          "name": "PA1",
+          "net": "~",
+          "number": "11",
+          "x": 177.8,
+          "y": 69.85
+        },
+        {
+          "name": "PA2",
+          "net": "~",
+          "number": "12",
+          "x": 177.8,
+          "y": 72.39
+        },
+        {
+          "name": "PA3",
+          "net": "~",
+          "number": "13",
+          "x": 177.8,
+          "y": 74.93
+        },
+        {
+          "name": "PA4",
+          "net": "~",
+          "number": "14",
+          "x": 177.8,
+          "y": 77.47
+        },
+        {
+          "name": "PA5",
+          "net": "~",
+          "number": "15",
+          "x": 177.8,
+          "y": 80.00999999999999
+        },
+        {
+          "name": "PA6",
+          "net": "~",
+          "number": "16",
+          "x": 177.8,
+          "y": 82.55
+        },
+        {
+          "name": "PA7",
+          "net": "~",
+          "number": "17",
+          "x": 177.8,
+          "y": 85.09
+        },
+        {
+          "name": "PB0",
+          "net": "~",
+          "number": "18",
+          "x": 142.24,
+          "y": 95.25
+        },
+        {
+          "name": "PB1",
+          "net": "~",
+          "number": "19",
+          "x": 142.24,
+          "y": 97.78999999999999
+        },
+        {
+          "name": "PB2",
+          "net": "BOOT1",
+          "number": "20",
+          "x": 142.24,
+          "y": 100.33
+        },
+        {
+          "name": "PB10",
+          "net": "~",
+          "number": "21",
+          "x": 142.24,
+          "y": 120.65
+        },
+        {
+          "name": "PB11",
+          "net": "~",
+          "number": "22",
+          "x": 142.24,
+          "y": 123.19
+        },
+        {
+          "name": "VSS",
+          "net": "GND",
+          "number": "23",
+          "x": 160.02,
+          "y": 140.97
+        },
+        {
+          "name": "VDD",
+          "net": "+3V3",
+          "number": "24",
+          "x": 157.48000000000002,
+          "y": 59.69
+        },
+        {
+          "name": "PB12",
+          "net": "~",
+          "number": "25",
+          "x": 142.24,
+          "y": 125.72999999999999
+        },
+        {
+          "name": "PB13",
+          "net": "~",
+          "number": "26",
+          "x": 142.24,
+          "y": 128.27
+        },
+        {
+          "name": "PB14",
+          "net": "~",
+          "number": "27",
+          "x": 142.24,
+          "y": 130.81
+        },
+        {
+          "name": "PB15",
+          "net": "~",
+          "number": "28",
+          "x": 142.24,
+          "y": 133.35
+        },
+        {
+          "name": "PA8",
+          "net": "~",
+          "number": "29",
+          "x": 177.8,
+          "y": 87.63
+        },
+        {
+          "name": "PA9",
+          "net": "~",
+          "number": "30",
+          "x": 177.8,
+          "y": 90.17
+        },
+        {
+          "name": "PA10",
+          "net": "~",
+          "number": "31",
+          "x": 177.8,
+          "y": 92.71
+        },
+        {
+          "name": "PA11",
+          "net": "~",
+          "number": "32",
+          "x": 177.8,
+          "y": 95.25
+        },
+        {
+          "name": "PA12",
+          "net": "~",
+          "number": "33",
+          "x": 177.8,
+          "y": 97.78999999999999
+        },
+        {
+          "name": "PA13",
+          "net": "SWDIO",
+          "number": "34",
+          "x": 177.8,
+          "y": 100.33
+        },
+        {
+          "name": "VSS",
+          "net": "GND",
+          "number": "35",
+          "x": 160.02,
+          "y": 140.97
+        },
+        {
+          "name": "VDD",
+          "net": "+3V3",
+          "number": "36",
+          "x": 160.02,
+          "y": 59.69
+        },
+        {
+          "name": "PA14",
+          "net": "SWCLK",
+          "number": "37",
+          "x": 177.8,
+          "y": 102.87
+        },
+        {
+          "name": "PA15",
+          "net": "~",
+          "number": "38",
+          "x": 177.8,
+          "y": 105.41
+        },
+        {
+          "name": "PB3",
+          "net": "~",
+          "number": "39",
+          "x": 142.24,
+          "y": 102.87
+        },
+        {
+          "name": "PB4",
+          "net": "~",
+          "number": "40",
+          "x": 142.24,
+          "y": 105.41
+        },
+        {
+          "name": "PB5",
+          "net": "~",
+          "number": "41",
+          "x": 142.24,
+          "y": 107.95
+        },
+        {
+          "name": "PB6",
+          "net": "~",
+          "number": "42",
+          "x": 142.24,
+          "y": 110.49
+        },
+        {
+          "name": "PB7",
+          "net": "~",
+          "number": "43",
+          "x": 142.24,
+          "y": 113.03
+        },
+        {
+          "name": "BOOT0",
+          "net": "BOOT0",
+          "number": "44",
+          "x": 142.24,
+          "y": 72.39
+        },
+        {
+          "name": "PB8",
+          "net": "~",
+          "number": "45",
+          "x": 142.24,
+          "y": 115.57
+        },
+        {
+          "name": "PB9",
+          "net": "~",
+          "number": "46",
+          "x": 142.24,
+          "y": 118.11
+        },
+        {
+          "name": "VSS",
+          "net": "GND",
+          "number": "47",
+          "x": 160.02,
+          "y": 140.97
+        },
+        {
+          "name": "VDD",
+          "net": "+3V3",
+          "number": "48",
+          "x": 162.56,
+          "y": 59.69
+        }
+      ],
+      "reference": "U1",
+      "value": "STM32F103C8T6"
+    },
+    {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 226.06,
+          "y": 31.750000000000004
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 226.06,
+          "y": 39.370000000000005
+        }
+      ],
+      "reference": "C5",
+      "value": "100n"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 195.58,
+          "y": 62.230000000000004
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 195.58,
+          "y": 69.85000000000001
+        }
+      ],
+      "reference": "C9",
+      "value": "100n"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 35.56,
+          "y": 59.69
+        }
+      ],
+      "reference": "#PWR07",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 160.02,
+          "y": 140.97
+        }
+      ],
+      "reference": "#PWR01",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Device:Crystal",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "1",
+          "net": "OSC_IN",
+          "number": "1",
+          "x": 62.230000000000004,
+          "y": 160.02
+        },
+        {
+          "name": "2",
+          "net": "~",
+          "number": "2",
+          "x": 69.85000000000001,
+          "y": 160.02
+        }
+      ],
+      "reference": "Y1",
+      "value": "8MHz (part TBD)"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 220.98,
+          "y": 107.95
+        }
+      ],
+      "reference": "#PWR24",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:+3V3",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 241.3,
+          "y": 62.23
+        }
+      ],
+      "reference": "#PWR13",
+      "value": "+3V3"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "+5V",
+          "number": "1",
+          "x": 35.56,
+          "y": 52.07
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 35.56,
+          "y": 59.690000000000005
+        }
+      ],
+      "reference": "C1",
+      "value": "10u/10V X7R"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:+3V3",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 68.58,
+          "y": 45.72
+        }
+      ],
+      "reference": "#PWR05",
+      "value": "+3V3"
+    },
+    {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "lib_id": "Device:R",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "BOOT1",
+          "number": "1",
+          "x": 127,
+          "y": 127
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 127,
+          "y": 134.62
+        }
+      ],
+      "reference": "R2",
+      "value": "10k"
+    },
+    {
+      "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+      "lib_id": "Regulator_Linear:AMS1117-3.3",
+      "pin_count": 3,
+      "pins": [
+        {
+          "name": "GND",
+          "net": "GND",
+          "number": "1",
+          "x": 60.96,
+          "y": 53.339999999999996
+        },
+        {
+          "name": "VO",
+          "net": "+3V3",
+          "number": "2",
+          "x": 68.58,
+          "y": 45.72
+        },
+        {
+          "name": "VI",
+          "net": "+5V",
+          "number": "3",
+          "x": 53.34,
+          "y": 45.72
+        }
+      ],
+      "reference": "U2",
+      "value": "AMS1117-3.3"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 256.54,
+          "y": 62.230000000000004
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 256.54,
+          "y": 69.85000000000001
+        }
+      ],
+      "reference": "C8",
+      "value": "10n"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 195.58,
+          "y": 39.37
+        }
+      ],
+      "reference": "#PWR12",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:+5V",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "+5V",
+          "number": "1",
+          "x": 25.4,
+          "y": 45.72
+        }
+      ],
+      "reference": "#PWR09",
+      "value": "+5V"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 54.61,
+          "y": 176.53
+        }
+      ],
+      "reference": "#PWR21",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:PWR_FLAG",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 210.82,
+          "y": 39.37
+        }
+      ],
+      "reference": "#FLG02",
+      "value": "PWR_FLAG"
+    },
+    {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 195.58,
+          "y": 31.750000000000004
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 195.58,
+          "y": 39.370000000000005
+        }
+      ],
+      "reference": "C3",
+      "value": "100n"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Connector_Generic:Conn_01x05",
+      "pin_count": 5,
+      "pins": [
+        {
+          "name": "Pin_1",
+          "net": "+3V3",
+          "number": "1",
+          "x": 220.98,
+          "y": 100.33
+        },
+        {
+          "name": "Pin_2",
+          "net": "SWDIO",
+          "number": "2",
+          "x": 220.98,
+          "y": 102.86999999999999
+        },
+        {
+          "name": "Pin_3",
+          "net": "SWCLK",
+          "number": "3",
+          "x": 220.98,
+          "y": 105.41
+        },
+        {
+          "name": "Pin_4",
+          "net": "GND",
+          "number": "4",
+          "x": 220.98,
+          "y": 107.95
+        },
+        {
+          "name": "Pin_5",
+          "net": "NRST",
+          "number": "5",
+          "x": 220.98,
+          "y": 110.49
+        }
+      ],
+      "reference": "J2",
+      "value": "SWD VTREF/IO/CLK/GND/NRST"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "~",
+          "number": "1",
+          "x": 77.47,
+          "y": 168.91
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 77.47,
+          "y": 176.53
+        }
+      ],
+      "reference": "C12",
+      "value": "22p (provisional)"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 127,
+          "y": 134.62
+        }
+      ],
+      "reference": "#PWR20",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 241.3,
+          "y": 69.85
+        }
+      ],
+      "reference": "#PWR14",
+      "value": "GND"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 162.56,
+          "y": 140.97
+        }
+      ],
+      "reference": "#PWR03",
+      "value": "GND"
+    },
+    {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 210.82,
+          "y": 31.750000000000004
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 210.82,
+          "y": 39.370000000000005
+        }
+      ],
+      "reference": "C4",
+      "value": "100n"
+    },
+    {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "lib_id": "Device:R",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "~",
+          "number": "1",
+          "x": 95.25,
+          "y": 160.02
+        },
+        {
+          "name": "",
+          "net": "OSC_OUT",
+          "number": "2",
+          "x": 102.87,
+          "y": 160.02
+        }
+      ],
+      "reference": "R3",
+      "value": "0R (provisional)"
+    },
+    {
+      "footprint": "",
+      "lib_id": "Device:C",
+      "pin_count": 2,
+      "pins": [
+        {
+          "name": "",
+          "net": "+3V3",
+          "number": "1",
+          "x": 241.3,
+          "y": 31.750000000000004
+        },
+        {
+          "name": "",
+          "net": "GND",
+          "number": "2",
+          "x": 241.3,
+          "y": 39.370000000000005
+        }
+      ],
+      "reference": "C6",
+      "value": "4.7u"
+    },
+    {
+      "footprint": "",
+      "lib_id": "power:GND",
+      "pin_count": 1,
+      "pins": [
+        {
+          "name": "",
+          "net": "GND",
+          "number": "1",
+          "x": 195.58,
+          "y": 69.85
+        }
+      ],
+      "reference": "#PWR16",
+      "value": "GND"
+    }
+  ],
+  "net_count": 10,
+  "nets": [
+    "+3V3",
+    "+5V",
+    "BOOT0",
+    "BOOT1",
+    "GND",
+    "NRST",
+    "OSC_IN",
+    "OSC_OUT",
+    "SWCLK",
+    "SWDIO"
+  ]
+}

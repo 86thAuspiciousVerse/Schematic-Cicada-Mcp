@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "stm32f103c8t6",
+  "group_id": "hse",
+  "title": "外部HSE晶体与负载网络",
+  "summary": "确认4至16 MHz晶体模式、实际外围端点、负载电容选值条件及启动典型值边界。",
+  "related_groups": ["identity-pins", "power"],
+  "gaps": [
+    "未选定晶体；不能默认CL1=CL2=22 pF或REXT=0 Ω。",
+    "晶体ESR、负载电容、允许驱动功率、精度和板级寄生需晶体资料及AN2867进一步核对。",
+    "未抽取外部有源时钟旁路模式；本组仅针对晶体/陶瓷谐振器。"
+  ],
+  "facts": [
+    {
+      "id": "reset-hsi",
+      "statement": "复位后的默认CPU时钟为内部8 MHz RC振荡器。",
+      "conditions": "HSE需按固件配置使用；不能假定上电后自动使用外部晶体。",
+      "classification": "descriptive",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [15], "locator": "2.3.7", "block_ids": ["p15b4"]}]
+    },
+    {
+      "id": "hse-frequency",
+      "statement": "HSE晶体/陶瓷谐振器频率范围为4至16 MHz，表列典型值8 MHz。",
+      "conditions": "Table 22；除另有说明外由特性评估得到，不在生产中测试。",
+      "quantity": {"unit": "MHz", "min": 4, "typ": 8, "max": 16},
+      "classification": "electrical_characteristic",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [52], "locator": "HSE晶体段及Table 22注1、2", "block_ids": ["p52b2", "p52b3"]}]
+    },
+    {
+      "id": "hse-startup",
+      "statement": "HSE启动时间表列典型值为2 ms，不是保证最大启动时间。",
+      "conditions": "VDD稳定；从软件使能到标准8 MHz晶体稳定振荡的测量，随晶体厂商显著变化；特性评估值。",
+      "quantity": {"unit": "ms", "typ": 2},
+      "classification": "electrical_characteristic",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [52], "locator": "Table 22 tSU(HSE)及注4，原页已核对", "block_ids": ["p52b3", "p52b4"]}]
+    },
+    {
+      "id": "hse-gm",
+      "statement": "HSE振荡器启动跨导最小值为25 mA/V。",
+      "conditions": "Table 22 Startup条件；特性评估，不在生产中测试。",
+      "quantity": {"unit": "mA/V", "min": 25},
+      "classification": "electrical_characteristic",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [52], "locator": "Table 22 gm行", "block_ids": ["p52b3"]}]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "hse-placement",
+      "statement": "谐振器和负载电容应尽可能靠近振荡器引脚，以减小输出失真和启动稳定时间。",
+      "conditions": "HSE晶体/陶瓷谐振器模式。",
+      "strength": "recommended",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [52], "locator": "HSE晶体正文", "block_ids": ["p52b2"]}]
+    },
+    {
+      "id": "hse-cap-sizing",
+      "statement": "CL1、CL2推荐使用适于高频的优质陶瓷电容，原文给出典型5至25 pF范围，通常两者相等；必须按晶体负载要求并计入MCU引脚和PCB寄生选值。",
+      "conditions": "晶体负载包含CL1、CL2的串联组合及寄生；原文10 pF仅作为引脚与板级合并寄生的粗略估计，不是保证参数；参考AN2867。",
+      "strength": "recommended",
+      "classification": "typical_application",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [53], "locator": "Figure 24前正文，原PDF页已读", "block_ids": ["p53b0"]}]
+    }
+  ],
+  "application_notes": [
+    {
+      "id": "hse-endpoints",
+      "statement": "Figure 24的8 MHz示例中，晶体一端接OSC_IN节点，另一端经REXT接OSC_OUT；CL1接OSC_IN侧晶体节点到地，CL2接REXT之前的晶体另一端到地。RF画在芯片内部跨OSC_IN/OSC_OUT。REXT取值依晶体特性确定。",
+      "conditions": "实际读图及原页脚注；图还示意可集成电容的谐振器。LQFP48 OSC_IN/OSC_OUT分别为5、6脚；此示例不证明任意晶体可省略REXT。",
+      "classification": "typical_application",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [
+        {"source_id": "ds5319-rev18", "pages": [53], "locator": "Figure 24及注1，实际裁剪图和原页已读", "block_ids": ["p53b1"]},
+        {"source_id": "ds5319-rev18", "pages": [28], "locator": "Table 5 OSC_IN/OSC_OUT行", "block_ids": ["p28b0"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "result": "passed",
+  "observations": {
+    "file": {
+      "symbols": [
+        {
+          "uuid": "0168ebb0-b0f0-4aec-b012-62ab9aaa332b",
+          "unit": 1,
+          "reference": "#FLG01",
+          "lib_id": "power:PWR_FLAG",
+          "value": "PWR_FLAG",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "051a74cb-27d5-4f00-bcf0-d661ae8b5ede",
+          "unit": 1,
+          "reference": "#PWR03",
+          "lib_id": "power:+3V3",
+          "value": "+3V3",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "263967d0-32aa-4ea7-9011-71a208287343",
+          "unit": 1,
+          "reference": "#PWR08",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "538c0755-66c7-4171-bc80-efafa1bab2fb",
+          "unit": 1,
+          "reference": "#PWR04",
+          "lib_id": "power:+3V3",
+          "value": "+3V3",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "8610949d-1bf1-4f0b-ba8a-51f53566da95",
+          "unit": 1,
+          "reference": "#PWR09",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "9cb5ed1b-860a-47ba-8aea-0f562ee28119",
+          "unit": 1,
+          "reference": "#PWR07",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "b1fe030e-784a-46e8-87dd-0803c8fe85d4",
+          "unit": 1,
+          "reference": "#FLG02",
+          "lib_id": "power:PWR_FLAG",
+          "value": "PWR_FLAG",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "b68c8698-016e-47ed-bcd2-d6cf7de6ce69",
+          "unit": 1,
+          "reference": "#PWR05",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "d797283b-14d5-4d79-9856-62ba294d3feb",
+          "unit": 1,
+          "reference": "#PWR06",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "e0b938cf-9373-4d9b-a41c-9e9b8e43894c",
+          "unit": 1,
+          "reference": "#PWR02",
+          "lib_id": "power:+5V",
+          "value": "+5V",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "e8eb5a4f-d910-4568-9361-57c72b0a8d9d",
+          "unit": 1,
+          "reference": "#PWR10",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": null
+        },
+        {
+          "uuid": "f5dc012f-3997-43e6-93c2-38da72020d55",
+          "unit": 1,
+          "reference": "#PWR01",
+          "lib_id": "power:+5V",
+          "value": "+5V",
+          "footprint": "",
+          "connected_pins": null
+        }
+      ],
+      "attachment": "unknown",
+      "source_unchanged": true
+    },
+    "live": {
+      "components": 6,
+      "nets": 3,
+      "symbols": [
+        {
+          "uuid": "0168ebb0-b0f0-4aec-b012-62ab9aaa332b",
+          "unit": 1,
+          "reference": "#FLG01",
+          "lib_id": "power:PWR_FLAG",
+          "value": "PWR_FLAG",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "3"
+            },
+            {
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1,
+              "number": "1"
+            }
+          ]
+        },
+        {
+          "uuid": "051a74cb-27d5-4f00-bcf0-d661ae8b5ede",
+          "unit": 1,
+          "reference": "#PWR03",
+          "lib_id": "power:+3V3",
+          "value": "+3V3",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "2"
+            }
+          ]
+        },
+        {
+          "uuid": "263967d0-32aa-4ea7-9011-71a208287343",
+          "unit": 1,
+          "reference": "#PWR08",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1,
+              "number": "2"
+            }
+          ]
+        },
+        {
+          "uuid": "538c0755-66c7-4171-bc80-efafa1bab2fb",
+          "unit": 1,
+          "reference": "#PWR04",
+          "lib_id": "power:+3V3",
+          "value": "+3V3",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "2"
+            }
+          ]
+        },
+        {
+          "uuid": "8610949d-1bf1-4f0b-ba8a-51f53566da95",
+          "unit": 1,
+          "reference": "#PWR09",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1,
+              "number": "2"
+            }
+          ]
+        },
+        {
+          "uuid": "9cb5ed1b-860a-47ba-8aea-0f562ee28119",
+          "unit": 1,
+          "reference": "#PWR07",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1,
+              "number": "2"
+            }
+          ]
+        },
+        {
+          "uuid": "b1fe030e-784a-46e8-87dd-0803c8fe85d4",
+          "unit": 1,
+          "reference": "#FLG02",
+          "lib_id": "power:PWR_FLAG",
+          "value": "PWR_FLAG",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1,
+              "number": "2"
+            }
+          ]
+        },
+        {
+          "uuid": "b68c8698-016e-47ed-bcd2-d6cf7de6ce69",
+          "unit": 1,
+          "reference": "#PWR05",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1,
+              "number": "2"
+            }
+          ]
+        },
+        {
+          "uuid": "d797283b-14d5-4d79-9856-62ba294d3feb",
+          "unit": 1,
+          "reference": "#PWR06",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1,
+              "number": "2"
+            }
+          ]
+        },
+        {
+          "uuid": "e0b938cf-9373-4d9b-a41c-9e9b8e43894c",
+          "unit": 1,
+          "reference": "#PWR02",
+          "lib_id": "power:+5V",
+          "value": "+5V",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "3"
+            },
+            {
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1,
+              "number": "1"
+            }
+          ]
+        },
+        {
+          "uuid": "e8eb5a4f-d910-4568-9361-57c72b0a8d9d",
+          "unit": 1,
+          "reference": "#PWR10",
+          "lib_id": "power:GND",
+          "value": "GND",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1,
+              "number": "2"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1,
+              "number": "2"
+            }
+          ]
+        },
+        {
+          "uuid": "f5dc012f-3997-43e6-93c2-38da72020d55",
+          "unit": 1,
+          "reference": "#PWR01",
+          "lib_id": "power:+5V",
+          "value": "+5V",
+          "footprint": "",
+          "connected_pins": [
+            {
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1,
+              "number": "1"
+            },
+            {
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1,
+              "number": "3"
+            },
+            {
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1,
+              "number": "1"
+            }
+          ]
+        }
+      ],
+      "source_file_unchanged": true
+    }
+  },
+  "no_ack_or_annotation_mutation": true
+}

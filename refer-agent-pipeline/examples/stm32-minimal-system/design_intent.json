@@ -1,0 +1,269 @@
+{
+  "schema_version": "0.4",
+  "request_id": "headless-run12-stm32f103-minimal-single-sheet",
+  "user_request_summary": {
+    "text": "Single-sheet STM32F103C8T6 minimal-system schematic. Power section MUST chain USB 5V -> AMS1117-3.3 -> +3V3 regulator with input and output decoupling capacitors. The rest follows minimal-system conventions: MCU decoupling, reset, BOOT configuration, HSE crystal oscillator. Headless run: agent must decide all defaults (package, crystal frequency, capacitor values, optional LED/debug header) using the most conservative, conventional values and record the reasoning.",
+    "language": "en"
+  },
+  "requirement_decomposition": {
+    "explicit": [
+      "Single-sheet STM32F103C8T6 minimal-system schematic",
+      "Power section MUST be a USB 5V -> AMS1117-3.3 -> +3V3 voltage regulator chain",
+      "Regulator MUST have both input and output decoupling capacitors",
+      "MCU decoupling (per-VDD bypass + bulk rail capacitance)",
+      "Reset circuit (NRST pull-up + filter cap)",
+      "BOOT configuration (BOOT0 pulled to boot-from-Flash)",
+      "HSE crystal oscillator (external high-speed clock)",
+      "Headless: decide all remaining defaults conservatively and record them"
+    ],
+    "inferred": [
+      "USB 5V is the sole system input; AMS1117-3.3 drops it to a +3V3 rail that feeds the whole MCU",
+      "Conventional per-VDD 100nF decoupling plus a bulk rail capacitor (>=10uF) at power entry",
+      "VDDA/VSSA analog supply filtering (1uF + 10nF) for stable ADC/analog reference",
+      "Conservative crystal default: 8MHz HSE because it PLLs cleanly to 72MHz max for this part",
+      "BOOT0 pulled to 0 (boot from main Flash, the production default); BOOT1 left as its non-selected state",
+      "Power-on indicator LED with series resistor added as a conventional, harmless diagnostic aid",
+      "4-pin SWD (Serial Wire Debug) header added as the conventional programming/debug interface (2-wire, minimal pin cost)"
+    ],
+    "unresolved": [
+      {
+        "id": "UQ-01",
+        "question": "Exact HSE crystal load capacitor value is normally chosen from the crystal's stated load capacitance (CL) plus board stray capacitance (~2-7pF). For an 8MHz crystal with CL=20pF, two 20pF caps are conventional; some boards use 22pF. The landscape defaults to 2x20pF NPO/C0G and leaves the final value to the component/placement lanes.",
+        "affects": ["FB-07 HSE crystal oscillator block parameters"],
+        "blocking": false
+      },
+      {
+        "id": "UQ-02",
+        "question": "The AMS1117 datasheet recommends a 22uF tantalum output capacitor for stability under all conditions, while common hobby/prototype practice uses 10uF. The landscape defaults the requested 10uF + 100nF for the 3.3V rail; if a more conservative stability margin is desired the bulk output cap could be raised to 22uF.",
+        "affects": ["FB-03 regulator output decoupling block parameters"],
+        "blocking": false
+      },
+      {
+        "id": "UQ-03",
+        "question": "Whether a 1Mohm feedback resistor across the HSE crystal is required depends on the exact crystal part and MCU oscillator amplifier; many minimal designs omit it. It is treated as optional and not locked into the required network.",
+        "affects": ["FB-07 HSE crystal oscillator block parameters"],
+        "blocking": false
+      }
+    ]
+  },
+  "functional_blocks": [
+    {
+      "id": "FB-01",
+      "type": "power_regulator_chain",
+      "purpose": "Regulate USB 5V down to a clean +3V3 rail using a fixed 3.3V low-dropout linear regulator (AMS1117-3.3) to power the entire MCU system.",
+      "activation_state": "enabled",
+      "binding_strength": "user_required",
+      "parameters": [
+        { "name": "input_supply", "value": "VIN_5V = USB 5V", "binding_strength": "user_required", "source_kind": "user_request" },
+        { "name": "output_rail", "value": "+3V3 = 3.3V fixed", "binding_strength": "user_required", "source_kind": "user_request" },
+        { "name": "regulator_topology", "value": "fixed LDO, AMS1117-3.3, output tied to load", "binding_strength": "user_required", "source_kind": "user_request" }
+      ],
+      "target_part_refs": ["part_ams1117_3v3"]
+    },
+    {
+      "id": "FB-02",
+      "type": "regulator_input_decoupling",
+      "purpose": "Decouple the AMS1117-3.3 input (USB 5V) with bulk + high-frequency capacitors placed close to the VIN pin to damp line transients and supply the regulator input.",
+      "activation_state": "enabled",
+      "binding_strength": "user_required",
+      "parameters": [
+        { "name": "input_bulk_cap", "value": "10uF electrolytic/ceramic near VIN", "binding_strength": "default", "source_kind": "engineering_practice" },
+        { "name": "input_hf_cap", "value": "100nF ceramic near VIN", "binding_strength": "default", "source_kind": "engineering_practice" }
+      ],
+      "target_part_refs": ["part_ams1117_3v3"]
+    },
+    {
+      "id": "FB-03",
+      "type": "regulator_output_decoupling",
+      "purpose": "Decouple the +3V3 regulator output with bulk + high-frequency capacitors to stabilize the LDO loop and present a low-impedance rail to the MCU.",
+      "activation_state": "enabled",
+      "binding_strength": "user_required",
+      "parameters": [
+        { "name": "output_bulk_cap", "value": "10uF at VOUT", "binding_strength": "default", "source_kind": "engineering_practice" },
+        { "name": "output_hf_cap", "value": "100nF ceramic at VOUT", "binding_strength": "default", "source_kind": "engineering_practice" }
+      ],
+      "target_part_refs": ["part_ams1117_3v3"]
+    },
+    {
+      "id": "FB-04",
+      "type": "mcu_power_decoupling",
+      "purpose": "Provide one 100nF bypass per digital VDD/VBAT pin, a bulk rail capacitor at board power entry, and VDDA/VSSA analog filtering so the STM32 is stably powered.",
+      "activation_state": "enabled",
+      "binding_strength": "default",
+      "parameters": [
+        { "name": "per_vdd_bypass", "value": "100nF ceramic per VDD/VBAT pin, as close as possible", "binding_strength": "default", "source_kind": "engineering_practice" },
+        { "name": "bulk_rail_cap", "value": ">=10uF bulk at +3V3 entry near MCU", "binding_strength": "default", "source_kind": "engineering_practice" },
+        { "name": "vdd_analog_filter", "value": "1uF + 10nF on VDDA/VSSA (ADC analog supply)", "binding_strength": "default", "source_kind": "engineering_practice" }
+      ],
+      "target_part_refs": ["part_stm32f103"]
+    },
+    {
+      "id": "FB-05",
+      "type": "reset_circuit",
+      "purpose": "Give a reliable power-on reset and an optional manual reset by weakly pulling NRST high and filtering it, leveraging the MCU's internal reset pull-up.",
+      "activation_state": "enabled",
+      "binding_strength": "default",
+      "parameters": [
+        { "name": "nrst_pullup", "value": "R_PU_RST = 10kOhm to +3V3", "binding_strength": "default", "source_kind": "engineering_practice" },
+        { "name": "nrst_filter_cap", "value": "100nF from NRST to GND", "binding_strength": "default", "source_kind": "engineering_practice" },
+        { "name": "reset_button", "value": "optional momentary normally-open push button across NRST to GND", "binding_strength": "default", "source_kind": "engineering_practice" }
+      ],
+      "target_part_refs": ["part_stm32f103"]
+    },
+    {
+      "id": "FB-06",
+      "type": "boot_configuration",
+      "purpose": "Configure the boot mode so the MCU boots from the main embedded Flash on power-up, with an optional method to enter system-memory boot for firmware loading.",
+      "activation_state": "enabled",
+      "binding_strength": "default",
+      "parameters": [
+        { "name": "boot0_pulldown", "value": "R_BOOT0 = 10kOhm from BOOT0 to GND (selects boot-from-Flash)", "binding_strength": "default", "source_kind": "engineering_practice" },
+        { "name": "boot1_handling", "value": "BOOT1 unused/left floating or tied low (Flash boot ignores it)", "binding_strength": "default", "source_kind": "engineering_practice" }
+      ],
+      "target_part_refs": ["part_stm32f103"]
+    },
+    {
+      "id": "FB-07",
+      "type": "hse_crystal_oscillator",
+      "purpose": "Provide the 8MHz high-speed external crystal reference that the PLL multiplies to the 72MHz system clock, with two load capacitors to the crystal's CL.",
+      "activation_state": "enabled",
+      "binding_strength": "default",
+      "parameters": [
+        { "name": "crystal_frequency", "value": "8 MHz HSE crystal", "binding_strength": "default", "source_kind": "engineering_practice" },
+        { "name": "load_caps", "value": "2x20pF NPO/C0G, one from each crystal terminal to GND", "binding_strength": "default", "source_kind": "engineering_practice" },
+        { "name": "feedback_resistor_optional", "value": "R_HSE = 1MOhm across crystal (optional)", "binding_strength": "default", "source_kind": "engineering_practice" }
+      ],
+      "target_part_refs": ["part_stm32f103"]
+    },
+    {
+      "id": "FB-08",
+      "type": "power_indicator_led",
+      "purpose": "Indicate that the +3V3 rail is present with a conventional power-on LED and a series current-limiting resistor.",
+      "activation_state": "enabled",
+      "binding_strength": "default",
+      "parameters": [
+        { "name": "series_resistor", "value": "1kOhm series (approx 2.3-3mA at 3.3V) from +3V3 to LED", "binding_strength": "default", "source_kind": "engineering_practice" }
+      ],
+      "target_part_refs": []
+    },
+    {
+      "id": "FB-09",
+      "type": "swd_debug_header",
+      "purpose": "Expose the 2-wire Serial Wire Debug interface for programming and on-chip debugging, together with power and ground reference.",
+      "activation_state": "enabled",
+      "binding_strength": "default",
+      "parameters": [
+        { "name": "swd_header_signals", "value": "SWDIO, SWCLK, +3V3, GND (4-pin header)", "binding_strength": "default", "source_kind": "engineering_practice" }
+      ],
+      "target_part_refs": ["part_stm32f103"]
+    }
+  ],
+  "features": [
+    {
+      "id": "FEAT-01",
+      "natural_name": "Power-on indicator LED on +3V3",
+      "natural_description": "A conventional power-on LED with a series 1kOhm resistor from the +3V3 rail to GND, indicating the regulator chain is delivering power. Harmless to functionality and aids debugging.",
+      "activation_state": "enabled",
+      "target_part_refs": [],
+      "related_block_ids": ["FB-01", "FB-08"],
+      "binding_strength": "default",
+      "evidence_ids": ["EV-01"]
+    },
+    {
+      "id": "FEAT-02",
+      "natural_name": "4-pin SWD debug/programming header",
+      "natural_description": "Exposes the STM32 Serial Wire Debug port (SWDIO/SWCLK plus power and ground) on a 4-pin header so the board can be programmed and debugged with a standard SWD probe. Conventional for minimal systems.",
+      "activation_state": "enabled",
+      "target_part_refs": ["part_stm32f103"],
+      "related_block_ids": ["FB-09"],
+      "binding_strength": "default",
+      "evidence_ids": ["EV-04"]
+    }
+  ],
+  "selected_parts": {
+    "parts": [
+      {
+        "part_ref": "part_stm32f103",
+        "part_number": "STM32F103C8T6",
+        "package": "LQFP48",
+        "component_kind": "ic",
+        "role": "MCU - Arm Cortex-M3 microcontroller, 64KB Flash / 20KB RAM, the single-sheet design's core",
+        "selection_state": "required",
+        "binding_strength": "user_required",
+        "source_kind": "user_request",
+        "datasheet_required": true,
+        "condition_text": null
+      },
+      {
+        "part_ref": "part_ams1117_3v3",
+        "part_number": "AMS1117-3.3",
+        "package": "SOT-223",
+        "component_kind": "ic",
+        "role": "Fixed 3.3V low-dropout linear voltage regulator; USB 5V -> +3V3 power chain",
+        "selection_state": "required",
+        "binding_strength": "user_required",
+        "source_kind": "user_request",
+        "datasheet_required": true,
+        "condition_text": null
+      }
+    ]
+  },
+  "datasheet_requests": [
+    {
+      "part_ref": "part_stm32f103",
+      "part_number": "STM32F103C8T6",
+      "package": "LQFP48",
+      "reason": "Pin-level facts (power pin count, NRST/BOOT0/OSC_IN/OSC_OUT/VDD/VDDA locations and electrical characteristics, HSE load-cap guidance) are only authoritative from the STM32F103C8 datasheet and its AN2586 hardware-development application note; these decide the schematic connectivity and decoupling layout."
+    },
+    {
+      "part_ref": "part_ams1117_3v3",
+      "part_number": "AMS1117-3.3",
+      "package": "SOT-223",
+      "reason": "The AMS1117-3.3 datasheet defines VIN/VOUT/GND pin assignments, the minimum/recommended input and output capacitor requirements (including the 22uF tantalum output recommendation for guaranteed stability), max dropout and current, and safe thermal operation for the SOT-223 package."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-01",
+      "source_kind": "web_search",
+      "source_ref": "https://apexcomponent.com/ams1117-3-3v-circuit",
+      "claim": "Conventional AMS1117-3.3 application uses a 10uF input capacitor (plus a 0.1uF ceramic for high-frequency noise) and a 10uF to 22uF output capacitor close to VOUT; 10uF input + 10uF/100nF output is a common prototype value.",
+      "confidence": "high"
+    },
+    {
+      "id": "EV-02",
+      "source_kind": "web_search",
+      "source_ref": "https://electronics.stackexchange.com/questions/413877/capacitor-for-5v-to-3-3v-on-ams1117-voltage-regulator",
+      "claim": "The AMS1117 datasheet recommends a 22uF (solid tantalum) output capacitor for guaranteed stability under all conditions, while common hobby use settles on 10uF; an input capacitor is generally still advised.",
+      "confidence": "medium"
+    },
+    {
+      "id": "EV-03",
+      "source_kind": "web_search",
+      "source_ref": "https://www.ampheo.com/blog/stm32-microcontroller-minimum-system-full-analysis",
+      "claim": "STM32F103C8T6 minimum system: power 3.3V with decoupling caps, 8MHz HSE crystal, NRST reset with 10kOhm pull-up + 100nF (and optional push button), BOOT0=0/BOOT1=x boots from Flash, and an SWD debug interface.",
+      "confidence": "high"
+    },
+    {
+      "id": "EV-04",
+      "source_kind": "web_search",
+      "source_ref": "https://www.topfastpcb.com/blog/stm32f103c8t6-microcontroller",
+      "claim": "STM32F103 minimum system essentials: 0.1uF decoupling per VDD pin and >=10uF bulk cap at main power input; BOOT0 tied low via 10kOhm; external 8MHz crystal with 8-20pF load caps; 2-wire SWD (PA13/PA14) recommended for programming/debug.",
+      "confidence": "medium"
+    },
+    {
+      "id": "EV-05",
+      "source_kind": "web_search",
+      "source_ref": "https://www.st.com/resource/en/application_note/an2586-getting-started-with-stm32f10xxx-hardware-development-stmicroelectronics.pdf",
+      "claim": "ST AN2586 (official getting-started hardware development note) covers HSE 8MHz crystal circuit, reset button/debug reset, and boot-mode selection by switches; crystal load capacitance CL follows CL = CL1*CL2/(CL1+CL2) + Cstray with Cstray typically 2-7pF.",
+      "confidence": "high"
+    },
+    {
+      "id": "EV-06",
+      "source_kind": "web_search",
+      "source_ref": "https://easyelecmodule.com/stm32f103c8t6-a-comprehensive-guide-for-embedded-enthusiasts",
+      "claim": "Representative STM32F103C8T6 board uses an 8MHz HSE crystal with two 22pF load capacitors, reset circuit of 10kOhm pull-up + 0.1uF filter, and separate 5V/3.3V rails with an LDO regulator chain.",
+      "confidence": "medium"
+    }
+  ]
+}

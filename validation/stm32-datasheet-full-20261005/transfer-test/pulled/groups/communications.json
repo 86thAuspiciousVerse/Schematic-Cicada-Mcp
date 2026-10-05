@@ -1,0 +1,344 @@
+{
+  "application_notes": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "typical_application",
+      "conditions": "示例而非通用电阻选值；200kHz附近实现速率容差±5%，其它±2%，取决外部器件精度；原图表头已回看纠正OCR",
+      "evidence": [
+        {
+          "block_ids": [
+            "p69b0",
+            "p69b1"
+          ],
+          "locator": "Figure32; Table41 notes1,2",
+          "pages": [
+            69
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "i2c-network",
+      "statement": "Figure32测量电路：SDA与SCL各经Rs串联到MCU脚，每根总线经Rp上拉至VDD_I2C。Table41示例Rp=4.7kΩ，PCLK1=36MHz、VDD_I2C=3.3V。",
+      "strength": "example"
+    }
+  ],
+  "device_id": "st-stm32f103-ds5319-rev18",
+  "facts": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "2 I2C受脚位复用约束",
+      "evidence": [
+        {
+          "locator": "§2.3.16",
+          "pages": [
+            19
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "i2c-feature",
+      "statement": "I2C多主/从、标准/快速模式，主7/10位地址、双从地址仅7位，硬件CRC、DMA及SMBus 2.0/PMBus。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "接口总线和复用脚须核对",
+      "evidence": [
+        {
+          "locator": "§2.3.17",
+          "pages": [
+            19
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "usart-feature",
+      "statement": "一个USART最高4.5 Mbit/s，其余最高2.25 Mbit/s；CTS/RTS、IrDA SIR、ISO7816、LIN主从及DMA。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "不是SDIO，时序待Table 42",
+      "evidence": [
+        {
+          "locator": "§2.3.18",
+          "pages": [
+            19
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "spi-feature",
+      "statement": "SPI主/从、全双工/单工最高18 Mbit/s；3位预分频8种主频率、8/16位帧、硬件CRC及基本SD/MMC模式，支持DMA。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "协议控制器；未给外部收发器选择",
+      "evidence": [
+        {
+          "locator": "§2.3.19",
+          "pages": [
+            19
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "can-feature",
+      "statement": "CAN 2.0A/B active最高1 Mbit/s，标准11位/扩展29位ID，3 TX mailboxes、2个3级RX FIFO、14 filter banks。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "专用48 MHz见clock-boot-debug",
+      "evidence": [
+        {
+          "locator": "§2.3.20",
+          "pages": [
+            19
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "usb-feature",
+      "statement": "USB为12 Mbit/s full-speed device，可配置端点及suspend/resume。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "遵守引脚电压/注入限制，不能假设任意电压总线兼容",
+      "evidence": [
+        {
+          "locator": "§5.3.16",
+          "pages": [
+            68
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "i2c-open-drain",
+      "statement": "SDA/SCL不是true open-drain：配置OD关闭VDD到I/O的PMOS，但PMOS仍存在。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "原PDF68页纠正OCR脚注顺序；Table41的36MHz配置例不能抹掉此脚注条件",
+      "evidence": [
+        {
+          "block_ids": [
+            "p68b4"
+          ],
+          "locator": "Table40 note2; Table41",
+          "pages": [
+            68,
+            69
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "i2c-clock",
+      "statement": "标准I2C要求PCLK1≥2MHz，快速≥4MHz；达到400kHz最大快速时钟要求PCLK1是10MHz整数倍。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "standard；设计规定非量产测试，完整start/stop/hold见Table40",
+      "evidence": [
+        {
+          "block_ids": [
+            "p68b4"
+          ],
+          "locator": "Table40",
+          "pages": [
+            68
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "i2c-standard",
+      "statement": "SCL低至少4.7µs、高至少4µs，SDA setup至少250ns，rise至多1000ns、fall至多300ns，bus-free至少4.7µs，每线电容最多400pF。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "fast；设计规定非量产测试，完整start/stop/hold见Table40",
+      "evidence": [
+        {
+          "block_ids": [
+            "p68b4"
+          ],
+          "locator": "Table40",
+          "pages": [
+            68
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "i2c-fast",
+      "statement": "SCL低至少1.3µs、高至少0.6µs，SDA setup至少100ns，rise至多300ns、fall至多300ns，bus-free至少1.3µs，每线电容最多400pF。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Table9电压/温度/PCLK条件；标脚注1时序表征非量产测试，输出valid/Hi-Z及CPHA详见Table42/图33–35",
+      "evidence": [
+        {
+          "block_ids": [
+            "p70b3"
+          ],
+          "locator": "Table42; Figures33–35",
+          "pages": [
+            70,
+            71,
+            72
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "spi-timing",
+      "statement": "SPI主/从SCK最大18MHz；30pF下时钟rise/fall最多8ns，从输入占空30–70%；从NSS setup至少4tPCLK、hold至少2tPCLK；数据setup主/从≥5ns、hold主≥5ns/从≥4ns。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "recommended_operation",
+      "conditions": "不把MCU2V工作范围当USB电气许可",
+      "evidence": [
+        {
+          "block_ids": [
+            "p73b0"
+          ],
+          "locator": "Table44 note3",
+          "pages": [
+            73
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "usb-voltage",
+      "statement": "USB完整full-speed电气规范VDD为3.0–3.6V；2.7–3.0V功能仍确保，但电气特性退化。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "输入敏感度/阈值及AC按设计规定非量产测试；输出低≤0.3V在1.5kΩ到3.6V负载，高2.8–3.6V在15kΩ到VSS负载",
+      "evidence": [
+        {
+          "block_ids": [
+            "p72b3",
+            "p73b0",
+            "p73b2"
+          ],
+          "locator": "Table43/44/45",
+          "pages": [
+            72,
+            73
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "usb-transceiver",
+      "statement": "USB收发器启动最多1µs；差分灵敏度至少0.2V，共模0.8–2.5V、单端接收阈值1.3–2.0V；50pF负载rise/fall4–20ns、匹配90–110%，交叉电压1.3–2.0V。"
+    }
+  ],
+  "gaps": [
+    "尚未抽取全部SPI输出access/disable/valid时序和I2C start/stop单元；应用具体时序需回看Table40/42及图。CAN外部物理层和USB/CAN共存配置需参考手册。"
+  ],
+  "group_id": "communications",
+  "related_groups": [],
+  "requirements": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "PA12/USB启用；电阻端点与电压范围保留，不能上拉5V",
+      "evidence": [
+        {
+          "block_ids": [
+            "p73b0"
+          ],
+          "locator": "Table44 note2",
+          "pages": [
+            73
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "usb-pullup",
+      "statement": "为USB2.0 full-speed电气规范，USBDP D+（33脚）必须经1.5kΩ上拉到3.0–3.6V。",
+      "strength": "mandatory"
+    }
+  ],
+  "schema_version": "0.2-draft",
+  "summary": "I2C、USART、SPI、CAN及USB；电气时序后文回补。",
+  "title": "通信接口与外部时序条件"
+}

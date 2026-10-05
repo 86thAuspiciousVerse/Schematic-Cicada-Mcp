@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1-test",
+  "device_id": "ams1117",
+  "group_id": "typical-performance-curves",
+  "title": "典型性能曲线",
+  "summary": "记录第 6 页六张典型曲线的坐标、明示条件和图中覆盖范围；未从曲线估读保证参数。",
+  "applies_to": ["AMS1117 datasheet typical plots; package-coded variant applicability is not fully stated"],
+  "related_groups": ["electrical-characteristics", "ripple-rejection-application"],
+  "gaps": [
+    "除 Minimum Operating Current 曲线标注 Adjustable Device 外，其他图未清楚标出订购型号或封装。",
+    "多数曲线未给出离散数据表；本组保留坐标、标注条件和关系，不把从曲线估读的点值当作保证参数。"
+  ],
+  "facts": [
+    {
+      "id": "minimum-operating-current-curve",
+      "statement": "Minimum Operating Current (Adjustable Device) 曲线以输入输出压差为横轴、最小工作电流为纵轴；图中标出 TJ=25 °C 与 TJ=125 °C 两条曲线。",
+      "conditions": "图中明确标注 Adjustable Device，未给出封装代码。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[6],"locator":"TYPICAL PERFORMANCE CHARACTERISTICS, Minimum Operating Current (Adjustable Device)","block_ids":["p6b1"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "short-circuit-current-curve",
+      "statement": "Short-Circuit Current 曲线以输入输出压差为横轴、短路电流为纵轴，并标出 TJ=25 °C 与 TJ=125 °C 两条曲线。",
+      "conditions": "图中未注明订购型号或封装。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[6],"locator":"TYPICAL PERFORMANCE CHARACTERISTICS, Short-Circuit Current","block_ids":["p6b2"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "load-regulation-temperature-curve",
+      "statement": "Load Regulation 曲线展示输出电压偏差 (%) 随温度变化，图中标注 ΔILOAD=1 A；横轴约 −50 °C 至 125 °C。",
+      "conditions": "未标出订购型号、封装或其他测试条件。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[6],"locator":"TYPICAL PERFORMANCE CHARACTERISTICS, Load Regulation","block_ids":["p6b3"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "ripple-rejection-current-curve",
+      "statement": "Ripple Rejection vs. Current 曲线横轴为输出电流。图中条件为 VOUT=5 V、CADJ=25 μF、COUT=25 μF；标出 120 Hz 且 VRIPPLE≤3 Vp-p 的上曲线，以及 20 Hz 且 VRIPPLE≤0.5 Vp-p 的下曲线。",
+      "conditions": "这些是图中曲线标注条件；未标出订购型号或封装。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[6],"locator":"TYPICAL PERFORMANCE CHARACTERISTICS, Ripple Rejection vs. Current","block_ids":["p6b4"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "temperature-stability-curve",
+      "statement": "Temperature Stability 曲线展示输出电压变化 (%) 随温度变化，横轴约 −50 °C 至 150 °C。",
+      "conditions": "图中未标出订购型号、封装或额外测试条件。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[6],"locator":"TYPICAL PERFORMANCE CHARACTERISTICS, Temperature Stability","block_ids":["p6b5"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "adjust-pin-current-temperature-curve",
+      "statement": "Adjust Pin Current 曲线展示调整端电流 (μA) 随温度变化，横轴约 −50 °C 至 150 °C。",
+      "conditions": "图中未标出订购型号、封装或额外测试条件。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[6],"locator":"TYPICAL PERFORMANCE CHARACTERISTICS, Adjust Pin Current","block_ids":["p6b6"]}],
+      "classification": "descriptive"
+    }
+  ]
+}

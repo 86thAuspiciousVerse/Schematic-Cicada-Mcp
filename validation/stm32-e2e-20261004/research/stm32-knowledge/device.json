@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "stm32f103c8t6",
+  "manufacturer": "STMicroelectronics",
+  "family": "STM32F103x8/xB medium-density performance line",
+  "aliases": ["STM32F103", "STM32F103C8", "STM32F103C8T6"],
+  "variants": [
+    {
+      "variant_id": "STM32F103C8T6",
+      "part_number": "STM32F103C8T6",
+      "packages": ["LQFP48"],
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [9, 107],
+          "locator": "Introduction；Ordering information scheme：C=48 pins，8=64 Kbytes Flash，T=LQFP，6=-40至85°C",
+          "block_ids": ["p9b1", "p107b2"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ds5319-rev18",
+      "document_id": "stm32f103",
+      "title": "ST STM32F103x8/xB — DS5319",
+      "revision": "18",
+      "variant_ids": ["STM32F103C8T6"]
+    }
+  ],
+  "coverage": {
+    "scope": "仅针对STM32F103C8T6 LQFP48最小系统：身份、所需引脚、供电/VDDA/VBAT、去耦、NRST、启动接口、SWD和外部HSE晶体约束。reviewed_pages表示这些页内相关块已读，不表示整页或整份datasheet完成抽取。",
+    "reviewed_pages": [9, 15, 17, 20, 26, 28, 29, 30, 31, 32, 33, 36, 37, 38, 39, 52, 53, 61, 66, 67, 77, 78, 107],
+    "gaps": [
+      "BOOT0/BOOT1选择Flash、System memory、SRAM的电平真值表及采样时序未在本次已读DS5319证据中确认；需STM32F10xxx参考手册。",
+      "无独立备份电源时VBAT的规定接法和VBAT去耦值未确认；不将VBAT悬空、接地或直接接VDD写成已证实要求。",
+      "实际晶体型号、负载电容、ESR、驱动等级、板级寄生和REXT尚未确定；AN2867及晶体资料未读。",
+      "未核实完整订购可供性；身份由本资料订购编码解释确认。",
+      "未处理其余外设、完整GPIO使用约束、PCB封装尺寸、完整热设计或全datasheet。ADC完整电气特性未抽取。"
+    ]
+  }
+}

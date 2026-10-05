@@ -1,0 +1,324 @@
+{
+  "annotations": {
+    "dormant_count": 0,
+    "index": [],
+    "review_count": 0,
+    "revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "schema_version": 1,
+    "selected_count": 0,
+    "selected_ids": [],
+    "semantics": "matched is dependency match only; conditions and source claims are not runtime-validated",
+    "total": 0,
+    "truncated": false
+  },
+  "context_token": "3477f835-fd3e-4ae3-bcae-06b28b0d8c01",
+  "design_id": "326693c1-aa65-4065-aef3-cb36671bf91a",
+  "selection": {
+    "adjacent_net_ids": [],
+    "consistency": "equal_selection_reads_bracket_equal_source_samples; not atomic; ABA remains possible",
+    "expanded_for_explanation_only": true,
+    "limitations": [
+      "network expansion is explanation context, never authorization to edit all network objects",
+      "wire-only nets, graphical lines, power-symbol objects and ambiguous membership may remain unmapped",
+      "selection contains no design reasons; consult projected annotations when available; unrecorded original intent remains unknown"
+    ],
+    "observed_at_unix_ms": 1790916050961,
+    "raw_object_count": 0,
+    "raw_objects_omitted": true,
+    "schema_version": 2,
+    "schematic_uuid": "8791d865-c3bf-4365-8279-56bc608be25c",
+    "selected_component_ids": [],
+    "selected_net_ids": [],
+    "selection_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sheet_instance_path": [
+      "8791d865-c3bf-4365-8279-56bc608be25c"
+    ],
+    "snapshot_id": "09973181f11d929e8eec2d8423f2b3890a7429ab04c61cd77bde7ac29164231b",
+    "status": "empty",
+    "unmapped_object_count": 0
+  },
+  "semantics": "observation token is process-local and not a lock; writes recheck live state",
+  "view": {
+    "complete": true,
+    "components": [
+      {
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+        "lib_id": "Connector_Generic:Conn_01x02",
+        "reference": "J1",
+        "unit": 1,
+        "uuid": "2592cc6b-ad22-4e57-8809-c0b9e1cdb36f",
+        "value": "INPUT_5V"
+      },
+      {
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical",
+        "lib_id": "Connector_Generic:Conn_01x01",
+        "reference": "J3",
+        "unit": 1,
+        "uuid": "54950237-f694-4f02-92a6-42ac3551a348",
+        "value": "GND_TEST"
+      },
+      {
+        "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+        "lib_id": "Regulator_Linear:AMS1117-3.3",
+        "reference": "U1",
+        "unit": 1,
+        "uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+        "value": "AMS1117-3.3"
+      },
+      {
+        "footprint": "",
+        "lib_id": "Device:C_Polarized",
+        "reference": "C1",
+        "unit": 1,
+        "uuid": "dc6ab551-2c82-4810-99d4-739b3a3e4f70",
+        "value": "10u/16V"
+      },
+      {
+        "footprint": "",
+        "lib_id": "Device:C_Polarized",
+        "reference": "C2",
+        "unit": 1,
+        "uuid": "e789a909-99c8-46ba-bde9-61e1047f5c1c",
+        "value": "22u/10V tantalum"
+      },
+      {
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+        "lib_id": "Connector_Generic:Conn_01x02",
+        "reference": "J2",
+        "unit": 1,
+        "uuid": "fcac2fc5-a09b-4d60-9042-67fbfb542682",
+        "value": "OUTPUT_3V3"
+      }
+    ],
+    "consistency": "two_equal_complete_observations; not atomic; ABA/interleaving remains possible",
+    "limitations": [],
+    "metadata_revision": "7261eeefa2595961d3e470cb6adfffe7c90f07b9063ae342b5906db9053aae2b",
+    "nets": [
+      {
+        "display_name": "+3V3",
+        "id": "1d97a672aa1a24b160bca7ef2f915960c965b811a668f2c41178074d09fa31a3",
+        "pins": [
+          {
+            "number": "2",
+            "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+            "unit": 1
+          },
+          {
+            "number": "1",
+            "symbol_uuid": "e789a909-99c8-46ba-bde9-61e1047f5c1c",
+            "unit": 1
+          },
+          {
+            "number": "1",
+            "symbol_uuid": "fcac2fc5-a09b-4d60-9042-67fbfb542682",
+            "unit": 1
+          }
+        ],
+        "signal_name": "+3V3"
+      },
+      {
+        "display_name": "GND",
+        "id": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+        "pins": [
+          {
+            "number": "2",
+            "symbol_uuid": "2592cc6b-ad22-4e57-8809-c0b9e1cdb36f",
+            "unit": 1
+          },
+          {
+            "number": "1",
+            "symbol_uuid": "54950237-f694-4f02-92a6-42ac3551a348",
+            "unit": 1
+          },
+          {
+            "number": "1",
+            "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+            "unit": 1
+          },
+          {
+            "number": "2",
+            "symbol_uuid": "dc6ab551-2c82-4810-99d4-739b3a3e4f70",
+            "unit": 1
+          },
+          {
+            "number": "2",
+            "symbol_uuid": "e789a909-99c8-46ba-bde9-61e1047f5c1c",
+            "unit": 1
+          },
+          {
+            "number": "2",
+            "symbol_uuid": "fcac2fc5-a09b-4d60-9042-67fbfb542682",
+            "unit": 1
+          }
+        ],
+        "signal_name": "GND"
+      },
+      {
+        "display_name": "+5V",
+        "id": "cd6263efcf863c8ebdf0d5174501aa8a0da1b73513430af92322491b88170197",
+        "pins": [
+          {
+            "number": "1",
+            "symbol_uuid": "2592cc6b-ad22-4e57-8809-c0b9e1cdb36f",
+            "unit": 1
+          },
+          {
+            "number": "3",
+            "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+            "unit": 1
+          },
+          {
+            "number": "1",
+            "symbol_uuid": "dc6ab551-2c82-4810-99d4-739b3a3e4f70",
+            "unit": 1
+          }
+        ],
+        "signal_name": "+5V"
+      }
+    ],
+    "not_covered": [
+      "wire/label-only nets and drawing geometry",
+      "all non-winning net aliases",
+      "power-symbol objects as standalone components",
+      "persistent design binding, atomic write guards and event history"
+    ],
+    "path": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\ams1117-e2e-20261002\\cold-start\\ams1117-cold.kicad_sch",
+    "pins": [
+      {
+        "id": {
+          "number": "1",
+          "symbol_uuid": "2592cc6b-ad22-4e57-8809-c0b9e1cdb36f",
+          "unit": 1
+        },
+        "net": "cd6263efcf863c8ebdf0d5174501aa8a0da1b73513430af92322491b88170197",
+        "source_pin_uuid": "6261e813-8c61-45a7-9094-eac4b02301f5",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "2",
+          "symbol_uuid": "2592cc6b-ad22-4e57-8809-c0b9e1cdb36f",
+          "unit": 1
+        },
+        "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+        "source_pin_uuid": "934a80f1-9487-43bb-884a-9e97932da046",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "1",
+          "symbol_uuid": "54950237-f694-4f02-92a6-42ac3551a348",
+          "unit": 1
+        },
+        "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+        "source_pin_uuid": "c5fe49aa-d22c-4cd0-b557-9402ea2f1ca9",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "1",
+          "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+          "unit": 1
+        },
+        "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+        "source_pin_uuid": "193b339e-2ff1-4c4b-a05d-15ccc870036c",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "2",
+          "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+          "unit": 1
+        },
+        "net": "1d97a672aa1a24b160bca7ef2f915960c965b811a668f2c41178074d09fa31a3",
+        "source_pin_uuid": "a7a3e51e-7408-486d-a7bc-27ee0b62eb75",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "3",
+          "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+          "unit": 1
+        },
+        "net": "cd6263efcf863c8ebdf0d5174501aa8a0da1b73513430af92322491b88170197",
+        "source_pin_uuid": "e29e4f82-1e5d-4aec-a51e-1dfd9101e9a3",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "1",
+          "symbol_uuid": "dc6ab551-2c82-4810-99d4-739b3a3e4f70",
+          "unit": 1
+        },
+        "net": "cd6263efcf863c8ebdf0d5174501aa8a0da1b73513430af92322491b88170197",
+        "source_pin_uuid": "84856a67-edd9-44e8-ad47-b848e09f3e95",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "2",
+          "symbol_uuid": "dc6ab551-2c82-4810-99d4-739b3a3e4f70",
+          "unit": 1
+        },
+        "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+        "source_pin_uuid": "adecf2ef-2c98-4fcd-a37a-2dced74b7fa7",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "1",
+          "symbol_uuid": "e789a909-99c8-46ba-bde9-61e1047f5c1c",
+          "unit": 1
+        },
+        "net": "1d97a672aa1a24b160bca7ef2f915960c965b811a668f2c41178074d09fa31a3",
+        "source_pin_uuid": "7a9b7f3c-6138-4bf2-a270-4c1de73704b6",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "2",
+          "symbol_uuid": "e789a909-99c8-46ba-bde9-61e1047f5c1c",
+          "unit": 1
+        },
+        "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+        "source_pin_uuid": "07fb2368-8af6-42f6-b8c3-b80af91851fc",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "1",
+          "symbol_uuid": "fcac2fc5-a09b-4d60-9042-67fbfb542682",
+          "unit": 1
+        },
+        "net": "1d97a672aa1a24b160bca7ef2f915960c965b811a668f2c41178074d09fa31a3",
+        "source_pin_uuid": "5e7f58b4-df71-45d8-96ab-42df1b35828e",
+        "state": "connected"
+      },
+      {
+        "id": {
+          "number": "2",
+          "symbol_uuid": "fcac2fc5-a09b-4d60-9042-67fbfb542682",
+          "unit": 1
+        },
+        "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+        "source_pin_uuid": "50cf8e60-4493-4c5f-b93e-fad787602be6",
+        "state": "connected"
+      }
+    ],
+    "schema_version": 1,
+    "schematic_uuid": "8791d865-c3bf-4365-8279-56bc608be25c",
+    "scope": "single_root_sheet_pin_networks",
+    "snapshot_id": "09973181f11d929e8eec2d8423f2b3890a7429ab04c61cd77bde7ac29164231b",
+    "source_fingerprint": "598a0e6428c1595e02f0f17117d5237dc6657dd663707cffe14e20e6d1985b50",
+    "source_mode": "live",
+    "topology_revision": "bb59133219cbf0bfd8b22ba8840b4b436cce57dfa42f8bd3cdacec0986b72dfe"
+  },
+  "workspace": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\ams1117-e2e-20261002\\cold-start",
+  "write_gate": {
+    "blocked_operation_ids": [],
+    "invalid_id_in_sample": false,
+    "semantics": "read-only hint, not write authorization; every write rechecks the receipt gate",
+    "state": "no_known_blocker",
+    "truncated": false
+  }
+}

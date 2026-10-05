@@ -1,0 +1,38 @@
+{
+ "part_number": "STM32F103C8T6",
+ "group_id": "clock",
+ "title": "外部主时钟 (HSE 晶振)",
+ "pins": [
+  {
+   "physical_number": "5",
+   "canonical_name": "OSC_IN",
+   "electrical": "input",
+   "aliases": [
+    "PD0"
+   ],
+   "source_claim_ids": [
+    "cl1"
+   ]
+  },
+  {
+   "physical_number": "6",
+   "canonical_name": "OSC_OUT",
+   "electrical": "output",
+   "aliases": [
+    "PD1"
+   ],
+   "source_claim_ids": [
+    "cl1"
+   ]
+  }
+ ],
+ "notes": [
+  "OSC_IN/OSC_OUT 复位后为振荡器脚；PD0/PD1 功能可软件重映射到这两脚（footnote 7，line 664）。",
+  "HSE 晶振 4–16 MHz（典型 8 MHz）；负载电容 CL1/CL2 5–25 pF 尽量贴近引脚（line 946/956）。",
+  "复位后系统时钟默认选内部 8 MHz RC（HSI）；USB 使用需 HSE+PLL 提供 48 MHz（见 usb_can 组）。"
+ ],
+ "source_claim_ids": [
+  "cl1",
+  "cl2"
+ ]
+}

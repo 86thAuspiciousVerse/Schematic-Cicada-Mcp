@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "schematic_uuid": "8791d865-c3bf-4365-8279-56bc608be25c",
+  "path": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\ams1117-e2e-20261002\\cold-start\\ams1117-cold.kicad_sch",
+  "source_mode": "file",
+  "scope": "single_root_sheet_pin_networks",
+  "complete": true,
+  "limitations": [],
+  "not_covered": [
+    "wire/label-only nets and drawing geometry",
+    "all non-winning net aliases",
+    "power-symbol objects as standalone components",
+    "persistent design binding, atomic write guards and event history"
+  ],
+  "source_fingerprint": "8c4f886f323fd83dddd39371dca67c6977681294848192e52aeecaec04ace70e",
+  "topology_revision": "bb59133219cbf0bfd8b22ba8840b4b436cce57dfa42f8bd3cdacec0986b72dfe",
+  "metadata_revision": "7261eeefa2595961d3e470cb6adfffe7c90f07b9063ae342b5906db9053aae2b",
+  "snapshot_id": "60713f169ca7b2b00bf00c6af4bec543a6e02e8ac2a129e267035481a2d7c53f",
+  "consistency": "saved_document_sampled_before_and_after_export; not an atomic project revision",
+  "components": [
+    {
+      "uuid": "2592cc6b-ad22-4e57-8809-c0b9e1cdb36f",
+      "unit": 1,
+      "reference": "J1",
+      "lib_id": "Connector_Generic:Conn_01x02",
+      "value": "INPUT_5V",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+    },
+    {
+      "uuid": "54950237-f694-4f02-92a6-42ac3551a348",
+      "unit": 1,
+      "reference": "J3",
+      "lib_id": "Connector_Generic:Conn_01x01",
+      "value": "GND_TEST",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+    },
+    {
+      "uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+      "unit": 1,
+      "reference": "U1",
+      "lib_id": "Regulator_Linear:AMS1117-3.3",
+      "value": "AMS1117-3.3",
+      "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+    },
+    {
+      "uuid": "dc6ab551-2c82-4810-99d4-739b3a3e4f70",
+      "unit": 1,
+      "reference": "C1",
+      "lib_id": "Device:C_Polarized",
+      "value": "10u/16V",
+      "footprint": ""
+    },
+    {
+      "uuid": "e789a909-99c8-46ba-bde9-61e1047f5c1c",
+      "unit": 1,
+      "reference": "C2",
+      "lib_id": "Device:C_Polarized",
+      "value": "22u/10V tantalum",
+      "footprint": ""
+    },
+    {
+      "uuid": "fcac2fc5-a09b-4d60-9042-67fbfb542682",
+      "unit": 1,
+      "reference": "J2",
+      "lib_id": "Connector_Generic:Conn_01x02",
+      "value": "OUTPUT_3V3",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+    }
+  ],
+  "pins": [
+    {
+      "id": {
+        "symbol_uuid": "2592cc6b-ad22-4e57-8809-c0b9e1cdb36f",
+        "unit": 1,
+        "number": "1"
+      },
+      "source_pin_uuid": null,
+      "net": "cd6263efcf863c8ebdf0d5174501aa8a0da1b73513430af92322491b88170197",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "2592cc6b-ad22-4e57-8809-c0b9e1cdb36f",
+        "unit": 1,
+        "number": "2"
+      },
+      "source_pin_uuid": null,
+      "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "54950237-f694-4f02-92a6-42ac3551a348",
+        "unit": 1,
+        "number": "1"
+      },
+      "source_pin_uuid": null,
+      "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+        "unit": 1,
+        "number": "1"
+      },
+      "source_pin_uuid": null,
+      "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+        "unit": 1,
+        "number": "2"
+      },
+      "source_pin_uuid": null,
+      "net": "1d97a672aa1a24b160bca7ef2f915960c965b811a668f2c41178074d09fa31a3",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+        "unit": 1,
+        "number": "3"
+      },
+      "source_pin_uuid": null,
+      "net": "cd6263efcf863c8ebdf0d5174501aa8a0da1b73513430af92322491b88170197",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "dc6ab551-2c82-4810-99d4-739b3a3e4f70",
+        "unit": 1,
+        "number": "1"
+      },
+      "source_pin_uuid": null,
+      "net": "cd6263efcf863c8ebdf0d5174501aa8a0da1b73513430af92322491b88170197",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "dc6ab551-2c82-4810-99d4-739b3a3e4f70",
+        "unit": 1,
+        "number": "2"
+      },
+      "source_pin_uuid": null,
+      "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "e789a909-99c8-46ba-bde9-61e1047f5c1c",
+        "unit": 1,
+        "number": "1"
+      },
+      "source_pin_uuid": null,
+      "net": "1d97a672aa1a24b160bca7ef2f915960c965b811a668f2c41178074d09fa31a3",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "e789a909-99c8-46ba-bde9-61e1047f5c1c",
+        "unit": 1,
+        "number": "2"
+      },
+      "source_pin_uuid": null,
+      "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "fcac2fc5-a09b-4d60-9042-67fbfb542682",
+        "unit": 1,
+        "number": "1"
+      },
+      "source_pin_uuid": null,
+      "net": "1d97a672aa1a24b160bca7ef2f915960c965b811a668f2c41178074d09fa31a3",
+      "state": "connected"
+    },
+    {
+      "id": {
+        "symbol_uuid": "fcac2fc5-a09b-4d60-9042-67fbfb542682",
+        "unit": 1,
+        "number": "2"
+      },
+      "source_pin_uuid": null,
+      "net": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+      "state": "connected"
+    }
+  ],
+  "nets": [
+    {
+      "id": "1d97a672aa1a24b160bca7ef2f915960c965b811a668f2c41178074d09fa31a3",
+      "display_name": "+3V3",
+      "signal_name": "+3V3",
+      "pins": [
+        {
+          "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+          "unit": 1,
+          "number": "2"
+        },
+        {
+          "symbol_uuid": "e789a909-99c8-46ba-bde9-61e1047f5c1c",
+          "unit": 1,
+          "number": "1"
+        },
+        {
+          "symbol_uuid": "fcac2fc5-a09b-4d60-9042-67fbfb542682",
+          "unit": 1,
+          "number": "1"
+        }
+      ]
+    },
+    {
+      "id": "7c54ef90136bf3d2ae9294c36be2893a76e8cddc107d408913d8b656ddabfc0a",
+      "display_name": "GND",
+      "signal_name": "GND",
+      "pins": [
+        {
+          "symbol_uuid": "2592cc6b-ad22-4e57-8809-c0b9e1cdb36f",
+          "unit": 1,
+          "number": "2"
+        },
+        {
+          "symbol_uuid": "54950237-f694-4f02-92a6-42ac3551a348",
+          "unit": 1,
+          "number": "1"
+        },
+        {
+          "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+          "unit": 1,
+          "number": "1"
+        },
+        {
+          "symbol_uuid": "dc6ab551-2c82-4810-99d4-739b3a3e4f70",
+          "unit": 1,
+          "number": "2"
+        },
+        {
+          "symbol_uuid": "e789a909-99c8-46ba-bde9-61e1047f5c1c",
+          "unit": 1,
+          "number": "2"
+        },
+        {
+          "symbol_uuid": "fcac2fc5-a09b-4d60-9042-67fbfb542682",
+          "unit": 1,
+          "number": "2"
+        }
+      ]
+    },
+    {
+      "id": "cd6263efcf863c8ebdf0d5174501aa8a0da1b73513430af92322491b88170197",
+      "display_name": "+5V",
+      "signal_name": "+5V",
+      "pins": [
+        {
+          "symbol_uuid": "2592cc6b-ad22-4e57-8809-c0b9e1cdb36f",
+          "unit": 1,
+          "number": "1"
+        },
+        {
+          "symbol_uuid": "8e8776ab-9813-41e8-bc90-36a1929c5283",
+          "unit": 1,
+          "number": "3"
+        },
+        {
+          "symbol_uuid": "dc6ab551-2c82-4810-99d4-739b3a3e4f70",
+          "unit": 1,
+          "number": "1"
+        }
+      ]
+    }
+  ]
+}

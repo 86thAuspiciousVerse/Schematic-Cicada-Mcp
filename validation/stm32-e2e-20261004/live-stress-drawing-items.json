@@ -1,0 +1,304 @@
+{
+  "items": [
+    {
+      "end_mm": {
+        "x": 241.3,
+        "y": 31.75
+      },
+      "item_uuid": "0459d6dd-2548-4bdc-afda-3f2b2c541450",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 226.06,
+        "y": 31.75
+      }
+    },
+    {
+      "end_mm": {
+        "x": 162.56,
+        "y": 59.69
+      },
+      "item_uuid": "05aed5df-4c55-437d-ab5c-11341ad55ec1",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 165.1,
+        "y": 59.69
+      }
+    },
+    {
+      "end_mm": {
+        "x": 162.56,
+        "y": 59.69
+      },
+      "item_uuid": "05d81067-4c46-4e2a-ba1b-57eed504b6bc",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 160.02,
+        "y": 59.69
+      }
+    },
+    {
+      "end_mm": {
+        "x": 54.61,
+        "y": 168.91
+      },
+      "item_uuid": "0c0c7026-4ae2-410b-9f12-bc9f11914f51",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 62.23,
+        "y": 168.91
+      }
+    },
+    {
+      "end_mm": {
+        "x": 86.36,
+        "y": 45.72
+      },
+      "item_uuid": "0ff28224-fd98-4137-a9b2-5c68b92f658d",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 68.58,
+        "y": 45.72
+      }
+    },
+    {
+      "end_mm": {
+        "x": 157.48,
+        "y": 59.69
+      },
+      "item_uuid": "104a9693-1ec6-4061-bf8e-7f1a3fdd1b03",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 154.94,
+        "y": 59.69
+      }
+    },
+    {
+      "end_mm": {
+        "x": 241.3,
+        "y": 39.37
+      },
+      "item_uuid": "1e37ce04-fadc-4857-b6fb-69c7c4b591cf",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 226.06,
+        "y": 39.37
+      }
+    },
+    {
+      "end_mm": {
+        "x": 35.56,
+        "y": 52.07
+      },
+      "item_uuid": "23880507-6460-4773-9a51-d903b5e52550",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 35.56,
+        "y": 45.72
+      }
+    },
+    {
+      "end_mm": {
+        "x": 256.54,
+        "y": 69.85
+      },
+      "item_uuid": "24935c37-10d5-4d05-83f8-bef0b3882f66",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 241.3,
+        "y": 69.85
+      }
+    },
+    {
+      "end_mm": {
+        "x": 62.23,
+        "y": 168.91
+      },
+      "item_uuid": "27846743-27ad-4afa-9647-4c8b56c0df73",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 62.23,
+        "y": 160.02
+      }
+    },
+    {
+      "end_mm": {
+        "x": 210.82,
+        "y": 39.37
+      },
+      "item_uuid": "2c5209e9-2e0f-4e59-984e-3df012673a7c",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 195.58,
+        "y": 39.37
+      }
+    },
+    {
+      "end_mm": {
+        "x": 86.36,
+        "y": 52.07
+      },
+      "item_uuid": "4bb919ac-af9c-413f-9126-01b187e4bbbd",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 86.36,
+        "y": 45.72
+      }
+    },
+    {
+      "end_mm": {
+        "x": 95.25,
+        "y": 160.02
+      },
+      "item_uuid": "549697af-01ae-4286-8d26-c195ec7fe511",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 69.85,
+        "y": 160.02
+      }
+    },
+    {
+      "end_mm": {
+        "x": 99.06,
+        "y": 106.68
+      },
+      "item_uuid": "96f75ca3-16a8-45c0-bfcb-2ce7c2fa0d46",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 99.06,
+        "y": 105.41
+      }
+    },
+    {
+      "end_mm": {
+        "x": 256.54,
+        "y": 62.23
+      },
+      "item_uuid": "a3470f8a-dca8-49be-aac8-c07a7f6644b3",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 241.3,
+        "y": 62.23
+      }
+    },
+    {
+      "end_mm": {
+        "x": 210.82,
+        "y": 31.75
+      },
+      "item_uuid": "ad0ccae3-2fa3-466f-8a96-b8a5b631f5e0",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 195.58,
+        "y": 31.75
+      }
+    },
+    {
+      "end_mm": {
+        "x": 69.85,
+        "y": 168.91
+      },
+      "item_uuid": "b2a0dbab-a894-4565-a729-3de53689cdd4",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 69.85,
+        "y": 160.02
+      }
+    },
+    {
+      "end_mm": {
+        "x": 35.56,
+        "y": 45.72
+      },
+      "item_uuid": "b5f91354-4c53-4cb8-937f-1b0ef79769dc",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 53.34,
+        "y": 45.72
+      }
+    },
+    {
+      "end_mm": {
+        "x": 77.47,
+        "y": 168.91
+      },
+      "item_uuid": "baded630-25ff-4d9e-a8c9-568dccb7920c",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 69.85,
+        "y": 168.91
+      }
+    },
+    {
+      "end_mm": {
+        "x": 226.06,
+        "y": 39.37
+      },
+      "item_uuid": "bcfc700c-3929-400e-836e-3e64b9c4ffc2",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 210.82,
+        "y": 39.37
+      }
+    },
+    {
+      "end_mm": {
+        "x": 226.06,
+        "y": 31.75
+      },
+      "item_uuid": "c2cb6d72-cafa-4959-9d0e-310d60db810e",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 210.82,
+        "y": 31.75
+      }
+    },
+    {
+      "end_mm": {
+        "x": 160.02,
+        "y": 59.69
+      },
+      "item_uuid": "d582d067-d052-48ee-a31f-a248c2d5b826",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 157.48,
+        "y": 59.69
+      }
+    },
+    {
+      "end_mm": {
+        "x": 99.06,
+        "y": 105.41
+      },
+      "item_uuid": "f4626e93-0d32-41b1-a3d7-533f76eb0067",
+      "kind": "wire",
+      "locked": false,
+      "start_mm": {
+        "x": 68.58,
+        "y": 105.41
+      }
+    }
+  ],
+  "semantics": "native objects only; no semantic net expansion or write authority"
+}

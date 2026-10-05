@@ -1,0 +1,4603 @@
+[
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "lib_id": "power:GND",
+      "reference": "U1",
+      "pin": "23"
+    },
+    "result": {
+      "after_snapshot_id": "a5eb5edc4134772b6df6ceca5ce7227add86480fbd92c5b860436aa44719eab6",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "23",
+          "reference": "U1"
+        },
+        "changed_nets_count": 1,
+        "changed_pins_count": 0,
+        "created_uuid": "7586f5c8-70d6-462b-9210-e3b6fac97911",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR01",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "d5d24d5b-c7ce-40d5-90a2-f449101e7ee6",
+      "operation_id": "6b5dd834-0515-8c6f-8ff2-90cde735ac57",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "d5d24d5b-c7ce-40d5-90a2-f449101e7ee6",
+      "lib_id": "Regulator_Linear:AMS1117-3.3",
+      "reference": "U2",
+      "x": 60.96,
+      "y": 45.72
+    },
+    "result": {
+      "after_snapshot_id": "8e88afa440be0f815c9a415ad52a86f1de60c4f7ef38128e6e700f775113b6fe",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 3,
+        "changed_pins_count": 3,
+        "created_uuid": "9ba18adf-862d-4edc-890a-1fd6ae58f276",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 60.96,
+          "y": 45.72
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "0b7f6e26-b2c9-4a7c-a0c3-502c39b2650a",
+      "operation_id": "4ae17dca-c932-8a13-872a-6d9dd02057d1",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "0b7f6e26-b2c9-4a7c-a0c3-502c39b2650a",
+      "lib_id": "Connector_Generic:Conn_01x02",
+      "reference": "J1",
+      "x": 20.32,
+      "y": 45.72
+    },
+    "result": {
+      "after_snapshot_id": "5f8cda7f5949797a3493ddc1641e6401e25ad9a89805c86adf776b8d2e3f6b19",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "46a1d449-3505-4263-a6dd-a68ca83a0834",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 20.32,
+          "y": 45.72
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "52122c42-2e7b-42d8-bf83-e96d41f72ea7",
+      "operation_id": "72ef6a9a-e2e5-8bc8-9a85-bba4e00e4a06",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "52122c42-2e7b-42d8-bf83-e96d41f72ea7",
+      "lib_id": "Device:C",
+      "reference": "C1",
+      "x": 35.56,
+      "y": 55.88
+    },
+    "result": {
+      "after_snapshot_id": "613bd37a4b176c32e2fc21e9403cb8f80ecfdc2fe64c71f30f5efc5a7a62c04b",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "912f22e6-303d-4afe-808f-14d42989d2bf",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 35.56,
+          "y": 55.88
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "ed2a8164-43cc-440d-8d1c-1e4b26753158",
+      "operation_id": "4b1a2476-ee21-828f-a6c5-d6e9114699a2",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "ed2a8164-43cc-440d-8d1c-1e4b26753158",
+      "lib_id": "Device:C_Polarized",
+      "reference": "C2",
+      "x": 86.36,
+      "y": 55.88
+    },
+    "result": {
+      "after_snapshot_id": "54513854192d89bf1b43800f2e36f3af5312892ee422d009eefa04a7c2767490",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "408c9445-cee3-4d07-ab9d-33ba7becf53d",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 86.36,
+          "y": 55.88
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "9866e6b1-cdb3-4366-b0e5-b2e7ee85186c",
+      "operation_id": "e31fc948-7d28-8ec8-88ba-c7e15703aaee",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "9866e6b1-cdb3-4366-b0e5-b2e7ee85186c",
+      "lib_id": "Device:C",
+      "reference": "C3",
+      "x": 195.58,
+      "y": 35.56
+    },
+    "result": {
+      "after_snapshot_id": "1ec61b9f80f9081d93e654837d5c1fb7d338448e2d02c0893d506a361642adb3",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "bf1271e5-8855-4488-b766-0824c3454c53",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 195.58,
+          "y": 35.56
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "35d81582-91bd-4306-a87a-8b3543049d32",
+      "operation_id": "11ec85f4-1a03-86b3-95bb-6358a09d9ff8",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "35d81582-91bd-4306-a87a-8b3543049d32",
+      "lib_id": "Device:C",
+      "reference": "C4",
+      "x": 210.82,
+      "y": 35.56
+    },
+    "result": {
+      "after_snapshot_id": "f51b6c09a08fd94136803a98b7fd99bbce75a16c8e8ba763f4b81a94c3f92411",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "e4734c55-054b-44d9-af23-9de2bf3d7e0e",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 210.82,
+          "y": 35.56
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "c4db22e7-ea50-4e03-9c08-fab2c8a76694",
+      "operation_id": "30699917-0409-8d4e-900e-fb1d49c61909",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "c4db22e7-ea50-4e03-9c08-fab2c8a76694",
+      "lib_id": "Device:C",
+      "reference": "C5",
+      "x": 226.06,
+      "y": 35.56
+    },
+    "result": {
+      "after_snapshot_id": "e3838862155ed920b8d8f21714bbdd73fe121129ea0e4dba9526e09a4bc4ae6a",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "69a303fd-c564-4772-97de-7b68ab3300ba",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 226.06,
+          "y": 35.56
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "40682de2-1d30-408b-947e-a551efabc5e4",
+      "operation_id": "ec2b3f2b-1689-8f2f-9b0d-0f25843f3929",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "40682de2-1d30-408b-947e-a551efabc5e4",
+      "lib_id": "Device:C",
+      "reference": "C6",
+      "x": 241.3,
+      "y": 35.56
+    },
+    "result": {
+      "after_snapshot_id": "5cc283ecfdd9cc159e2a24981b65bf7511ec10a95b9093bb68ff834517d337e3",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "f9215a84-34b2-4353-9102-c0adc61cf373",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 241.3,
+          "y": 35.56
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "eaed63ea-2aad-4e0a-8876-19015f677ab2",
+      "operation_id": "01f7ff2c-1dd0-83a5-959f-6a96d7e8fd75",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "eaed63ea-2aad-4e0a-8876-19015f677ab2",
+      "lib_id": "Device:C",
+      "reference": "C7",
+      "x": 241.3,
+      "y": 66.04
+    },
+    "result": {
+      "after_snapshot_id": "bbab8dba2439cca6fcd8bd2d444ac1360dad4fcd06071a5f53bf7989bc96403c",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "055827ba-2726-45b3-8273-ad45f89d016f",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 241.3,
+          "y": 66.04
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "d812bbf6-abdb-4452-86d3-dbad5e7718dd",
+      "operation_id": "c2dade5a-e682-8c8d-9f63-a0fe706469fa",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "d812bbf6-abdb-4452-86d3-dbad5e7718dd",
+      "lib_id": "Device:C",
+      "reference": "C8",
+      "x": 256.54,
+      "y": 66.04
+    },
+    "result": {
+      "after_snapshot_id": "bbc7effc68cc1f65639b9f5792cb05a51af60c15fcc44081b12cdcae1152baa1",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "9f8e45aa-5755-4464-a147-51873179f232",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 256.54,
+          "y": 66.04
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "64f5f599-36a8-4e37-848c-8920ce7ba283",
+      "operation_id": "bd8aa3e1-ce75-8888-84e9-9b87d9d14298",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "64f5f599-36a8-4e37-848c-8920ce7ba283",
+      "lib_id": "Device:C",
+      "reference": "C9",
+      "x": 195.58,
+      "y": 66.04
+    },
+    "result": {
+      "after_snapshot_id": "caa9c78a07ad2c04d9cde23dccd554186e859afa935d0715767fde776ae7dd96",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "6fcd856e-2103-401d-be88-668d1d63a042",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 195.58,
+          "y": 66.04
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "09d666ca-2696-4b0d-9825-195522e78478",
+      "operation_id": "3a0ae5a4-50c3-8585-ac20-b0d60e5d956c",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "09d666ca-2696-4b0d-9825-195522e78478",
+      "lib_id": "Device:C",
+      "reference": "C10",
+      "x": 99.06,
+      "y": 110.49
+    },
+    "result": {
+      "after_snapshot_id": "0c177e1a656e623cf208b649cdef79e3541a4ccaa00435263113dbe22f6b261c",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "1ee12fd3-335c-44a5-9d84-695ff8ae1e0d",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 99.06,
+          "y": 110.49
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "c83413fa-3fcf-42ed-bd03-2823b66626e8",
+      "operation_id": "3e0afbc0-e977-843c-8056-e9f4c8df30c5",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "c83413fa-3fcf-42ed-bd03-2823b66626e8",
+      "lib_id": "Switch:SW_Push",
+      "reference": "SW1",
+      "x": 63.5,
+      "y": 105.41
+    },
+    "result": {
+      "after_snapshot_id": "f24b7e234459a176b4a9c1877d8a44d61cca62091260829b99920461db3d2c16",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "11250020-91ff-4bb5-ba4d-ec899cb9c233",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 63.5,
+          "y": 105.41
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "9eb16ebc-f46f-48e0-ac47-dbe1b0ae003d",
+      "operation_id": "3ebb31b3-b70a-8f30-9081-1d7fe1d6f462",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "9eb16ebc-f46f-48e0-ac47-dbe1b0ae003d",
+      "lib_id": "Device:R",
+      "reference": "R1",
+      "x": 111.76,
+      "y": 130.81
+    },
+    "result": {
+      "after_snapshot_id": "eec5a03ac7d692f3c42f52fff670267a53377c48132f9d4dcdbaf7281e0f6ed3",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "4ada36e6-3a7d-440f-ba6f-b5317762594d",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 111.76,
+          "y": 130.81
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "6abac167-d22f-4dc0-bd55-fa59d4e07bf8",
+      "operation_id": "a152bd55-16bf-878d-832a-4c0bfd5b8e19",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "6abac167-d22f-4dc0-bd55-fa59d4e07bf8",
+      "lib_id": "Device:R",
+      "reference": "R2",
+      "x": 127,
+      "y": 130.81
+    },
+    "result": {
+      "after_snapshot_id": "15e5210296d835642b3a699a145ef04b867af7a0c4745e6acbe3ab9643919939",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "9a3c7edc-7560-4ecf-bad3-f7855f4ba764",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 127,
+          "y": 130.81
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "68c79011-f06a-4373-af6a-e455f02cfb6d",
+      "operation_id": "a9b466a0-0233-8705-90c8-bef5deeb6618",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "68c79011-f06a-4373-af6a-e455f02cfb6d",
+      "lib_id": "Device:Crystal",
+      "reference": "Y1",
+      "x": 66.04,
+      "y": 160.02
+    },
+    "result": {
+      "after_snapshot_id": "cc1c77d30e3b432e8bb4b9238ad722493ccd18c8ad55b6246a2ed01b5a5506c0",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 66.04,
+          "y": 160.02
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "884f95d6-e2a7-40f4-8948-dd2879131a58",
+      "operation_id": "9c6e668e-56f4-832b-bb67-4f76b19d3a9b",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "884f95d6-e2a7-40f4-8948-dd2879131a58",
+      "lib_id": "Device:C",
+      "reference": "C11",
+      "x": 54.61,
+      "y": 172.72
+    },
+    "result": {
+      "after_snapshot_id": "a8d9c02d39f693ced0511dd8fa345f5bb117f42db1abed43d106abbfd6d3a5a2",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 54.61,
+          "y": 172.72
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "3db6ec4d-c1a7-46c4-a98a-5cac081e28d6",
+      "operation_id": "f9f4bfda-4386-83d0-98bd-98df791b822a",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "3db6ec4d-c1a7-46c4-a98a-5cac081e28d6",
+      "lib_id": "Device:C",
+      "reference": "C12",
+      "x": 77.47,
+      "y": 172.72
+    },
+    "result": {
+      "after_snapshot_id": "d3184da8cf2efa0aa754c3ac1833fa5ebb66a5d4fa35d0faf72fd60381ec12ed",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 77.47,
+          "y": 172.72
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "f4ff899c-7780-4975-a976-13d0ac6a8c38",
+      "operation_id": "4e51c00a-e0a4-8855-b9cf-ee1ddac7e45a",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "f4ff899c-7780-4975-a976-13d0ac6a8c38",
+      "lib_id": "Device:R",
+      "reference": "R3",
+      "x": 99.06,
+      "y": 160.02
+    },
+    "result": {
+      "after_snapshot_id": "ff383d135f4da315dcfb97f5e298633e032a2b5c60bf81e797fefc2b129b6513",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 2,
+        "changed_pins_count": 2,
+        "created_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 99.06,
+          "y": 160.02
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "0fb41ff5-2cb4-4914-a55c-bb1745009e06",
+      "operation_id": "3f5bf0f9-d4fc-89f0-86f6-9d3d66061ed2",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_place_component",
+    "args": {
+      "context_token": "0fb41ff5-2cb4-4914-a55c-bb1745009e06",
+      "lib_id": "Connector_Generic:Conn_01x05",
+      "reference": "J2",
+      "x": 226.06,
+      "y": 105.41
+    },
+    "result": {
+      "after_snapshot_id": "eccf92fa0298b8b1a4cb344941ea5f36184ce360c7d1b98f5a27b7f5c14a9f83",
+      "change": {
+        "added_components_count": 1,
+        "changed_nets_count": 5,
+        "changed_pins_count": 5,
+        "created_uuid": "c6797b45-eebb-424f-af58-c6dc0a094c08",
+        "metadata_changed": true,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 226.06,
+          "y": 105.41
+        },
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "154ce838-937d-47e2-85a0-d726b9711a54",
+      "operation_id": "4bf7b873-2cfd-877c-8335-d09ae3de93b8",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "154ce838-937d-47e2-85a0-d726b9711a54",
+      "reference": "C1",
+      "value": "10u/10V X7R"
+    },
+    "result": {
+      "after_snapshot_id": "5c545d5a9fc786ae7f8d5c8738965ce39d87140456281e21f95f651e530cf075",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "912f22e6-303d-4afe-808f-14d42989d2bf"
+      },
+      "next_context_token": "1926233c-ca64-43be-852c-35cc1f99f138",
+      "operation_id": "35cd3790-1a2f-839c-80b4-3ded5d20f7c1",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "1926233c-ca64-43be-852c-35cc1f99f138",
+      "reference": "C2",
+      "value": "22u/10V tantalum"
+    },
+    "result": {
+      "after_snapshot_id": "66d684e69a6081fdf30b3f667c548cb3f9867608ec781345571fecd8b6bfc865",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "408c9445-cee3-4d07-ab9d-33ba7becf53d"
+      },
+      "next_context_token": "8c788181-9a29-4593-989d-cb6eee34553b",
+      "operation_id": "417ee550-0110-83cd-be78-22647b1d5fc4",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "8c788181-9a29-4593-989d-cb6eee34553b",
+      "reference": "C3",
+      "value": "100n"
+    },
+    "result": {
+      "after_snapshot_id": "717b136f864a0367f7f266a098185a35fc9171dcb232e789dbe636ce26b23ca8",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "bf1271e5-8855-4488-b766-0824c3454c53"
+      },
+      "next_context_token": "c94d4669-148e-4638-b4c2-4e74dee8e259",
+      "operation_id": "da8b3e5a-2976-867f-9f1b-312492be75e3",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "c94d4669-148e-4638-b4c2-4e74dee8e259",
+      "reference": "C4",
+      "value": "100n"
+    },
+    "result": {
+      "after_snapshot_id": "06bdaaed173e7e608fe504b5dc5cc33b450ee2ecf6a71741db963cf0f59a19d8",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "e4734c55-054b-44d9-af23-9de2bf3d7e0e"
+      },
+      "next_context_token": "2943a22b-2496-4a70-98b0-8a504df31109",
+      "operation_id": "0856ea60-91ee-841b-a7b4-92cdd76bc1c5",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "2943a22b-2496-4a70-98b0-8a504df31109",
+      "reference": "C5",
+      "value": "100n"
+    },
+    "result": {
+      "after_snapshot_id": "100511f843e5aa6359fed46b5e26f14ce28eb528f0cdd6eb221cba5202b141e0",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "69a303fd-c564-4772-97de-7b68ab3300ba"
+      },
+      "next_context_token": "f2b5e0bf-abb3-47be-8bd6-660d546d438a",
+      "operation_id": "abc7645c-e458-88de-a84e-5c3968220435",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "f2b5e0bf-abb3-47be-8bd6-660d546d438a",
+      "reference": "C6",
+      "value": "4.7u"
+    },
+    "result": {
+      "after_snapshot_id": "098067cbfbb0e6f92786d837f5dce76d0e23d1d652da7fac52a29064030d2ff1",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "f9215a84-34b2-4353-9102-c0adc61cf373"
+      },
+      "next_context_token": "2b280e82-95f3-4a98-957e-3740574d236c",
+      "operation_id": "66684a6b-3269-8989-a422-b1763a9b5303",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "2b280e82-95f3-4a98-957e-3740574d236c",
+      "reference": "C7",
+      "value": "1u"
+    },
+    "result": {
+      "after_snapshot_id": "0220165e771b9584ebabce331a28820427d6c110123f72905aedc726b669268c",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "055827ba-2726-45b3-8273-ad45f89d016f"
+      },
+      "next_context_token": "3554f1a0-fe93-44eb-82bc-5eea5f8e4efc",
+      "operation_id": "bd091782-3289-8810-b381-33a7bd439c54",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "3554f1a0-fe93-44eb-82bc-5eea5f8e4efc",
+      "reference": "C8",
+      "value": "10n"
+    },
+    "result": {
+      "after_snapshot_id": "52d1ef58a8fb6d4061399128ef6a2eca88cceeed152153366f8eec9c7dd96031",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "9f8e45aa-5755-4464-a147-51873179f232"
+      },
+      "next_context_token": "2ae7353e-684d-407e-8b98-4ea027c9d36b",
+      "operation_id": "3ccc95f3-0068-8ac7-adf2-e999459f2e2d",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "2ae7353e-684d-407e-8b98-4ea027c9d36b",
+      "reference": "C9",
+      "value": "100n"
+    },
+    "result": {
+      "after_snapshot_id": "dbb7d55f069ac39f8855f97f503ec739963ab855f37a781580e4e57d53832f03",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "6fcd856e-2103-401d-be88-668d1d63a042"
+      },
+      "next_context_token": "0994d599-310d-431b-ae31-1ad764308cef",
+      "operation_id": "b39decb2-b4a7-845b-bccc-85dbcde6c298",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "0994d599-310d-431b-ae31-1ad764308cef",
+      "reference": "C10",
+      "value": "100n"
+    },
+    "result": {
+      "after_snapshot_id": "50385d2023d887c0d14f1d5ec0a05e7dac2244e007e9b1226e8dcadfdddb351e",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "1ee12fd3-335c-44a5-9d84-695ff8ae1e0d"
+      },
+      "next_context_token": "ffbea1e2-a5a2-402e-9a09-8592f5a0a199",
+      "operation_id": "07664435-cfba-8d85-b40c-a0213f669720",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "ffbea1e2-a5a2-402e-9a09-8592f5a0a199",
+      "reference": "C11",
+      "value": "22p (provisional)"
+    },
+    "result": {
+      "after_snapshot_id": "c800b24bc2aac494a7ccad84db74eb84f71e82c886ea38c68a256abb3eb87a59",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d"
+      },
+      "next_context_token": "1702168b-47d7-4572-93e4-c9dac3ae10c8",
+      "operation_id": "7cd04e76-a846-85e3-97a4-ea90f00a1e0c",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "1702168b-47d7-4572-93e4-c9dac3ae10c8",
+      "reference": "C12",
+      "value": "22p (provisional)"
+    },
+    "result": {
+      "after_snapshot_id": "a1f6896b640f20e7f50a869e812002a4a2b38633092072680d3e451d4706b54f",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9"
+      },
+      "next_context_token": "16b86b62-ca2c-40b7-9eee-7d718490fb0e",
+      "operation_id": "38829db4-664d-8282-947a-b161874c4f1d",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "16b86b62-ca2c-40b7-9eee-7d718490fb0e",
+      "reference": "R1",
+      "value": "10k"
+    },
+    "result": {
+      "after_snapshot_id": "1a9160118bbdd3b85e631298adb694dc2b2b9b5724522220c5815ca3f0528d05",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "4ada36e6-3a7d-440f-ba6f-b5317762594d"
+      },
+      "next_context_token": "7e92a70e-4269-4fcd-9930-0c4f8db6b223",
+      "operation_id": "8a0b3a17-1724-85af-8bf9-4bc7d48a1763",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "7e92a70e-4269-4fcd-9930-0c4f8db6b223",
+      "reference": "R2",
+      "value": "10k"
+    },
+    "result": {
+      "after_snapshot_id": "e138a3af0777b30f0a54423d8cae5ef012c6f719796bd7f839e70f55755b7587",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "9a3c7edc-7560-4ecf-bad3-f7855f4ba764"
+      },
+      "next_context_token": "68b833f0-effc-4534-ba99-3db41bef8489",
+      "operation_id": "542d5e4c-8311-8b79-926c-fd58634a18f6",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "68b833f0-effc-4534-ba99-3db41bef8489",
+      "reference": "R3",
+      "value": "0R (provisional)"
+    },
+    "result": {
+      "after_snapshot_id": "8211fcc57fe306cef52762cd81d81bda350c01c79fd41e51927a420c137af296",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11"
+      },
+      "next_context_token": "930ae9a3-1625-46ce-a2b3-81bd1b421d9b",
+      "operation_id": "9c197db4-5355-8c35-a75f-79f5a504ab91",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "930ae9a3-1625-46ce-a2b3-81bd1b421d9b",
+      "reference": "Y1",
+      "value": "8MHz (part TBD)"
+    },
+    "result": {
+      "after_snapshot_id": "0a3df453041e0ede9863a8bcc727784c2e88683ee16645c2e8784f07a3505daf",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513"
+      },
+      "next_context_token": "ee212013-349a-482b-b682-af83f7edb0b0",
+      "operation_id": "eb4e3582-e40e-895d-a0d3-f7c3d31aee05",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "ee212013-349a-482b-b682-af83f7edb0b0",
+      "reference": "J1",
+      "value": "5V INPUT"
+    },
+    "result": {
+      "after_snapshot_id": "07fe4106e0141fbd039b6ca3e01a4696b33f00ba9582b5d9730da3551c3990e4",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "46a1d449-3505-4263-a6dd-a68ca83a0834"
+      },
+      "next_context_token": "e6d53dc9-4e25-4487-9738-e4084f7b7c1c",
+      "operation_id": "e7ff781c-a913-80b5-bded-9208f614d068",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "e6d53dc9-4e25-4487-9738-e4084f7b7c1c",
+      "reference": "J2",
+      "value": "SWD VTREF/IO/CLK/GND/NRST"
+    },
+    "result": {
+      "after_snapshot_id": "f3ea6ca8b40297c705f079d19b85565e88857a955045974e43fcf02dd2928974",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "c6797b45-eebb-424f-af58-c6dc0a094c08"
+      },
+      "next_context_token": "1562baf5-c374-414d-9469-d251b13e4ffa",
+      "operation_id": "3372d4d9-4475-8e1e-8c25-9339239117cf",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "1562baf5-c374-414d-9469-d251b13e4ffa",
+      "reference": "SW1",
+      "value": "RESET"
+    },
+    "result": {
+      "after_snapshot_id": "1b841f513d7b63a22d6d1a6cc2af4c538d223627b71aa62ae773e0c15007480c",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "11250020-91ff-4bb5-ba4d-ec899cb9c233"
+      },
+      "next_context_token": "5330ae44-a370-4e4b-ad55-ddcfbb474ac3",
+      "operation_id": "49911949-a84d-813a-abd0-e3ecb047526e",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_rotate_component",
+    "args": {
+      "context_token": "5330ae44-a370-4e4b-ad55-ddcfbb474ac3",
+      "reference": "J1",
+      "rotation_degrees": 180
+    },
+    "result": {
+      "after_snapshot_id": "fae510fc8cdd948a946ace259c37dcdc41d534393eba92cd303035eeb9d1cea6",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 20.32,
+          "y": 45.72
+        },
+        "removed_components_count": 0,
+        "rotation_degrees": 180,
+        "topology_changed": false,
+        "updated_uuid": "46a1d449-3505-4263-a6dd-a68ca83a0834"
+      },
+      "next_context_token": "a97491a9-1c39-4127-b9c9-a9f73456a30f",
+      "operation_id": "d7a40891-4dff-82bb-abba-0ccc7a9ba58e",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_rotate_component",
+    "args": {
+      "context_token": "a97491a9-1c39-4127-b9c9-a9f73456a30f",
+      "reference": "R3",
+      "rotation_degrees": 90
+    },
+    "result": {
+      "after_snapshot_id": "7d18d83db8ecfdd02fe551a5fd1d5c35cd78ed3bf9262d3e0b124ecb1b262965",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "position_mm": {
+          "x": 99.06,
+          "y": 160.02
+        },
+        "removed_components_count": 0,
+        "rotation_degrees": 90,
+        "topology_changed": false,
+        "updated_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11"
+      },
+      "next_context_token": "8bb56bdf-5a2f-4ba0-b6ad-30e277aa29a6",
+      "operation_id": "9a8bab0e-499b-83af-b4b2-b1290f7d9817",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "8bb56bdf-5a2f-4ba0-b6ad-30e277aa29a6",
+      "from": {
+        "reference": "U1",
+        "pin": "24"
+      },
+      "to": {
+        "reference": "U1",
+        "pin": "36"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "9a44a4c8aff74a6995fff7053cb81b1dcb886c89a2040d43fc5117445c2f3b4a",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "connected_pins": [
+          {
+            "pin": "24",
+            "reference": "U1"
+          },
+          {
+            "pin": "36",
+            "reference": "U1"
+          }
+        ],
+        "created_uuids": [
+          "d582d067-d052-48ee-a31f-a248c2d5b826"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "6d68c22e-9f6b-4ac0-9d7c-9a24798a1059",
+      "operation_id": "f894e0d4-aa40-8191-9472-71beb8669d5d",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "6d68c22e-9f6b-4ac0-9d7c-9a24798a1059",
+      "from": {
+        "reference": "U1",
+        "pin": "36"
+      },
+      "to": {
+        "reference": "U1",
+        "pin": "48"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "9f18ee28295ca4ed6457ea8e5a5a085bb2da39704da6cbef78a5b8286cc3b9b3",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 3,
+        "connected_pins": [
+          {
+            "pin": "36",
+            "reference": "U1"
+          },
+          {
+            "pin": "48",
+            "reference": "U1"
+          }
+        ],
+        "created_uuids": [
+          "05d81067-4c46-4e2a-ba1b-57eed504b6bc"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "e9b73267-fe56-40a4-91e9-8602b32cec69",
+      "operation_id": "fd01776e-c5dd-859d-8b29-b975439ebdef",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "e9b73267-fe56-40a4-91e9-8602b32cec69",
+      "from": {
+        "reference": "U1",
+        "pin": "1"
+      },
+      "to": {
+        "reference": "U1",
+        "pin": "24"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "091fde7f16e3bf5c33cee690f8a4c85d5cf190c220b632cbd774efa0eca61a2e",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 4,
+        "connected_pins": [
+          {
+            "pin": "1",
+            "reference": "U1"
+          },
+          {
+            "pin": "24",
+            "reference": "U1"
+          }
+        ],
+        "created_uuids": [
+          "104a9693-1ec6-4061-bf8e-7f1a3fdd1b03"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "91cdde23-7ba7-4924-bb6d-22b19c199cfa",
+      "operation_id": "2c12850d-6d89-859d-966e-9a19c80ddfca",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "91cdde23-7ba7-4924-bb6d-22b19c199cfa",
+      "from": {
+        "reference": "U1",
+        "pin": "9"
+      },
+      "to": {
+        "reference": "U1",
+        "pin": "48"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "795d6093029b787547d3601dcb35719f89786190b52d9f5b2dff5c244d3b53f1",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 5,
+        "connected_pins": [
+          {
+            "pin": "9",
+            "reference": "U1"
+          },
+          {
+            "pin": "48",
+            "reference": "U1"
+          }
+        ],
+        "created_uuids": [
+          "05aed5df-4c55-437d-ab5c-11341ad55ec1"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "60b399f6-c9fb-4b0a-bc8a-9c366e4381e2",
+      "operation_id": "d1b3eba9-228f-86a3-8785-d3b9c93a1f03",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "60b399f6-c9fb-4b0a-bc8a-9c366e4381e2",
+      "from": {
+        "reference": "U2",
+        "pin": "3"
+      },
+      "to": {
+        "reference": "C1",
+        "pin": "1"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "07c743d6a5052a7c6707352451ba748ab467a62b7e2cd75836a7a5ded321b2d5",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "connected_pins": [
+          {
+            "pin": "3",
+            "reference": "U2"
+          },
+          {
+            "pin": "1",
+            "reference": "C1"
+          }
+        ],
+        "created_uuids": [
+          "23880507-6460-4773-9a51-d903b5e52550",
+          "b5f91354-4c53-4cb8-937f-1b0ef79769dc"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "22374710-8d4b-4128-90b2-0eaa00b957e9",
+      "operation_id": "df93e570-d5c5-8583-a903-d0bec5cb9dde",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "22374710-8d4b-4128-90b2-0eaa00b957e9",
+      "from": {
+        "reference": "U2",
+        "pin": "2"
+      },
+      "to": {
+        "reference": "C2",
+        "pin": "1"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "b9617564c1da4445a6b8a27165665a6e1b02f63a6c08c40b4aa8dd2d3281ead6",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "connected_pins": [
+          {
+            "pin": "2",
+            "reference": "U2"
+          },
+          {
+            "pin": "1",
+            "reference": "C2"
+          }
+        ],
+        "created_uuids": [
+          "0ff28224-fd98-4137-a9b2-5c68b92f658d",
+          "4bb919ac-af9c-413f-9126-01b187e4bbbd"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "b8eb25de-d3bb-4a99-ae15-70e38768532e",
+      "operation_id": "0e98f336-62f5-8410-beb8-7c92aaa318e0",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "b8eb25de-d3bb-4a99-ae15-70e38768532e",
+      "from": {
+        "reference": "SW1",
+        "pin": "2"
+      },
+      "to": {
+        "reference": "C10",
+        "pin": "1"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "010b1ad1ec2f7613777c62c5405184f1204ec92a49dad248d843b8bc20db19df",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "connected_pins": [
+          {
+            "pin": "2",
+            "reference": "SW1"
+          },
+          {
+            "pin": "1",
+            "reference": "C10"
+          }
+        ],
+        "created_uuids": [
+          "96f75ca3-16a8-45c0-bfcb-2ce7c2fa0d46",
+          "f4626e93-0d32-41b1-a3d7-533f76eb0067"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "75d5b46a-0eb1-48b9-a339-5d9fcaeff785",
+      "operation_id": "4e2eb55b-4ebb-8595-b04f-6168c4e75cde",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "75d5b46a-0eb1-48b9-a339-5d9fcaeff785",
+      "from": {
+        "reference": "Y1",
+        "pin": "1"
+      },
+      "to": {
+        "reference": "C11",
+        "pin": "1"
+      },
+      "route_order": "vertical_first"
+    },
+    "result": {
+      "after_snapshot_id": "0eecf9dbaa274deb0c0e17c875ada3d1f48aeb648621e5fdcdf688de1dc8d1eb",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "connected_pins": [
+          {
+            "pin": "1",
+            "reference": "Y1"
+          },
+          {
+            "pin": "1",
+            "reference": "C11"
+          }
+        ],
+        "created_uuids": [
+          "0c0c7026-4ae2-410b-9f12-bc9f11914f51",
+          "27846743-27ad-4afa-9647-4c8b56c0df73"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "42ed3b22-3245-4b87-a750-479d6a638dfc",
+      "operation_id": "d5537b2d-ca16-8a80-8a91-0654d33f39fb",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "42ed3b22-3245-4b87-a750-479d6a638dfc",
+      "from": {
+        "reference": "Y1",
+        "pin": "2"
+      },
+      "to": {
+        "reference": "C12",
+        "pin": "1"
+      },
+      "route_order": "vertical_first"
+    },
+    "result": {
+      "after_snapshot_id": "6d07231502fcf2dbacbe2f0034544ae876c2b8bcdf3a669c53cedd166f8d6563",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "connected_pins": [
+          {
+            "pin": "2",
+            "reference": "Y1"
+          },
+          {
+            "pin": "1",
+            "reference": "C12"
+          }
+        ],
+        "created_uuids": [
+          "b2a0dbab-a894-4565-a729-3de53689cdd4",
+          "baded630-25ff-4d9e-a8c9-568dccb7920c"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "968c14dd-82fd-44c6-9bf6-67bf67586dbc",
+      "operation_id": "060c9aa8-56e2-8faa-bcdd-1268c6aa6d8f",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "968c14dd-82fd-44c6-9bf6-67bf67586dbc",
+      "from": {
+        "reference": "Y1",
+        "pin": "2"
+      },
+      "to": {
+        "reference": "R3",
+        "pin": "2"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "operation_id": "12880a0b-aea1-8af6-83b2-7febee006787",
+      "reason": "route crosses an intermediate pin",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "status": "refused",
+      "write_attempted": false
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "b42237c1-eb53-4eeb-9a5d-9cfe8becfb4f",
+      "from": {
+        "reference": "Y1",
+        "pin": "2"
+      },
+      "to": {
+        "reference": "R3",
+        "pin": "1"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "af4ed209200282bd46bf23ed67fd9085614f0832d529b549019a780be8c66cb8",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 3,
+        "connected_pins": [
+          {
+            "pin": "2",
+            "reference": "Y1"
+          },
+          {
+            "pin": "1",
+            "reference": "R3"
+          }
+        ],
+        "created_uuids": [
+          "549697af-01ae-4286-8d26-c195ec7fe511"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "906ff7dd-cbf0-4c8b-bde1-bf52e705031d",
+      "operation_id": "2e713b86-c748-8bb1-b2c1-a39324e382e6",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "906ff7dd-cbf0-4c8b-bde1-bf52e705031d",
+      "from": {
+        "reference": "C3",
+        "pin": "1"
+      },
+      "to": {
+        "reference": "C4",
+        "pin": "1"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "dcadb6cba550e056007410933cb34ce7a7b88b29fcbefcdb09db60d592f4f3af",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "connected_pins": [
+          {
+            "pin": "1",
+            "reference": "C3"
+          },
+          {
+            "pin": "1",
+            "reference": "C4"
+          }
+        ],
+        "created_uuids": [
+          "ad0ccae3-2fa3-466f-8a96-b8a5b631f5e0"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "1e5a23b8-3f06-4d99-8ac2-4597efed9d01",
+      "operation_id": "076c22d4-a614-85f2-9798-e6629a96be93",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "1e5a23b8-3f06-4d99-8ac2-4597efed9d01",
+      "from": {
+        "reference": "C4",
+        "pin": "1"
+      },
+      "to": {
+        "reference": "C5",
+        "pin": "1"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "94a2af41df422972e35ff92fedd94e35998c474d0db88ce88bc5c9fd72167cce",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 3,
+        "connected_pins": [
+          {
+            "pin": "1",
+            "reference": "C4"
+          },
+          {
+            "pin": "1",
+            "reference": "C5"
+          }
+        ],
+        "created_uuids": [
+          "c2cb6d72-cafa-4959-9d0e-310d60db810e"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "c345f070-2c21-4f8b-92d2-ebdf3aa6a508",
+      "operation_id": "055c8fb0-308f-89e0-aa90-a42cbb0f1cbd",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "c345f070-2c21-4f8b-92d2-ebdf3aa6a508",
+      "from": {
+        "reference": "C5",
+        "pin": "1"
+      },
+      "to": {
+        "reference": "C6",
+        "pin": "1"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "d23205f1e1b00f95d8d48717c6ff5c82c44e761a1d466e03a7ea39138a9ee897",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 4,
+        "connected_pins": [
+          {
+            "pin": "1",
+            "reference": "C5"
+          },
+          {
+            "pin": "1",
+            "reference": "C6"
+          }
+        ],
+        "created_uuids": [
+          "0459d6dd-2548-4bdc-afda-3f2b2c541450"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "14e75ff4-dadf-418c-b959-1c8a8706026f",
+      "operation_id": "51bd8084-244e-88b6-9267-2dba026d0d6f",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "14e75ff4-dadf-418c-b959-1c8a8706026f",
+      "from": {
+        "reference": "C3",
+        "pin": "2"
+      },
+      "to": {
+        "reference": "C4",
+        "pin": "2"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "06671ce4c162f2c0cfbac38797c8a29e46a9860f524a047c72a9f4dd39273842",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "connected_pins": [
+          {
+            "pin": "2",
+            "reference": "C3"
+          },
+          {
+            "pin": "2",
+            "reference": "C4"
+          }
+        ],
+        "created_uuids": [
+          "2c5209e9-2e0f-4e59-984e-3df012673a7c"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "26b8a196-27bc-41f6-9753-a80f77068070",
+      "operation_id": "be701974-ca2e-8563-a84b-ef01ece5cdc8",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "26b8a196-27bc-41f6-9753-a80f77068070",
+      "from": {
+        "reference": "C4",
+        "pin": "2"
+      },
+      "to": {
+        "reference": "C5",
+        "pin": "2"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "bdd0014a8891aa70b44cac7d0386451ddc3fae4621579793c7f4bfaa0a7f0c72",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 3,
+        "connected_pins": [
+          {
+            "pin": "2",
+            "reference": "C4"
+          },
+          {
+            "pin": "2",
+            "reference": "C5"
+          }
+        ],
+        "created_uuids": [
+          "bcfc700c-3929-400e-836e-3e64b9c4ffc2"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "cf9c6196-aa73-4c49-a170-d07c0018c012",
+      "operation_id": "85453955-7e6f-81b9-9785-39ab823dbd71",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "cf9c6196-aa73-4c49-a170-d07c0018c012",
+      "from": {
+        "reference": "C5",
+        "pin": "2"
+      },
+      "to": {
+        "reference": "C6",
+        "pin": "2"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "5bef055da16817630cfc3e2531e2d89f4e328d0e0270e2da059fd41f4635c830",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 4,
+        "connected_pins": [
+          {
+            "pin": "2",
+            "reference": "C5"
+          },
+          {
+            "pin": "2",
+            "reference": "C6"
+          }
+        ],
+        "created_uuids": [
+          "1e37ce04-fadc-4857-b6fb-69c7c4b591cf"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "ced41ffd-8073-4bf3-86dc-9858e91d26fe",
+      "operation_id": "723b8d5e-fd5a-8f2e-8b1d-a761b2872027",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "ced41ffd-8073-4bf3-86dc-9858e91d26fe",
+      "from": {
+        "reference": "C7",
+        "pin": "1"
+      },
+      "to": {
+        "reference": "C8",
+        "pin": "1"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "4d6a50a203f29217575ddf902c5133af47467e4454875bdb2e34b24f2ea218d0",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "connected_pins": [
+          {
+            "pin": "1",
+            "reference": "C7"
+          },
+          {
+            "pin": "1",
+            "reference": "C8"
+          }
+        ],
+        "created_uuids": [
+          "a3470f8a-dca8-49be-aac8-c07a7f6644b3"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "37e913a4-63f0-4019-b0b3-5acf2b0c8856",
+      "operation_id": "7e34ff8b-4316-8350-80fe-ad4c96364891",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_connect_pins",
+    "args": {
+      "context_token": "37e913a4-63f0-4019-b0b3-5acf2b0c8856",
+      "from": {
+        "reference": "C7",
+        "pin": "2"
+      },
+      "to": {
+        "reference": "C8",
+        "pin": "2"
+      },
+      "route_order": "horizontal_first"
+    },
+    "result": {
+      "after_snapshot_id": "7c4190ffd4325fea7053e784177016785f7145e1a4c08255622c861e29cbc71f",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "connected_pins": [
+          {
+            "pin": "2",
+            "reference": "C7"
+          },
+          {
+            "pin": "2",
+            "reference": "C8"
+          }
+        ],
+        "created_uuids": [
+          "24935c37-10d5-4d05-83f8-bef0b3882f66"
+        ],
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "5241b5bb-c7c1-4649-8ab1-aef2868c0809",
+      "operation_id": "421af75e-4cb7-8785-9511-35f99da2348b",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "5241b5bb-c7c1-4649-8ab1-aef2868c0809",
+      "reference": "U1",
+      "pin": "36",
+      "lib_id": "power:+3V3"
+    },
+    "result": {
+      "after_snapshot_id": "319299ba0009519d23368c39cf002319915900d141a5b6c5afe7b3f33461c137",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "36",
+          "reference": "U1"
+        },
+        "changed_nets_count": 1,
+        "changed_pins_count": 0,
+        "created_uuid": "4bf48bfe-ddf9-41bc-92a1-450b4835022c",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR02",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "446d5261-7bcf-4e6e-a8ad-a97223cde8aa",
+      "operation_id": "5472aa8a-a65d-897c-88a6-da7e4fced66a",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "446d5261-7bcf-4e6e-a8ad-a97223cde8aa",
+      "reference": "U1",
+      "pin": "8",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "5c0db9336dc73a85385f6a3cd5c2f8236e8e8547ea09216372fa6d5bbb3cd58e",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "8",
+          "reference": "U1"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 4,
+        "created_uuid": "e35f3ffc-ac2e-46d2-9cb2-9b1dc8a3718e",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR03",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "8dac88a7-841d-4106-8168-88b2f33663fc",
+      "operation_id": "c082741a-001c-846f-9b87-c26a1681ce58",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "8dac88a7-841d-4106-8168-88b2f33663fc",
+      "reference": "U2",
+      "pin": "3",
+      "lib_id": "power:+5V"
+    },
+    "result": {
+      "after_snapshot_id": "3131b29114bf6ca69509f877ef2e0674e9e388bbc2dd3d9e69a79b0a864fc21d",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "3",
+          "reference": "U2"
+        },
+        "changed_nets_count": 1,
+        "changed_pins_count": 0,
+        "created_uuid": "13a7af5c-4f8e-4e53-9a2d-5b06b98fe2ad",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR04",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "846d0a1b-1a80-4f5e-9daf-f41f301b555a",
+      "operation_id": "2a1c8d71-fe54-8445-9aca-7fc8e155641f",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "846d0a1b-1a80-4f5e-9daf-f41f301b555a",
+      "reference": "U2",
+      "pin": "2",
+      "lib_id": "power:+3V3"
+    },
+    "result": {
+      "after_snapshot_id": "663f05f7fdb817ccd8a8e3583ccac7e998ef3b60242b5c3cc93a6147ea9f608d",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "U2"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 7,
+        "created_uuid": "959128ac-1e1d-44f1-b7f0-26a9ecafdc43",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR05",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "299fa40c-8c15-4513-bb39-a58d2c3375b3",
+      "operation_id": "da956fc7-7ffb-8a00-8113-e2f927833938",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "299fa40c-8c15-4513-bb39-a58d2c3375b3",
+      "reference": "U2",
+      "pin": "1",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "970989cbd58aac9a47303ac356a475d281dd745b06ed643240bf240aa7456311",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "1",
+          "reference": "U2"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 5,
+        "created_uuid": "22de2280-c82f-4c58-8212-facafcf49510",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR06",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "f5163dea-4c6c-440f-af6d-132c6323e962",
+      "operation_id": "4b210dad-afcb-89f9-8d1e-b10d091161fc",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "f5163dea-4c6c-440f-af6d-132c6323e962",
+      "reference": "C1",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "186e50b7e32bee6f63fe960e92d60e6cbdbd149eb845ab76c0a665abd29661b2",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "C1"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 6,
+        "created_uuid": "71cf08cd-f386-45f5-bf5a-a5c6b50668f5",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR07",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "49333245-a719-4c86-83b8-c1a02ca0d284",
+      "operation_id": "8975e4e2-46f1-8568-b9ed-a67559949f85",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "49333245-a719-4c86-83b8-c1a02ca0d284",
+      "reference": "C2",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "294a0dcf8e9e50d7dbe0c12b6027feb2332a22808e38ca455d988b290e7b38b1",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "C2"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 7,
+        "created_uuid": "27d0eed8-08ed-4588-9d90-48f737db91c6",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR08",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "22554c51-066b-4ac0-934e-8924b01cab6e",
+      "operation_id": "8a56df69-160b-8f3f-a440-a35d1d1fc55b",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "22554c51-066b-4ac0-934e-8924b01cab6e",
+      "reference": "J1",
+      "pin": "1",
+      "lib_id": "power:+5V"
+    },
+    "result": {
+      "after_snapshot_id": "7e1ecbfd072931433fe8a12a54029c02611abeae38e8122dd55310620974f692",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "1",
+          "reference": "J1"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 3,
+        "created_uuid": "aa3b130b-4800-4192-af56-9c78876fb906",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR09",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "b00c66b0-0f0f-439c-b698-c5782bd1385d",
+      "operation_id": "6f2a55e4-0f15-835d-afcc-2a97109f5385",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "b00c66b0-0f0f-439c-b698-c5782bd1385d",
+      "reference": "J1",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "f557b612a9aca4cbc6ee77e762b3fd47ccc619267e60ead98f5956d3ffe1fab6",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "J1"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 8,
+        "created_uuid": "4ae123ad-8b69-471c-8559-dbffb9869428",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR10",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "d77bea70-a388-40ed-a0ea-13b82fb3a3e6",
+      "operation_id": "61776df6-fe66-82be-8f9e-c36728c5a217",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "d77bea70-a388-40ed-a0ea-13b82fb3a3e6",
+      "reference": "C3",
+      "pin": "1",
+      "lib_id": "power:+3V3"
+    },
+    "result": {
+      "after_snapshot_id": "c131663d05db0a8d8d025c5ddabddb302360eb2d4911b12fce8f02f96ccf9fa1",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "1",
+          "reference": "C3"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 11,
+        "created_uuid": "594908c5-71f0-4a9d-b6b5-bd4d66b61ef5",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR11",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "09c4599b-49f5-48d1-8272-2fb5a7bb3626",
+      "operation_id": "181a965c-895e-899a-ae54-1f3959d1a667",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "09c4599b-49f5-48d1-8272-2fb5a7bb3626",
+      "reference": "C3",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "9fd76034128a69fa05b8aa153999b32e8056e4856db2d1ab7e0ea428d0f7b2c4",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "C3"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 12,
+        "created_uuid": "a58aaf6e-2d56-441f-b7d4-4a5ff3a83973",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR12",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "8cef4646-9553-4cdb-a3c1-69bb1013ea90",
+      "operation_id": "96387984-0248-88c9-98f4-076657208de1",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "8cef4646-9553-4cdb-a3c1-69bb1013ea90",
+      "reference": "C7",
+      "pin": "1",
+      "lib_id": "power:+3V3"
+    },
+    "result": {
+      "after_snapshot_id": "58ac76fb90caa326af944121eeb271776cb2e9f0b5974a742b53322979007c03",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "1",
+          "reference": "C7"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 13,
+        "created_uuid": "8c769e1f-24f2-411f-ba12-f3f799287f58",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR13",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "3e877ed1-f957-4a57-b91f-b3b18a3f1ec4",
+      "operation_id": "b75cc3ba-6488-8bed-9df6-5ac0cad00215",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "3e877ed1-f957-4a57-b91f-b3b18a3f1ec4",
+      "reference": "C7",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "0b9595d20ec5b95b7497c7cc055d795dbf30c4b5fd76aa9061607ec3d3482dab",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "C7"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 14,
+        "created_uuid": "e313ff9e-e6fc-4781-9dc2-3b3323e7abad",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR14",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "b421246b-87a7-4791-ad35-f2930acddd85",
+      "operation_id": "7942d412-93f5-83a1-b00f-6a28657c9349",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "b421246b-87a7-4791-ad35-f2930acddd85",
+      "reference": "C9",
+      "pin": "1",
+      "lib_id": "power:+3V3"
+    },
+    "result": {
+      "after_snapshot_id": "2f8fc6a2bd05a9000e5cdb53cc38f1384b9416fa8a77a6e97109c0e1ddef21e2",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "1",
+          "reference": "C9"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 14,
+        "created_uuid": "5246225e-be41-4760-b357-04fedeb98be5",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR15",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "13f72f5c-9465-4ad3-b416-8fae74efb6ec",
+      "operation_id": "f6f3a886-8e10-8e4f-8d0a-11dae6c41533",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "13f72f5c-9465-4ad3-b416-8fae74efb6ec",
+      "reference": "C9",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "2fe2c4f44af698a81cf0e91414d5dc664b3f6db6340ea18dab46e84bf6500954",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "C9"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 15,
+        "created_uuid": "fa84a9c0-4949-4e77-8c2d-1eecc80d5bdb",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR16",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "4986e188-56fe-45b0-8736-061e1184ccdb",
+      "operation_id": "567149e2-b62f-84df-9928-8c13b15e7523",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "4986e188-56fe-45b0-8736-061e1184ccdb",
+      "reference": "C10",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "2a0c948b3da5dd5ebe94eca2093b697b59fe4695252386eec31378d89e081132",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "C10"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 16,
+        "created_uuid": "3ce174db-9b84-4c93-85ae-88e5f5fec1e7",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR17",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "453738c9-6e19-4219-8022-8c9cd07ed9d9",
+      "operation_id": "e0310767-fbc4-8224-93c2-7b6f6609583e",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "453738c9-6e19-4219-8022-8c9cd07ed9d9",
+      "reference": "SW1",
+      "pin": "1",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "0d4f319ec7029d1cddbb6d9f8b2581136a1bb4f4618e6f5b59b85c21a28dc05d",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "1",
+          "reference": "SW1"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 17,
+        "created_uuid": "28021bc7-398b-4634-995e-89b126e336ae",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR18",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "4393385a-b2c8-478a-8398-e0f5d02dcc77",
+      "operation_id": "07fa1a45-1279-882c-8ec2-dbf982a2233f",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "4393385a-b2c8-478a-8398-e0f5d02dcc77",
+      "reference": "R1",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "69d180fed96714bbf820ef4a347f6cb0288eab47ff91d8b7e4253047bbdea963",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "R1"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 18,
+        "created_uuid": "0f2758a3-e4dc-4bee-af5c-fea2071d3282",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR19",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "cd52c00b-e2a3-46d5-ac0b-0353c5b1f2df",
+      "operation_id": "d20dc06f-162b-810f-bcc2-298a948d0b56",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "cd52c00b-e2a3-46d5-ac0b-0353c5b1f2df",
+      "reference": "R2",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "285fcefd4943fb4da86b36ebb18386f9503fcae787e01db9cd12c59cde7b3648",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "R2"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 19,
+        "created_uuid": "d5c2faff-6493-4e03-a0b8-0c6355bebb75",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR20",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "9dcab1ce-faeb-4130-ad5d-ccefb679d7eb",
+      "operation_id": "a6db3836-4ce5-86a0-9bc3-19c1b25576c9",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "9dcab1ce-faeb-4130-ad5d-ccefb679d7eb",
+      "reference": "C11",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "e7e76cdaa147ccf7a01c0ff8fbed02fe8ed2a104d53d3255df8c9c96415acdf8",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "C11"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 20,
+        "created_uuid": "b63661b1-40b5-4842-ac1f-a7bab24f904f",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR21",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "2838ba22-f93e-4ca0-a44a-4c1abb1727e2",
+      "operation_id": "d9bc3fab-aea8-8832-ad84-7e3c75c9f220",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "2838ba22-f93e-4ca0-a44a-4c1abb1727e2",
+      "reference": "C12",
+      "pin": "2",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "db53468ea73ccb30986f05816271c39d71c4a108fd88a2b878ee4a5ab3c1ece6",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "C12"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 21,
+        "created_uuid": "4424d7e0-face-4b10-ac06-d9b848de4a4d",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR22",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "a7678833-9fe1-4272-a4c3-25c5fe1bdbe2",
+      "operation_id": "3ac78f84-fa90-8335-901f-cba98d15c2e2",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "a7678833-9fe1-4272-a4c3-25c5fe1bdbe2",
+      "reference": "J2",
+      "pin": "1",
+      "lib_id": "power:+3V3"
+    },
+    "result": {
+      "after_snapshot_id": "f73e49e8b6a69b501bb722021aa25e36697a82216402f4eaa543e50ecafd07ee",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "1",
+          "reference": "J2"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 15,
+        "created_uuid": "50ff238d-41ab-423a-96f5-5a7d0f1fcdd6",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR23",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "e2369819-79ba-4bf1-9337-b6e1087538e6",
+      "operation_id": "d11ab77f-6d85-8354-b76f-6d5ff026638e",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "e2369819-79ba-4bf1-9337-b6e1087538e6",
+      "reference": "J2",
+      "pin": "4",
+      "lib_id": "power:GND"
+    },
+    "result": {
+      "after_snapshot_id": "9b28a5f8e9ec768d9e3e6bb61aa6223e38816f9b3464520c147e75bd87a47b72",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "4",
+          "reference": "J2"
+        },
+        "changed_nets_count": 3,
+        "changed_pins_count": 22,
+        "created_uuid": "7ab326af-97fb-47dd-bd41-dd301adcc072",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#PWR24",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "db5a5d76-7d34-4c0d-af5a-6f3111cba4fd",
+      "operation_id": "83009c70-35c4-8b00-bc14-8bfa444c8dbe",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "db5a5d76-7d34-4c0d-af5a-6f3111cba4fd",
+      "reference": "U1",
+      "pin": "7",
+      "name": "NRST"
+    },
+    "result": {
+      "after_snapshot_id": "ce138f5aecf9c1780c5a9b304b2f362320cf98c54610a4afb605e5bf890b2753",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 1,
+        "changed_pins_count": 1,
+        "created_uuid": "e98d26f4-34d3-41be-957e-c0ce6c56c11d",
+        "labeled_pin": {
+          "pin": "7",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "NRST",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "bcf808d1-744c-435a-bf81-61d015544bf9",
+      "operation_id": "a0eb4fc0-e816-8546-b498-e23ab8b9cc8a",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "bcf808d1-744c-435a-bf81-61d015544bf9",
+      "reference": "C10",
+      "pin": "1",
+      "name": "NRST"
+    },
+    "result": {
+      "after_snapshot_id": "da6d71dc65eda32a2c46ad04b2dd8a1db9a2e54aeda677ee560a3b2d8c1b444e",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 3,
+        "created_uuid": "a5e5b667-052b-423b-96f8-30decadf5fc2",
+        "labeled_pin": {
+          "pin": "1",
+          "reference": "C10"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "NRST",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "a3272826-f794-414c-a0c5-91c24327393c",
+      "operation_id": "f49228bc-165d-8012-88bd-c758eb483004",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "a3272826-f794-414c-a0c5-91c24327393c",
+      "reference": "J2",
+      "pin": "5",
+      "name": "NRST"
+    },
+    "result": {
+      "after_snapshot_id": "d9bfdfb894069634697fb04e9d3c424dbc59c8a14e2335a1f7daa693125bd800",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 4,
+        "created_uuid": "eae646ad-5d8f-4fe6-bf43-32136eb95850",
+        "labeled_pin": {
+          "pin": "5",
+          "reference": "J2"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "NRST",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "efe5f7fe-00c2-477a-a095-52e113919c8d",
+      "operation_id": "06f22b3d-57c6-8cf5-8c38-9be015920d3a",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "efe5f7fe-00c2-477a-a095-52e113919c8d",
+      "reference": "U1",
+      "pin": "44",
+      "name": "BOOT0"
+    },
+    "result": {
+      "after_snapshot_id": "82438a7e87a4e22f70500ea081dbe79740bcf689489190399773122bfa215b5d",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 1,
+        "changed_pins_count": 1,
+        "created_uuid": "eaf75b4c-8153-4cb4-8c58-78a726d26b2f",
+        "labeled_pin": {
+          "pin": "44",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "BOOT0",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "b9db94b0-440f-4af8-a471-4ba5b3f0de02",
+      "operation_id": "0eb5c795-b8c3-8fbc-acff-3e0747a75aff",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "b9db94b0-440f-4af8-a471-4ba5b3f0de02",
+      "reference": "R1",
+      "pin": "1",
+      "name": "BOOT0"
+    },
+    "result": {
+      "after_snapshot_id": "bea2b74334446803bce05d5eeea0c6e095ed8c20b7367f6e26158527193555bc",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "created_uuid": "e3a315a6-5ffd-4f43-b569-df1edbca420d",
+        "labeled_pin": {
+          "pin": "1",
+          "reference": "R1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "BOOT0",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "42ec94c8-1a08-46eb-a5ed-d9ce97f751ce",
+      "operation_id": "4701023d-3639-8716-8c12-ec2bbccd480e",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "42ec94c8-1a08-46eb-a5ed-d9ce97f751ce",
+      "reference": "U1",
+      "pin": "20",
+      "name": "BOOT1"
+    },
+    "result": {
+      "after_snapshot_id": "07e8f202eca531ec96fc869095a88310d28bfd7c2a6b7fb65143d1c707c12927",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 1,
+        "changed_pins_count": 1,
+        "created_uuid": "3b88fb8d-d7bb-43b1-9292-654eabd02e84",
+        "labeled_pin": {
+          "pin": "20",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "BOOT1",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "0b2b7727-151c-4431-baec-b73b2017ae7e",
+      "operation_id": "ea078b6f-8c33-8d20-b6a5-ef64bf479750",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "0b2b7727-151c-4431-baec-b73b2017ae7e",
+      "reference": "R2",
+      "pin": "1",
+      "name": "BOOT1"
+    },
+    "result": {
+      "after_snapshot_id": "309533269df58b197014f8117bce9ed4c4be8d7713b9f0928f30c7d7bd57b4c4",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "created_uuid": "71ec92a7-f3ac-4d37-8301-61dcf7c1f5c2",
+        "labeled_pin": {
+          "pin": "1",
+          "reference": "R2"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "BOOT1",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "d1d0853e-4280-4d32-b413-2494b2b20e0f",
+      "operation_id": "92d3a973-a765-8164-ab86-b1378e2b7e87",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "d1d0853e-4280-4d32-b413-2494b2b20e0f",
+      "reference": "U1",
+      "pin": "5",
+      "name": "OSC_IN"
+    },
+    "result": {
+      "after_snapshot_id": "e79538cb0efd69740648d5fbe19385dd3cd5bd568e56e3a91e88cb411ef01022",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 1,
+        "changed_pins_count": 1,
+        "created_uuid": "4fa73e77-bbec-46f1-bddb-2db2f63e8a09",
+        "labeled_pin": {
+          "pin": "5",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "OSC_IN",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "6afcfe7e-aa6f-4fdd-9ad9-cba68cbb8710",
+      "operation_id": "140182a9-f0dc-80b6-b8ae-a26449eae399",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "6afcfe7e-aa6f-4fdd-9ad9-cba68cbb8710",
+      "reference": "Y1",
+      "pin": "1",
+      "name": "OSC_IN"
+    },
+    "result": {
+      "after_snapshot_id": "88f21c2846647b8560ca2ce35ad6a01f5893676f192cd6b3418db7c3b5dd4b50",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 3,
+        "created_uuid": "5f273b10-d987-4812-8964-32dc10536ce5",
+        "labeled_pin": {
+          "pin": "1",
+          "reference": "Y1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "OSC_IN",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "29490173-a7f8-46b6-b2e7-542f6d185510",
+      "operation_id": "dd0ce539-f3e7-8b6d-bc4c-4c5be5f30d62",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "29490173-a7f8-46b6-b2e7-542f6d185510",
+      "reference": "U1",
+      "pin": "6",
+      "name": "OSC_OUT"
+    },
+    "result": {
+      "after_snapshot_id": "2c779f1e2db270a5d84773b40c027c955a437b5247113d92cab40b8c8c3ba513",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 1,
+        "changed_pins_count": 1,
+        "created_uuid": "cee9f655-1e6b-4143-aca4-0e3281aaf4f1",
+        "labeled_pin": {
+          "pin": "6",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "OSC_OUT",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "aafd0b93-978d-4354-8246-1f5ee353865d",
+      "operation_id": "3a50860e-4630-85b9-ae6c-8a246e22611d",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "aafd0b93-978d-4354-8246-1f5ee353865d",
+      "reference": "R3",
+      "pin": "2",
+      "name": "OSC_OUT"
+    },
+    "result": {
+      "after_snapshot_id": "0b119ef3fb585ec731a2ab9f339296de4588cfa246e69791cbbf50ce2ab34f4d",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "created_uuid": "f88fc377-1876-434d-842a-7a1414b4ce46",
+        "labeled_pin": {
+          "pin": "2",
+          "reference": "R3"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "OSC_OUT",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "e5439333-563a-49dc-96ed-bba9eec04af6",
+      "operation_id": "bec4fcc4-df79-8dbc-8e74-f2eccd3454b7",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "e5439333-563a-49dc-96ed-bba9eec04af6",
+      "reference": "U1",
+      "pin": "34",
+      "name": "SWDIO"
+    },
+    "result": {
+      "after_snapshot_id": "c8cffa041936fd20d4cc2de1114df3fdd89fb8b00ed22a294f175bbd318459fc",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 1,
+        "changed_pins_count": 1,
+        "created_uuid": "e1ecdbee-e21b-4661-a4a6-bd23df14540b",
+        "labeled_pin": {
+          "pin": "34",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "SWDIO",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "83b5bba4-7265-4954-8bc8-283cc67f26f9",
+      "operation_id": "641abf25-c02c-83d3-8331-a710f1020032",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "83b5bba4-7265-4954-8bc8-283cc67f26f9",
+      "reference": "J2",
+      "pin": "2",
+      "name": "SWDIO"
+    },
+    "result": {
+      "after_snapshot_id": "911b09f633726943f9c551362e29dd8943bd1571072b293caa3270de3b515999",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "created_uuid": "b0e8b6eb-67de-485c-a328-00962abceb40",
+        "labeled_pin": {
+          "pin": "2",
+          "reference": "J2"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "SWDIO",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "b3e9422a-27ce-4cf8-bdae-6ee6da1ea5ca",
+      "operation_id": "3353c46c-4dfb-87eb-8bcf-2c52e46d7c11",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "b3e9422a-27ce-4cf8-bdae-6ee6da1ea5ca",
+      "reference": "U1",
+      "pin": "37",
+      "name": "SWCLK"
+    },
+    "result": {
+      "after_snapshot_id": "5b309c36e0c27099e695a06ec34fc7aa11ffe599401ca4a852594cc1a3409c22",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 1,
+        "changed_pins_count": 1,
+        "created_uuid": "540c8676-73db-44bf-aa63-6a4455c82f29",
+        "labeled_pin": {
+          "pin": "37",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "SWCLK",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "1aa4c27c-687b-4dc0-998d-20510ab3a278",
+      "operation_id": "85c75c9f-5c10-8202-b8a9-9ad38067be2e",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_local_label",
+    "args": {
+      "context_token": "1aa4c27c-687b-4dc0-998d-20510ab3a278",
+      "reference": "J2",
+      "pin": "3",
+      "name": "SWCLK"
+    },
+    "result": {
+      "after_snapshot_id": "e2c9057e108928dd51eae4e97f786c68e4cc14e7678cb794fba2cd533b1dceac",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 3,
+        "changed_pins_count": 2,
+        "created_uuid": "1a023f26-13cd-4245-854b-ec397459ab3d",
+        "labeled_pin": {
+          "pin": "3",
+          "reference": "J2"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "name": "SWCLK",
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "58142cfc-5e09-4fa5-883a-a3bb3f34b87b",
+      "operation_id": "b868e861-1386-841a-b26f-fe42663aa8c7",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "58142cfc-5e09-4fa5-883a-a3bb3f34b87b",
+      "reference": "C1",
+      "pin": "1",
+      "lib_id": "power:PWR_FLAG"
+    },
+    "result": {
+      "after_snapshot_id": "5701536f5da5cfe41b18d7efe613a2e60f8fe7c0d51e479eaa612b0a1caf2807",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "1",
+          "reference": "C1"
+        },
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "created_uuid": "115fa1b2-1ca4-488f-8c4f-e0773ad108e1",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#FLG01",
+        "removed_components_count": 0,
+        "topology_changed": false
+      },
+      "next_context_token": "7ff4bed9-eb57-4c1a-878c-cbfa3e771a49",
+      "operation_id": "4d0444c4-cac1-8c5f-88b5-08773eebcc25",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_power_symbol",
+    "args": {
+      "context_token": "7ff4bed9-eb57-4c1a-878c-cbfa3e771a49",
+      "reference": "C4",
+      "pin": "2",
+      "lib_id": "power:PWR_FLAG"
+    },
+    "result": {
+      "after_snapshot_id": "3434728002f970fddf90a93a03118f69186028395f7fdf4154c9ae1f691be4dc",
+      "change": {
+        "added_components_count": 0,
+        "attached_pin": {
+          "pin": "2",
+          "reference": "C4"
+        },
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "created_uuid": "bad21703-b847-495e-9322-2dca99aead7d",
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "power_reference": "#FLG02",
+        "removed_components_count": 0,
+        "topology_changed": false
+      },
+      "next_context_token": "bedee2ad-446b-4988-9b51-dbae14b325ea",
+      "operation_id": "45236ce7-6736-8f91-b90e-aac2bfd43643",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "bedee2ad-446b-4988-9b51-dbae14b325ea",
+      "reference": "U1",
+      "pin": "2"
+    },
+    "result": {
+      "after_snapshot_id": "fef43232008052103e3efa3e0ee1f304576308d2bb1d3fac880a60daab1a38b7",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "84c2fb4a-5d83-46f7-a124-98706ca72c6d",
+        "marked_pin": {
+          "pin": "2",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "50284901-6b66-44d8-9112-916914bb3aa2",
+      "operation_id": "5eb52d64-6a1e-8567-9ffe-d9ac026924ec",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "50284901-6b66-44d8-9112-916914bb3aa2",
+      "reference": "U1",
+      "pin": "3"
+    },
+    "result": {
+      "after_snapshot_id": "8191cd681536e1355671b4ef8b32b82724330839164e344ec97de7ea29830245",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "16f21453-6897-4450-a70b-e0dbf2e8e419",
+        "marked_pin": {
+          "pin": "3",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "b16e3675-f20e-4964-9b8e-760d381ff9d6",
+      "operation_id": "c28b148c-9d9b-86b9-9f66-022704df58a8",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "b16e3675-f20e-4964-9b8e-760d381ff9d6",
+      "reference": "U1",
+      "pin": "4"
+    },
+    "result": {
+      "after_snapshot_id": "8b02acc92f7c30118e6a238f814492c79fca318c0ab13fe08fbfab8e34a010e5",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "0768942b-d314-442d-96d1-93e84b473d2f",
+        "marked_pin": {
+          "pin": "4",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "50e04a2d-6762-427d-a403-4ba0ba00295e",
+      "operation_id": "5fb4a280-8652-8d50-9655-48f3919ca5a9",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "50e04a2d-6762-427d-a403-4ba0ba00295e",
+      "reference": "U1",
+      "pin": "10"
+    },
+    "result": {
+      "after_snapshot_id": "6c1d50895026664682bd16a9be81a1d103bb402ee0de163e77d261a7477a8453",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "ee0c4274-0f98-4dfc-9980-cf6464edbfa3",
+        "marked_pin": {
+          "pin": "10",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "bbe4f071-9bda-49ce-ac67-35ab6c5190a1",
+      "operation_id": "a01edc6d-db4f-8977-8985-8d9fea74afcc",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "bbe4f071-9bda-49ce-ac67-35ab6c5190a1",
+      "reference": "U1",
+      "pin": "11"
+    },
+    "result": {
+      "after_snapshot_id": "4a152a2ee923becbe09bf2a57de68b90900190a203e48c554d305099485c37bf",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "f2680802-1ec5-45ce-b438-996b831d9ebb",
+        "marked_pin": {
+          "pin": "11",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "c788f3d6-fa57-41f9-827b-578b55f19f93",
+      "operation_id": "261b444b-4adc-80b9-ab28-60c5ee027500",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "c788f3d6-fa57-41f9-827b-578b55f19f93",
+      "reference": "U1",
+      "pin": "12"
+    },
+    "result": {
+      "after_snapshot_id": "508a5ef96a44ce57dcddd6bcb0d6bc4d530e65348a3ae98adc1b8b5ee0cb0a38",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "113a6f85-afaf-45e0-9d72-21c27bafd10a",
+        "marked_pin": {
+          "pin": "12",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "9bfd6ac4-0053-4cf0-8abc-1eaffa9c3d0b",
+      "operation_id": "34600149-15b9-8fef-8b9a-8bc9ded63243",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "9bfd6ac4-0053-4cf0-8abc-1eaffa9c3d0b",
+      "reference": "U1",
+      "pin": "13"
+    },
+    "result": {
+      "after_snapshot_id": "772095484d08ef73204f8cd9c18649856ba0ad61b6e97258da09844b17400525",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "30fb98db-bbc1-4e1d-a929-2366976fcfa9",
+        "marked_pin": {
+          "pin": "13",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "3c6b1b7c-c6fc-4154-88af-28a5d4b17b2b",
+      "operation_id": "001ca1da-f2ad-860a-a9f5-7bb7c12dbbad",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "3c6b1b7c-c6fc-4154-88af-28a5d4b17b2b",
+      "reference": "U1",
+      "pin": "14"
+    },
+    "result": {
+      "after_snapshot_id": "3035f84f6c81e61b19008d989b58dd1715d5df9d0b7c0ea5dca6f00dc62729e1",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "56e372e7-c600-4ed5-912d-490480fe420d",
+        "marked_pin": {
+          "pin": "14",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "02296b4d-f17a-4e2a-920c-1f484388682a",
+      "operation_id": "9ed543f0-e98f-81f7-9174-e4ad79b64c65",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "02296b4d-f17a-4e2a-920c-1f484388682a",
+      "reference": "U1",
+      "pin": "15"
+    },
+    "result": {
+      "after_snapshot_id": "9afe9e6c2302d213f511570219516db4d881fd22efcf79541bc7178e6b1e72cc",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "99718442-4f9b-4e06-a8d0-3c688d8ee678",
+        "marked_pin": {
+          "pin": "15",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "92cf123d-f790-435d-990b-1fee6c21e06b",
+      "operation_id": "a5e70dc8-0086-83ee-9638-6b10eb27ec0d",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "92cf123d-f790-435d-990b-1fee6c21e06b",
+      "reference": "U1",
+      "pin": "16"
+    },
+    "result": {
+      "after_snapshot_id": "6814e260137980577888fe5745237b61846238e231c271ffb646ec9110e49b7a",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "982be716-a94b-4781-ae9d-50972639d03d",
+        "marked_pin": {
+          "pin": "16",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "76690e1b-9a18-4add-b094-58ab4eecae4b",
+      "operation_id": "b6c5c8f4-3692-8251-a31a-33ef469ab652",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "76690e1b-9a18-4add-b094-58ab4eecae4b",
+      "reference": "U1",
+      "pin": "17"
+    },
+    "result": {
+      "after_snapshot_id": "02deac95b3ab44c4f3e94f13917e3ab3aa33a4a5727ace15d471ffb7463114b1",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "c5744fe3-130e-4fe7-a8f3-a37fed7db97a",
+        "marked_pin": {
+          "pin": "17",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "070f48da-f2c8-4db6-b84a-ff619400a1e0",
+      "operation_id": "b9688749-809d-824a-a499-dde2fcf4756b",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "070f48da-f2c8-4db6-b84a-ff619400a1e0",
+      "reference": "U1",
+      "pin": "18"
+    },
+    "result": {
+      "after_snapshot_id": "86efa655bca13e6c2ffc902f9cfc8835505b19794e79dbfade9e962ac60c9e2b",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "7c23fe67-7957-4eb2-b763-c35fc093135b",
+        "marked_pin": {
+          "pin": "18",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "2447441b-b051-4f01-956a-efae3cc51b3a",
+      "operation_id": "335ab6e8-bc22-8db1-9649-cd37d8dbe42a",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "2447441b-b051-4f01-956a-efae3cc51b3a",
+      "reference": "U1",
+      "pin": "19"
+    },
+    "result": {
+      "after_snapshot_id": "ec42c3aff733f57453635cb7b42fe1b93b1ffbe92e42cc6e741d56f1c6db3846",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "f0ced021-a689-4ba3-920e-374b744deed3",
+        "marked_pin": {
+          "pin": "19",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "c8365bfd-5881-4bd9-bc65-cea5c4dedbdf",
+      "operation_id": "c9571702-990c-8de7-bd84-781a3d329f97",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "c8365bfd-5881-4bd9-bc65-cea5c4dedbdf",
+      "reference": "U1",
+      "pin": "21"
+    },
+    "result": {
+      "after_snapshot_id": "ef4a5ab95382ecc96e12452842e80bf273ad8f022cc0a644c473a5c9443926e7",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "61777525-3a4a-4e89-91f7-fb403d434f98",
+        "marked_pin": {
+          "pin": "21",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "c1cb5c7d-8a89-4c7a-814c-b06b442808e0",
+      "operation_id": "beb609bb-fe7e-81d8-bc29-22ffaafada39",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "c1cb5c7d-8a89-4c7a-814c-b06b442808e0",
+      "reference": "U1",
+      "pin": "22"
+    },
+    "result": {
+      "after_snapshot_id": "857ab691e474ea627de937e0cdbb7f56f27a51f3edfca511d490beadd2efd088",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "10f69057-40a2-43a1-98ed-b6e7a0ddb968",
+        "marked_pin": {
+          "pin": "22",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "41d7fe74-5546-43f2-9046-f2ef1aa59115",
+      "operation_id": "5f63a280-b93c-8665-8b56-581527676723",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "41d7fe74-5546-43f2-9046-f2ef1aa59115",
+      "reference": "U1",
+      "pin": "25"
+    },
+    "result": {
+      "after_snapshot_id": "044968fe9ea747451f5e03a3ab1c3356e6e8dac0d2ff71f084947e1ab89dd2ee",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "f45307b9-5d69-487e-81c2-0095b353072a",
+        "marked_pin": {
+          "pin": "25",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "9adb236e-d18d-4f5c-8d3b-86ef229df307",
+      "operation_id": "e6757ad0-8b0f-89fe-89aa-98ab5cc7eb26",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "9adb236e-d18d-4f5c-8d3b-86ef229df307",
+      "reference": "U1",
+      "pin": "26"
+    },
+    "result": {
+      "after_snapshot_id": "0e89b74ffa93af0cdd0f8729ac89a07d505f288f3d8cee79a8a8d1255ee3ecdc",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "684d05db-8302-4628-9944-30b43b398a2d",
+        "marked_pin": {
+          "pin": "26",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "644253bc-b2d4-404e-89ef-69f5470f5b8b",
+      "operation_id": "c78b681d-11de-87f8-bff6-bc0914944845",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "644253bc-b2d4-404e-89ef-69f5470f5b8b",
+      "reference": "U1",
+      "pin": "27"
+    },
+    "result": {
+      "after_snapshot_id": "4b8a8f02e813f13ed3fbfb087abb840dd86f571838e76448870f553ae8ff9602",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "58e6553e-bc18-4bd2-93ca-05b2a57bf031",
+        "marked_pin": {
+          "pin": "27",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "f0e711f6-fbb6-45f0-a583-3af367082768",
+      "operation_id": "29f7b1b3-89fc-8280-99fc-2ea8af25ff32",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "f0e711f6-fbb6-45f0-a583-3af367082768",
+      "reference": "U1",
+      "pin": "28"
+    },
+    "result": {
+      "after_snapshot_id": "ea3a3a84ddc477f067d554db87045cf1e97833fc49d164e32e5aff66b64d7a68",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "8b1ce5e5-292d-4d1e-b441-7f8702dd7591",
+        "marked_pin": {
+          "pin": "28",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "87f2a657-f254-42ea-833f-156c71db3461",
+      "operation_id": "8decb611-f7f7-8b59-b53d-59a8d572c2d7",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "87f2a657-f254-42ea-833f-156c71db3461",
+      "reference": "U1",
+      "pin": "29"
+    },
+    "result": {
+      "after_snapshot_id": "f3aa8c37a03348bbf301e9197607478301f33a686e0d6027df0eb02baf41c843",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "086255a0-ff98-4485-afeb-64336453b6cc",
+        "marked_pin": {
+          "pin": "29",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "2753ba16-647e-4c5c-a434-d3aca2d783e2",
+      "operation_id": "888ce4ed-afc1-85bd-a50c-8aa9250fb579",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "2753ba16-647e-4c5c-a434-d3aca2d783e2",
+      "reference": "U1",
+      "pin": "30"
+    },
+    "result": {
+      "after_snapshot_id": "1bc2990110a5e9aa33c78d1d7966a5c7d053bc1210a16d2e9b946e32bb72f994",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "3a7f4fc6-243b-46a0-8fef-f64dcb1be735",
+        "marked_pin": {
+          "pin": "30",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "aed5c832-baa5-4717-bc07-a0ea127ac255",
+      "operation_id": "3d9ef230-339b-85fd-a79f-a15e2e0c31a4",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "aed5c832-baa5-4717-bc07-a0ea127ac255",
+      "reference": "U1",
+      "pin": "31"
+    },
+    "result": {
+      "after_snapshot_id": "34040f12b4c97020d3b16ee816ab3aa11cfb7cc12c18adaea00a87b5910fe2b5",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "ccc1157e-956b-42e1-8c3b-fa45b3cd1f89",
+        "marked_pin": {
+          "pin": "31",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "0751e7ab-5f3b-45a3-9307-4454c0773619",
+      "operation_id": "a1a45d5d-b911-89f8-89c4-522342e66ca2",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "0751e7ab-5f3b-45a3-9307-4454c0773619",
+      "reference": "U1",
+      "pin": "32"
+    },
+    "result": {
+      "after_snapshot_id": "364e5275cf922dcc4890fa48a3622550336e3de0ef4697627e2e41c0e54f3c43",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "acc9b023-9a95-42a9-9795-a330a52a1d0c",
+        "marked_pin": {
+          "pin": "32",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "7e3cfc28-8e6d-4e85-acfa-8605b04ae4e0",
+      "operation_id": "30d009df-0ec6-8b68-9c6a-08b4c9cb53d3",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "7e3cfc28-8e6d-4e85-acfa-8605b04ae4e0",
+      "reference": "U1",
+      "pin": "33"
+    },
+    "result": {
+      "after_snapshot_id": "755dd55c1a98593bdda218e400defb05f6b692f3efddca98ff79729cee7c0dee",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "c99537b3-a1cd-47eb-ab7c-0e33a325da52",
+        "marked_pin": {
+          "pin": "33",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "6855c5ac-0d8c-4a56-aa8a-e5b8b77a9099",
+      "operation_id": "002e88dd-5050-8a46-9e18-fe5636a95bd8",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "6855c5ac-0d8c-4a56-aa8a-e5b8b77a9099",
+      "reference": "U1",
+      "pin": "38"
+    },
+    "result": {
+      "after_snapshot_id": "414434986e0946b2f887612ef31814348a6014278a738cbdd0174205a4024cfd",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "7ace1293-d0eb-4ae3-9777-d951f6faa436",
+        "marked_pin": {
+          "pin": "38",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "633b6c84-db8a-41d2-866a-2dd000bcf38c",
+      "operation_id": "8e609911-e49b-8ee9-b49d-c9a9a073135d",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "633b6c84-db8a-41d2-866a-2dd000bcf38c",
+      "reference": "U1",
+      "pin": "39"
+    },
+    "result": {
+      "after_snapshot_id": "3bda4e13b5f6a1e50b076eb9a4e4588bac27b452f3de5a8cdc747f253815b24c",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "2b994c50-0a6a-4324-b7b5-ffd5a1340055",
+        "marked_pin": {
+          "pin": "39",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "6839bb82-d496-4d0d-938a-0f3f6dc89c6a",
+      "operation_id": "2b46792a-ae5d-8c9d-93f0-1c2ed21be5ae",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "6839bb82-d496-4d0d-938a-0f3f6dc89c6a",
+      "reference": "U1",
+      "pin": "40"
+    },
+    "result": {
+      "after_snapshot_id": "0c72b87db2c83e30bd86d4580dd08712c40ba491a1b895095aff944514798b86",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "ea8b97d6-4e2e-42fa-9253-2e11c95a1d54",
+        "marked_pin": {
+          "pin": "40",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "37f18769-8f23-4a5e-b270-8acea45e6a79",
+      "operation_id": "9101b53d-73b2-8512-a561-b9ec1651ecc3",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "37f18769-8f23-4a5e-b270-8acea45e6a79",
+      "reference": "U1",
+      "pin": "41"
+    },
+    "result": {
+      "after_snapshot_id": "6c50a957fa1d18e880c87c6acb7230af9b5dab5f615605ed9d776c4aae1ccd6d",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "f7f24ac0-24ba-471d-8287-cde6d2af7c6c",
+        "marked_pin": {
+          "pin": "41",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "e42a7950-cc0e-4ff0-98a7-8571b4a6aaa8",
+      "operation_id": "438f1e97-dfc9-8183-8fad-a70a8c7dd41a",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "e42a7950-cc0e-4ff0-98a7-8571b4a6aaa8",
+      "reference": "U1",
+      "pin": "42"
+    },
+    "result": {
+      "after_snapshot_id": "cd136eaeecdb5ab322d1bbac8a66835fd1d24e346c5745b03044c6b3ac37e538",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "d6a90f42-8eb7-4dd1-a8e8-268308c8ff53",
+        "marked_pin": {
+          "pin": "42",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "1fd43f1d-62cc-49a9-89c3-460a55f429cf",
+      "operation_id": "83845cfa-ae5b-8d1c-9811-226eed4014ee",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "1fd43f1d-62cc-49a9-89c3-460a55f429cf",
+      "reference": "U1",
+      "pin": "43"
+    },
+    "result": {
+      "after_snapshot_id": "06f30ba9833d4935f29241458bf8491319ea8856df7290dcfe375d513ec53ba5",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "7f646a0e-8ac8-4ffb-89fd-98d19825e6f9",
+        "marked_pin": {
+          "pin": "43",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "569c5432-5a2a-45fe-876b-a8ac62e6a2bc",
+      "operation_id": "235070cb-c907-850e-8c07-14993f4f6b84",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "569c5432-5a2a-45fe-876b-a8ac62e6a2bc",
+      "reference": "U1",
+      "pin": "45"
+    },
+    "result": {
+      "after_snapshot_id": "be6f5605d7d160d77359c9720d7d12aebfc2f82ee0c15e91a8350be1d39e86e0",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "fe60d00d-5b68-4d85-9f49-331feff49e27",
+        "marked_pin": {
+          "pin": "45",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "0baf81d3-4bcc-42d3-982a-266f8cc150da",
+      "operation_id": "b1ad8326-4224-8bc8-be57-bdf6bca1269a",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_mark_no_connect",
+    "args": {
+      "context_token": "0baf81d3-4bcc-42d3-982a-266f8cc150da",
+      "reference": "U1",
+      "pin": "46"
+    },
+    "result": {
+      "after_snapshot_id": "2de015d5cb99dc1294053cad691d30fb342beb8df4104d709bd6261a396686b4",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 1,
+        "created_uuid": "3dc7b406-a279-4966-9fc9-30e56e5ab979",
+        "marked_pin": {
+          "pin": "46",
+          "reference": "U1"
+        },
+        "metadata_changed": false,
+        "metadata_changes_count": 0,
+        "removed_components_count": 0,
+        "topology_changed": true
+      },
+      "next_context_token": "08b4a1f8-0aeb-4e6c-a147-94357cd01f89",
+      "operation_id": "d14c683e-871a-858e-8b3f-8cf8c55c72f0",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_add_text",
+    "args": {
+      "context_token": "08b4a1f8-0aeb-4e6c-a147-94357cd01f89",
+      "text": "STM32F103C8T6 - REALTIME TOOL STRESS TEST",
+      "x": 152.4,
+      "y": 12.7
+    },
+    "result": {
+      "operation_id": "6c8e35cd-bffa-83f2-99dd-b8235514527b",
+      "reason": "collinear touching/overlapping wires may merge during native cleanup; unsupported edit scope",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "status": "refused",
+      "write_attempted": false
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "reference": "C3",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    "result": {
+      "status": "applied_verified",
+      "operation_id": "631c68c8-10d2-8640-a035-02354db65933",
+      "next_context_token": "ef7dafdc-3709-4847-9f55-345b1d460a30"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "ef7dafdc-3709-4847-9f55-345b1d460a30",
+      "reference": "C4",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    "result": {
+      "after_snapshot_id": "1fd1335565f36cc903556bf0d2adaa69066cbb78c5e3cfd63a502964b7c17414",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "e4734c55-054b-44d9-af23-9de2bf3d7e0e"
+      },
+      "next_context_token": "a28800a0-7ebc-4807-adc8-4f7415a715f0",
+      "operation_id": "695ac8a5-1fed-82d1-bbcb-006f20b115c7",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "a28800a0-7ebc-4807-adc8-4f7415a715f0",
+      "reference": "C5",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    "result": {
+      "after_snapshot_id": "af8a8a315e57a03a076a28746300e3387dc12401fff7f194b19f6b616acb37ef",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "69a303fd-c564-4772-97de-7b68ab3300ba"
+      },
+      "next_context_token": "21d6d809-61fe-4e67-8c36-f753ec3d9d4d",
+      "operation_id": "d625f2cb-b0c6-89d8-8076-640a92901175",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "21d6d809-61fe-4e67-8c36-f753ec3d9d4d",
+      "reference": "R1",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    "result": {
+      "after_snapshot_id": "61f49e64ac9ef35ff5350944f188877262b383c7ba32f1c3b83884c6c31409d3",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "4ada36e6-3a7d-440f-ba6f-b5317762594d"
+      },
+      "next_context_token": "6b85a8e7-e30b-4bca-bc6d-4396c02a41dc",
+      "operation_id": "eb98b912-be0a-8c5f-acf2-a4fee866d9ac",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "6b85a8e7-e30b-4bca-bc6d-4396c02a41dc",
+      "reference": "R2",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    "result": {
+      "after_snapshot_id": "f150f519d56a55ec947b0e549b1dd2e5ff0363b77a89ff276d3a8ccb7a91c9ac",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "9a3c7edc-7560-4ecf-bad3-f7855f4ba764"
+      },
+      "next_context_token": "661a2e8a-6596-4b6b-a63b-c25ce3f067a5",
+      "operation_id": "473ccc16-a8c3-8045-994e-c94f302374ad",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  },
+  {
+    "tool": "cicada_set_fields",
+    "args": {
+      "context_token": "661a2e8a-6596-4b6b-a63b-c25ce3f067a5",
+      "reference": "R3",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    "result": {
+      "after_snapshot_id": "6672eab98352af795a755c97c25b693be8191207829c06437d7d5984fdf99d0b",
+      "change": {
+        "added_components_count": 0,
+        "changed_nets_count": 0,
+        "changed_pins_count": 0,
+        "metadata_changed": true,
+        "metadata_changes_count": 1,
+        "removed_components_count": 0,
+        "topology_changed": false,
+        "updated_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11"
+      },
+      "next_context_token": "13b0f00b-95d1-4cae-b826-e86011979ed0",
+      "operation_id": "5f7756a6-e80f-8096-aff9-c6024cd7bd4c",
+      "replayed_receipt": false,
+      "requires_reconciliation": false,
+      "schema_version": 1,
+      "status": "applied_verified"
+    }
+  }
+]

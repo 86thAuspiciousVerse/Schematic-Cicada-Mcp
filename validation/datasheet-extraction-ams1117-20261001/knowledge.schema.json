@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cicada experimental knowledge format 0.1-test",
+  "oneOf": [{"$ref":"#/$defs/device"},{"$ref":"#/$defs/group"}],
+  "$defs": {
+    "text": {"type":"string","minLength":1},
+    "strings": {"type":"array","items":{"$ref":"#/$defs/text"},"uniqueItems":true},
+    "scope": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/text"},"uniqueItems":true},
+    "evidence": {
+      "type":"array","minItems":1,"items":{
+        "type":"object","additionalProperties":false,
+        "required":["source_id","pages","locator"],
+        "properties":{
+          "source_id":{"$ref":"#/$defs/text"},
+          "pages":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"integer","minimum":1}},
+          "locator":{"$ref":"#/$defs/text"},
+          "block_ids":{"$ref":"#/$defs/strings"}
+        }
+      }
+    },
+    "quantity": {
+      "type":"object","additionalProperties":false,"required":["unit"],
+      "properties":{
+        "unit":{"$ref":"#/$defs/text"},
+        "value":{"type":"number"},"min":{"type":"number"},
+        "typ":{"type":"number"},"max":{"type":"number"}
+      },
+      "anyOf":[{"required":["value"]},{"required":["min"]},{"required":["typ"]},{"required":["max"]}]
+    },
+    "entry": {
+      "type":"object","additionalProperties":false,
+      "required":["id","statement","conditions","evidence"],
+      "properties":{
+        "id":{"$ref":"#/$defs/text"},"statement":{"$ref":"#/$defs/text"},
+        "conditions":{"$ref":"#/$defs/text"},
+        "applies_to":{"$ref":"#/$defs/scope"},
+        "evidence":{"$ref":"#/$defs/evidence"},
+        "quantity":{"$ref":"#/$defs/quantity"},
+        "parameter":{"$ref":"#/$defs/text"},
+        "classification":{"enum":["absolute_maximum","recommended_operation","electrical_characteristic","descriptive","typical_application"]},
+        "strength":{"enum":["mandatory","recommended","conditional","example"]}
+      }
+    },
+    "entries":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/entry"}},
+    "device": {
+      "type":"object","additionalProperties":false,
+      "required":["schema_version","device_id","manufacturer","family","aliases","variants","sources","coverage"],
+      "properties":{
+        "schema_version":{"const":"0.1-test"},
+        "device_id":{"$ref":"#/$defs/text"},"manufacturer":{"$ref":"#/$defs/text"},
+        "family":{"$ref":"#/$defs/text"},"aliases":{"$ref":"#/$defs/strings"},
+        "variants":{"type":"array","minItems":1,"items":{
+          "type":"object","additionalProperties":false,
+          "required":["variant_id","part_number","packages","evidence"],
+          "properties":{
+            "variant_id":{"$ref":"#/$defs/text"},"part_number":{"$ref":"#/$defs/text"},
+            "packages":{"$ref":"#/$defs/strings"},"evidence":{"$ref":"#/$defs/evidence"}
+          }
+        }},
+        "sources":{"type":"array","minItems":1,"items":{
+          "type":"object","additionalProperties":false,
+          "required":["source_id","document_id","title","revision"],
+          "properties":{
+            "source_id":{"$ref":"#/$defs/text"},"document_id":{"$ref":"#/$defs/text"},
+            "title":{"$ref":"#/$defs/text"},"revision":{"type":["string","null"]}
+          }
+        }},
+        "coverage":{
+          "type":"object","additionalProperties":false,"required":["scope","reviewed_pages","gaps"],
+          "properties":{
+            "scope":{"$ref":"#/$defs/text"},
+            "reviewed_pages":{"type":"array","uniqueItems":true,"items":{"type":"integer","minimum":1}},
+            "gaps":{"$ref":"#/$defs/strings"}
+          }
+        }
+      }
+    },
+    "group": {
+      "type":"object","additionalProperties":false,
+      "required":["schema_version","device_id","group_id","title","summary","applies_to","related_groups","gaps"],
+      "properties":{
+        "schema_version":{"const":"0.1-test"},"device_id":{"$ref":"#/$defs/text"},
+        "group_id":{"$ref":"#/$defs/text"},"title":{"$ref":"#/$defs/text"},"summary":{"$ref":"#/$defs/text"},
+        "applies_to":{"$ref":"#/$defs/scope"},"related_groups":{"$ref":"#/$defs/strings"},"gaps":{"$ref":"#/$defs/strings"},
+        "facts":{"$ref":"#/$defs/entries"},"requirements":{"$ref":"#/$defs/entries"},"application_notes":{"$ref":"#/$defs/entries"},
+        "pin_mappings":{"type":"array","minItems":1,"items":{
+          "type":"object","additionalProperties":false,"required":["package","view","applies_to","pins","evidence"],
+          "properties":{
+            "package":{"$ref":"#/$defs/text"},"view":{"$ref":"#/$defs/text"},
+            "applies_to":{"$ref":"#/$defs/scope"},"evidence":{"$ref":"#/$defs/evidence"},
+            "pins":{"type":"array","minItems":1,"items":{
+              "type":"object","additionalProperties":false,"required":["number","name","function"],
+              "properties":{"number":{"$ref":"#/$defs/text"},"name":{"$ref":"#/$defs/text"},"function":{"$ref":"#/$defs/text"}}
+            }}
+          }
+        }}
+      },
+      "anyOf":[{"required":["facts"]},{"required":["requirements"]},{"required":["application_notes"]},{"required":["pin_mappings"]}]
+    }
+  }
+}

@@ -1,0 +1,1844 @@
+{
+  "stage": "warm-human-output-ground-short",
+  "context": {
+    "acknowledged_sequence": 15,
+    "annotation_diff": {
+      "baseline_known": true,
+      "changed": true,
+      "changed_count": 3,
+      "changed_ids": [
+        "fixed-regulator",
+        "input-bypass",
+        "output-stability"
+      ],
+      "removed_count": 0,
+      "removed_ids": []
+    },
+    "annotations": {
+      "dormant_count": 0,
+      "index": [
+        {
+          "content_revision": "4951b1f2e9e8ea4b3c99bee1eca4faa73bb394b25bc9c73057186f0d7e650cdf",
+          "dependency_revision": "b7ecebca44080f7fe165a48598dd7cde73f0a4baca2519c3771e4774dfe85ac0",
+          "id": "output-stability",
+          "mismatch_count": 2,
+          "missing_target_count": 0,
+          "origin": "design_decision",
+          "status": "needs_review",
+          "targets": [
+            {
+              "kind": "component",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            },
+            {
+              "kind": "pin",
+              "pin": {
+                "number": "2",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            }
+          ],
+          "title": "22uF固体钽输出补偿"
+        },
+        {
+          "content_revision": "72d4feb71f78e506feb72d3158f27670ee1d850310662a06d4206f0ffc28418e",
+          "dependency_revision": "f828ae3fdc4f7ac82e19f5ba17ce1aca3232352b6a586d6e11910b926130c661",
+          "id": "fixed-regulator",
+          "mismatch_count": 2,
+          "missing_target_count": 0,
+          "origin": "design_decision",
+          "status": "needs_review",
+          "targets": [
+            {
+              "kind": "component",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1
+            }
+          ],
+          "title": "复用固定3.3V器件知识"
+        },
+        {
+          "content_revision": "c9ce068c5a2c9e9a9bc13384c026f79a859d6df323b58479a868909162bb4b6c",
+          "dependency_revision": "c17e02aa477b7d04ff43929a7014ad37e5b1c82cbbd5bf4700164db68a1f20e1",
+          "id": "input-bypass",
+          "mismatch_count": 1,
+          "missing_target_count": 0,
+          "origin": "design_decision",
+          "status": "needs_review",
+          "targets": [
+            {
+              "kind": "component",
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1
+            }
+          ],
+          "title": "输入旁路与地测试点"
+        }
+      ],
+      "review_count": 3,
+      "revision": "13a8a6e6d47f60613ac932727a03cd365ab977eacd14bdd4892b468c4065f054",
+      "schema_version": 1,
+      "selected_count": 1,
+      "selected_ids": [
+        "output-stability"
+      ],
+      "semantics": "matched is dependency match only; conditions and source claims are not runtime-validated",
+      "total": 3,
+      "truncated": false
+    },
+    "baseline_advanced": false,
+    "delivery_id": "31a871f5-9219-458f-9191-b5f08ce57369",
+    "design_id": "097750b8-c7db-45ab-ac4a-e99a274ab570",
+    "diff": {
+      "added_components": [],
+      "after": "885747314ff5f963c62d45defb05aa732549e10924a66abb65e872e36f5ed57a",
+      "attribution": "unattributed_external_or_agent_change",
+      "before": "62fcde8fcbaf6cbb77ee0abc36d02eacc37a13de593ba803258be5b1a8180df9",
+      "changed_nets": [
+        {
+          "after": null,
+          "before": {
+            "display_name": "GND",
+            "id": "3b3eb92a4fc78f8708fcb14406d37acfa1908d44580f3d98f072f4606c0dab05",
+            "pins": [
+              {
+                "number": "2",
+                "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+                "unit": 1
+              },
+              {
+                "number": "1",
+                "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+                "unit": 1
+              },
+              {
+                "number": "2",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              },
+              {
+                "number": "2",
+                "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+                "unit": 1
+              },
+              {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              {
+                "number": "2",
+                "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+                "unit": 1
+              }
+            ],
+            "signal_name": "GND"
+          }
+        },
+        {
+          "after": {
+            "display_name": "+3V3",
+            "id": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+            "pins": [
+              {
+                "number": "2",
+                "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+                "unit": 1
+              },
+              {
+                "number": "1",
+                "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+                "unit": 1
+              },
+              {
+                "number": "1",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              },
+              {
+                "number": "2",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              },
+              {
+                "number": "1",
+                "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+                "unit": 1
+              },
+              {
+                "number": "2",
+                "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+                "unit": 1
+              },
+              {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              {
+                "number": "2",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              {
+                "number": "2",
+                "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+                "unit": 1
+              }
+            ],
+            "signal_name": "+3V3"
+          },
+          "before": null
+        },
+        {
+          "after": null,
+          "before": {
+            "display_name": "+3V3",
+            "id": "ae333d78f9a22fe30872dd1317a6e42a101697aee624501bc02912255edf3560",
+            "pins": [
+              {
+                "number": "1",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              },
+              {
+                "number": "1",
+                "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+                "unit": 1
+              },
+              {
+                "number": "2",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            ],
+            "signal_name": "+3V3"
+          }
+        }
+      ],
+      "changed_pins": [
+        {
+          "number": "2",
+          "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+          "unit": 1
+        },
+        {
+          "number": "1",
+          "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+          "unit": 1
+        },
+        {
+          "number": "1",
+          "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+          "unit": 1
+        },
+        {
+          "number": "2",
+          "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+          "unit": 1
+        },
+        {
+          "number": "1",
+          "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+          "unit": 1
+        },
+        {
+          "number": "2",
+          "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+          "unit": 1
+        },
+        {
+          "number": "1",
+          "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+          "unit": 1
+        },
+        {
+          "number": "2",
+          "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+          "unit": 1
+        },
+        {
+          "number": "2",
+          "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+          "unit": 1
+        }
+      ],
+      "metadata_changed": false,
+      "metadata_changes": [],
+      "removed_components": [],
+      "semantics": "net state difference; not an event history; no baseline was acknowledged or consumed",
+      "source_changed": true,
+      "topology_changed": true
+    },
+    "observation_sequence": 17,
+    "selection": {
+      "adjacent_net_ids": [
+        "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783"
+      ],
+      "consistency": "equal_selection_reads_bracket_equal_source_samples; not atomic; ABA remains possible",
+      "expanded_for_explanation_only": true,
+      "limitations": [
+        "network expansion is explanation context, never authorization to edit all network objects",
+        "wire-only nets, graphical lines, power-symbol objects and ambiguous membership may remain unmapped",
+        "selection contains no design reasons; consult projected annotations when available; unrecorded original intent remains unknown"
+      ],
+      "observed_at_unix_ms": 1790923079119,
+      "raw_object_count": 1,
+      "raw_objects_omitted": true,
+      "schema_version": 2,
+      "schematic_uuid": "41e6dcd9-73f9-48c2-9ea6-b663fb457c62",
+      "selected_component_ids": [
+        "90972794-29d3-460f-b04c-2710956fc74f"
+      ],
+      "selected_net_ids": [],
+      "selection_fingerprint": "f00cccec21acd879b4db685161ec025907683b106b09dfce2d0aea64d92490d2",
+      "sheet_instance_path": [
+        "41e6dcd9-73f9-48c2-9ea6-b663fb457c62"
+      ],
+      "snapshot_id": "885747314ff5f963c62d45defb05aa732549e10924a66abb65e872e36f5ed57a",
+      "status": "present",
+      "unmapped_object_count": 0
+    },
+    "semantics": "state difference, not event history; read does not acknowledge delivery; explicitly acknowledge only after receiving this view",
+    "session_id": "01a0b431-dbe8-7a32-acfa-d2940e11fa2a",
+    "status": "compared",
+    "view": {
+      "complete": true,
+      "components": [
+        {
+          "footprint": "",
+          "lib_id": "Device:C_Polarized",
+          "reference": "C1",
+          "unit": 1,
+          "uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+          "value": "10u/16V"
+        },
+        {
+          "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical",
+          "lib_id": "Connector_Generic:Conn_01x01",
+          "reference": "J3",
+          "unit": 1,
+          "uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+          "value": "GND_TEST"
+        },
+        {
+          "footprint": "",
+          "lib_id": "Device:C_Polarized",
+          "reference": "C2",
+          "unit": 1,
+          "uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+          "value": "22u/10V tantalum"
+        },
+        {
+          "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+          "lib_id": "Connector_Generic:Conn_01x02",
+          "reference": "J2",
+          "unit": 1,
+          "uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+          "value": "OUTPUT_3V3"
+        },
+        {
+          "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+          "lib_id": "Regulator_Linear:AMS1117-3.3",
+          "reference": "U1",
+          "unit": 1,
+          "uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+          "value": "AMS1117-3.3"
+        },
+        {
+          "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+          "lib_id": "Connector_Generic:Conn_01x02",
+          "reference": "J1",
+          "unit": 1,
+          "uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+          "value": "INPUT_5V"
+        }
+      ],
+      "consistency": "two_equal_complete_observations; not atomic; ABA/interleaving remains possible",
+      "limitations": [],
+      "metadata_revision": "e46a6eeea476aff7c1d901b203767546570f3541b32ca5cf390834e5b68d6369",
+      "nets": [
+        {
+          "display_name": "+3V3",
+          "id": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+          "pins": [
+            {
+              "number": "2",
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1
+            },
+            {
+              "number": "1",
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1
+            },
+            {
+              "number": "1",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            },
+            {
+              "number": "2",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            },
+            {
+              "number": "1",
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1
+            },
+            {
+              "number": "2",
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1
+            },
+            {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            {
+              "number": "2",
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1
+            }
+          ],
+          "signal_name": "+3V3"
+        },
+        {
+          "display_name": "+5V",
+          "id": "ba0f0e2e069b64467d47b6a36bfa97f43fe9d1ec74c1bc1dd1d5e439d03eaefe",
+          "pins": [
+            {
+              "number": "1",
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1
+            },
+            {
+              "number": "3",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            {
+              "number": "1",
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1
+            }
+          ],
+          "signal_name": "+5V"
+        }
+      ],
+      "not_covered": [
+        "wire/label-only nets and drawing geometry",
+        "all non-winning net aliases",
+        "power-symbol objects as standalone components",
+        "persistent design binding, atomic write guards and event history"
+      ],
+      "path": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\ams1117-e2e-20261002\\warm-reuse\\ams1117-warm.kicad_sch",
+      "pins": [
+        {
+          "id": {
+            "number": "1",
+            "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+            "unit": 1
+          },
+          "net": "ba0f0e2e069b64467d47b6a36bfa97f43fe9d1ec74c1bc1dd1d5e439d03eaefe",
+          "source_pin_uuid": "26396085-855b-4eba-973c-b3bc1b4ff7c4",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "2",
+            "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+            "unit": 1
+          },
+          "net": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+          "source_pin_uuid": "eb4668cd-275b-4a27-82e7-4d4e34b04f64",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "1",
+            "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+            "unit": 1
+          },
+          "net": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+          "source_pin_uuid": "b31202f7-765a-4901-832e-149c396921aa",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "1",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          },
+          "net": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+          "source_pin_uuid": "0a22eb8e-00e2-4f07-88d8-7ac20a72c4b6",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "2",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          },
+          "net": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+          "source_pin_uuid": "3d42cd45-9d27-4a8c-af43-57e38b2340b2",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "1",
+            "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+            "unit": 1
+          },
+          "net": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+          "source_pin_uuid": "431ee2ab-6e3b-45ca-b374-c08351391810",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "2",
+            "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+            "unit": 1
+          },
+          "net": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+          "source_pin_uuid": "3b0b3a16-352c-4073-8146-29cd5efeab93",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "1",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          },
+          "net": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+          "source_pin_uuid": "ea0e512b-dbff-4c65-9817-67bfc89a8c10",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "2",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          },
+          "net": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+          "source_pin_uuid": "6b61beda-5e96-4ab6-8db9-230e777b250b",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "3",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          },
+          "net": "ba0f0e2e069b64467d47b6a36bfa97f43fe9d1ec74c1bc1dd1d5e439d03eaefe",
+          "source_pin_uuid": "6250ba45-bb97-40c9-bdf5-c0a41b2fdac2",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "1",
+            "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+            "unit": 1
+          },
+          "net": "ba0f0e2e069b64467d47b6a36bfa97f43fe9d1ec74c1bc1dd1d5e439d03eaefe",
+          "source_pin_uuid": "2bd80b3b-5e17-4caf-9b95-652f8aa39098",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "2",
+            "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+            "unit": 1
+          },
+          "net": "4dc07ca41c409ff56e7f4a3bd8012f55af6c93c8ea47fca9adacb1f369a08783",
+          "source_pin_uuid": "9f0833a6-3fb8-4bec-93e3-81efb70897d7",
+          "state": "connected"
+        }
+      ],
+      "schema_version": 1,
+      "schematic_uuid": "41e6dcd9-73f9-48c2-9ea6-b663fb457c62",
+      "scope": "single_root_sheet_pin_networks",
+      "snapshot_id": "885747314ff5f963c62d45defb05aa732549e10924a66abb65e872e36f5ed57a",
+      "source_fingerprint": "1c11492020ac59efc7115e29696bed88366838f39b1cb103a5fb61db12352b8b",
+      "source_mode": "live",
+      "topology_revision": "3322070c3e20f50eb1fdf662e4bebcf28815f4350bb603ae5811d35cb2433d27"
+    }
+  },
+  "reason_details": {
+    "output-stability": {
+      "annotation": {
+        "conditions": [
+          "实际电容型号、容差、温度与浪涌能力未验证，封装未选",
+          "matched只表明依赖匹配，不等于环路实测稳定"
+        ],
+        "id": "output-stability",
+        "origin": "design_decision",
+        "reason": "按原文稳定性指导使用22uF固体钽，C2正端接输出、负端接地；不能仅凭容量相同就替换为任意陶瓷。10V耐压为本次main选择，不是datasheet原文指定。",
+        "sources": [
+          "knowledge-library/bundles/advanced-monolithic-systems-ams1117-3-3/groups/fixed-application-stability.json#solid-tantalum-22uf"
+        ],
+        "targets": [
+          {
+            "kind": "component",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          },
+          {
+            "kind": "pin",
+            "pin": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          }
+        ],
+        "title": "22uF固体钽输出补偿",
+        "watches": [
+          {
+            "dependency": {
+              "field": "lib_id",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              }
+            },
+            "expected": "Device:C_Polarized"
+          },
+          {
+            "dependency": {
+              "field": "value",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              }
+            },
+            "expected": "22u/10V tantalum"
+          },
+          {
+            "dependency": {
+              "field": "footprint",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              }
+            },
+            "expected": ""
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "1",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "2",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": true
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "2",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": true
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "1",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "2",
+                "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+                "unit": 1
+              }
+            },
+            "expected": false
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "2",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "3",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": false
+          },
+          {
+            "dependency": {
+              "kind": "net_name",
+              "pin": {
+                "number": "2",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": "+3V3"
+          },
+          {
+            "dependency": {
+              "kind": "net_name",
+              "pin": {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": "GND"
+          }
+        ]
+      },
+      "dependency_observations": [
+        {
+          "current": "Device:C_Polarized",
+          "dependency": {
+            "field": "lib_id",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            }
+          },
+          "expected": "Device:C_Polarized",
+          "resolved": true
+        },
+        {
+          "current": "22u/10V tantalum",
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            }
+          },
+          "expected": "22u/10V tantalum",
+          "resolved": true
+        },
+        {
+          "current": "",
+          "dependency": {
+            "field": "footprint",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            }
+          },
+          "expected": "",
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "1",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": true,
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": true,
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "1",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "2",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            }
+          },
+          "expected": false,
+          "resolved": true
+        },
+        {
+          "current": false,
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "3",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": false,
+          "resolved": true
+        },
+        {
+          "current": "+3V3",
+          "dependency": {
+            "kind": "net_name",
+            "pin": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "+3V3",
+          "resolved": true
+        },
+        {
+          "current": "+3V3",
+          "dependency": {
+            "kind": "net_name",
+            "pin": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "GND",
+          "resolved": true
+        }
+      ],
+      "projection": {
+        "content_revision": "4951b1f2e9e8ea4b3c99bee1eca4faa73bb394b25bc9c73057186f0d7e650cdf",
+        "dependency_revision": "b7ecebca44080f7fe165a48598dd7cde73f0a4baca2519c3771e4774dfe85ac0",
+        "id": "output-stability",
+        "mismatch_count": 2,
+        "missing_target_count": 0,
+        "origin": "design_decision",
+        "status": "needs_review",
+        "targets": [
+          {
+            "kind": "component",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          },
+          {
+            "kind": "pin",
+            "pin": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          }
+        ],
+        "title": "22uF固体钽输出补偿"
+      },
+      "snapshot_id": "885747314ff5f963c62d45defb05aa732549e10924a66abb65e872e36f5ed57a"
+    },
+    "fixed-regulator": {
+      "annotation": {
+        "conditions": [
+          "5V输入、100mA外接负载为测试假设；未做硬件测试",
+          "官方默认SOT-223-3_TabPin2只是候选封装；来源未直接确认tab映射"
+        ],
+        "id": "fixed-regulator",
+        "origin": "design_decision",
+        "reason": "复用已校验并按精确AMS1117-3.3读取的既有知识，采用1脚GND、2脚输出、3脚输入；不重复派datasheet角色或照搬可调分压网络。",
+        "sources": [
+          "knowledge-library/bundles/advanced-monolithic-systems-ams1117-3-3/groups/identity-pins.json#ordering-identity",
+          "knowledge-library/bundles/advanced-monolithic-systems-ams1117-3-3/groups/fixed-application-stability.json#fixed-basic-connection-derived"
+        ],
+        "targets": [
+          {
+            "kind": "component",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          },
+          {
+            "kind": "component",
+            "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+            "unit": 1
+          },
+          {
+            "kind": "component",
+            "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+            "unit": 1
+          }
+        ],
+        "title": "复用固定3.3V器件知识",
+        "watches": [
+          {
+            "dependency": {
+              "field": "lib_id",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": "Regulator_Linear:AMS1117-3.3"
+          },
+          {
+            "dependency": {
+              "field": "value",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": "AMS1117-3.3"
+          },
+          {
+            "dependency": {
+              "field": "footprint",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+          },
+          {
+            "dependency": {
+              "field": "lib_id",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+                "unit": 1
+              }
+            },
+            "expected": "Connector_Generic:Conn_01x02"
+          },
+          {
+            "dependency": {
+              "field": "value",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+                "unit": 1
+              }
+            },
+            "expected": "INPUT_5V"
+          },
+          {
+            "dependency": {
+              "field": "lib_id",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+                "unit": 1
+              }
+            },
+            "expected": "Connector_Generic:Conn_01x02"
+          },
+          {
+            "dependency": {
+              "field": "value",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+                "unit": 1
+              }
+            },
+            "expected": "OUTPUT_3V3"
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "3",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "1",
+                "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+                "unit": 1
+              }
+            },
+            "expected": true
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "2",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "1",
+                "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+                "unit": 1
+              }
+            },
+            "expected": true
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "2",
+                "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+                "unit": 1
+              }
+            },
+            "expected": true
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "2",
+                "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+                "unit": 1
+              }
+            },
+            "expected": true
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "3",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "2",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": false
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "3",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": false
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "2",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": false
+          },
+          {
+            "dependency": {
+              "kind": "net_name",
+              "pin": {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": "GND"
+          },
+          {
+            "dependency": {
+              "kind": "net_name",
+              "pin": {
+                "number": "2",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": "+3V3"
+          },
+          {
+            "dependency": {
+              "kind": "net_name",
+              "pin": {
+                "number": "3",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": "+5V"
+          }
+        ]
+      },
+      "dependency_observations": [
+        {
+          "current": "Regulator_Linear:AMS1117-3.3",
+          "dependency": {
+            "field": "lib_id",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "Regulator_Linear:AMS1117-3.3",
+          "resolved": true
+        },
+        {
+          "current": "AMS1117-3.3",
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "AMS1117-3.3",
+          "resolved": true
+        },
+        {
+          "current": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+          "dependency": {
+            "field": "footprint",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+          "resolved": true
+        },
+        {
+          "current": "Connector_Generic:Conn_01x02",
+          "dependency": {
+            "field": "lib_id",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1
+            }
+          },
+          "expected": "Connector_Generic:Conn_01x02",
+          "resolved": true
+        },
+        {
+          "current": "INPUT_5V",
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1
+            }
+          },
+          "expected": "INPUT_5V",
+          "resolved": true
+        },
+        {
+          "current": "Connector_Generic:Conn_01x02",
+          "dependency": {
+            "field": "lib_id",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1
+            }
+          },
+          "expected": "Connector_Generic:Conn_01x02",
+          "resolved": true
+        },
+        {
+          "current": "OUTPUT_3V3",
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1
+            }
+          },
+          "expected": "OUTPUT_3V3",
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "3",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1
+            }
+          },
+          "expected": true,
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1
+            }
+          },
+          "expected": true,
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "2",
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1
+            }
+          },
+          "expected": true,
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "2",
+              "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+              "unit": 1
+            }
+          },
+          "expected": true,
+          "resolved": true
+        },
+        {
+          "current": false,
+          "dependency": {
+            "from": {
+              "number": "3",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": false,
+          "resolved": true
+        },
+        {
+          "current": false,
+          "dependency": {
+            "from": {
+              "number": "3",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": false,
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": false,
+          "resolved": true
+        },
+        {
+          "current": "+3V3",
+          "dependency": {
+            "kind": "net_name",
+            "pin": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "GND",
+          "resolved": true
+        },
+        {
+          "current": "+3V3",
+          "dependency": {
+            "kind": "net_name",
+            "pin": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "+3V3",
+          "resolved": true
+        },
+        {
+          "current": "+5V",
+          "dependency": {
+            "kind": "net_name",
+            "pin": {
+              "number": "3",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "+5V",
+          "resolved": true
+        }
+      ],
+      "projection": {
+        "content_revision": "72d4feb71f78e506feb72d3158f27670ee1d850310662a06d4206f0ffc28418e",
+        "dependency_revision": "f828ae3fdc4f7ac82e19f5ba17ce1aca3232352b6a586d6e11910b926130c661",
+        "id": "fixed-regulator",
+        "mismatch_count": 2,
+        "missing_target_count": 0,
+        "origin": "design_decision",
+        "status": "needs_review",
+        "targets": [
+          {
+            "kind": "component",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          },
+          {
+            "kind": "component",
+            "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+            "unit": 1
+          },
+          {
+            "kind": "component",
+            "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+            "unit": 1
+          }
+        ],
+        "title": "复用固定3.3V器件知识"
+      },
+      "snapshot_id": "885747314ff5f963c62d45defb05aa732549e10924a66abb65e872e36f5ed57a"
+    },
+    "input-bypass": {
+      "annotation": {
+        "conditions": [
+          "具体电容型号尚未选定",
+          "PWR_FLAG不属于当前注解依赖中的普通元件；是否存在需另外ERC核查"
+        ],
+        "id": "input-bypass",
+        "origin": "design_decision",
+        "reason": "C1为main采用的10uF/16V本地旁路，不是来源的强制数值。J3提供共同地测量点；PWR_FLAG只声明外部供电网络驱动，不代表真实电源。",
+        "sources": [
+          "knowledge_map.json#rule_input_bypass",
+          "main-plan.json"
+        ],
+        "targets": [
+          {
+            "kind": "component",
+            "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+            "unit": 1
+          },
+          {
+            "kind": "component",
+            "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+            "unit": 1
+          }
+        ],
+        "title": "输入旁路与地测试点",
+        "watches": [
+          {
+            "dependency": {
+              "field": "lib_id",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+                "unit": 1
+              }
+            },
+            "expected": "Device:C_Polarized"
+          },
+          {
+            "dependency": {
+              "field": "value",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+                "unit": 1
+              }
+            },
+            "expected": "10u/16V"
+          },
+          {
+            "dependency": {
+              "field": "footprint",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+                "unit": 1
+              }
+            },
+            "expected": ""
+          },
+          {
+            "dependency": {
+              "field": "lib_id",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+                "unit": 1
+              }
+            },
+            "expected": "Connector_Generic:Conn_01x01"
+          },
+          {
+            "dependency": {
+              "field": "value",
+              "kind": "component_field",
+              "target": {
+                "kind": "component",
+                "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+                "unit": 1
+              }
+            },
+            "expected": "GND_TEST"
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "1",
+                "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "3",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": true
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "2",
+                "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": true
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "1",
+                "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "2",
+                "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+                "unit": 1
+              }
+            },
+            "expected": true
+          },
+          {
+            "dependency": {
+              "from": {
+                "number": "1",
+                "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+                "unit": 1
+              },
+              "kind": "connected",
+              "to": {
+                "number": "2",
+                "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+                "unit": 1
+              }
+            },
+            "expected": false
+          },
+          {
+            "dependency": {
+              "kind": "net_name",
+              "pin": {
+                "number": "3",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": "+5V"
+          },
+          {
+            "dependency": {
+              "kind": "net_name",
+              "pin": {
+                "number": "1",
+                "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+                "unit": 1
+              }
+            },
+            "expected": "GND"
+          }
+        ]
+      },
+      "dependency_observations": [
+        {
+          "current": "Device:C_Polarized",
+          "dependency": {
+            "field": "lib_id",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1
+            }
+          },
+          "expected": "Device:C_Polarized",
+          "resolved": true
+        },
+        {
+          "current": "10u/16V",
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1
+            }
+          },
+          "expected": "10u/16V",
+          "resolved": true
+        },
+        {
+          "current": "",
+          "dependency": {
+            "field": "footprint",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1
+            }
+          },
+          "expected": "",
+          "resolved": true
+        },
+        {
+          "current": "Connector_Generic:Conn_01x01",
+          "dependency": {
+            "field": "lib_id",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1
+            }
+          },
+          "expected": "Connector_Generic:Conn_01x01",
+          "resolved": true
+        },
+        {
+          "current": "GND_TEST",
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1
+            }
+          },
+          "expected": "GND_TEST",
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "1",
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "3",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": true,
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": true,
+          "resolved": true
+        },
+        {
+          "current": true,
+          "dependency": {
+            "from": {
+              "number": "1",
+              "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "2",
+              "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+              "unit": 1
+            }
+          },
+          "expected": true,
+          "resolved": true
+        },
+        {
+          "current": false,
+          "dependency": {
+            "from": {
+              "number": "1",
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "2",
+              "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+              "unit": 1
+            }
+          },
+          "expected": false,
+          "resolved": true
+        },
+        {
+          "current": "+5V",
+          "dependency": {
+            "kind": "net_name",
+            "pin": {
+              "number": "3",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "+5V",
+          "resolved": true
+        },
+        {
+          "current": "+3V3",
+          "dependency": {
+            "kind": "net_name",
+            "pin": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "GND",
+          "resolved": true
+        }
+      ],
+      "projection": {
+        "content_revision": "c9ce068c5a2c9e9a9bc13384c026f79a859d6df323b58479a868909162bb4b6c",
+        "dependency_revision": "c17e02aa477b7d04ff43929a7014ad37e5b1c82cbbd5bf4700164db68a1f20e1",
+        "id": "input-bypass",
+        "mismatch_count": 1,
+        "missing_target_count": 0,
+        "origin": "design_decision",
+        "status": "needs_review",
+        "targets": [
+          {
+            "kind": "component",
+            "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+            "unit": 1
+          },
+          {
+            "kind": "component",
+            "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+            "unit": 1
+          }
+        ],
+        "title": "输入旁路与地测试点"
+      },
+      "snapshot_id": "885747314ff5f963c62d45defb05aa732549e10924a66abb65e872e36f5ed57a"
+    }
+  },
+  "graph_or_annotation_modified_by_main": false,
+  "erc_rerun": false,
+  "acknowledged_delivery_id": "31a871f5-9219-458f-9191-b5f08ce57369"
+}

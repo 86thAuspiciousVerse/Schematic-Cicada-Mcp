@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1-test",
+  "device_id": "ams1117",
+  "group_id": "ripple-rejection-application",
+  "title": "纹波抑制应用条件",
+  "summary": "记录达到资料所列表格纹波抑制表现时的 Adjust 端旁路条件及未旁路时的输出纹波关系。",
+  "applies_to": ["AMS1117 series; specific package suffix applicability is not stated in the application hint"],
+  "related_groups": ["electrical-characteristics", "capacitor-stability-protection", "adjustable-output-load-regulation"],
+  "gaps": [
+    "输入纹波频率以外，资料没有给出 Adjust 旁路电容的完整选值曲线或容差设计规则。"
+  ],
+  "facts": [
+    {
+      "id": "table-rejection-measurement-uses-adjust-bypass",
+      "statement": "电气特性表中的 Ripple Rejection 值是在 Adjust pin 被旁路时测得；具体型号数值和表列输入条件记录在 electrical-characteristics 组。",
+      "conditions": "Electrical Characteristics 应用说明；相关表格位于第 3 页。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3,5],"locator":"Electrical Characteristics Ripple Rejection rows; APPLICATION HINTS, Ripple Rejection","block_ids":["p3b1","p5b17"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "adjust-capacitor-impedance-condition",
+      "statement": "为正确旁路并接近表列纹波抑制值，Adjust pin 电容在纹波频率处的阻抗应小于 R1；原文称 R1 通常为 100–200 Ω。",
+      "conditions": "Adjust pin bypass capacitor is used to improve ripple rejection。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[5],"locator":"APPLICATION HINTS, Ripple Rejection","block_ids":["p5b17"]}],
+      "classification": "typical_application",
+      "strength": "conditional"
+    },
+    {
+      "id": "adjust-capacitor-frequency-examples",
+      "statement": "Adjust pin 旁路电容大小取决于输入纹波频率。原文举例：R1=100 Ω 时，120 Hz 下电容应大于 13 μF；10 kHz 下只需 0.16 μF。",
+      "conditions": "这些是原文给出的频率相关示例，不是完整选值曲线。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[5],"locator":"APPLICATION HINTS, Ripple Rejection, frequency examples","block_ids":["p5b17"]}],
+      "classification": "typical_application",
+      "strength": "conditional"
+    },
+    {
+      "id": "ripple-without-adjust-bypass",
+      "statement": "未旁路 Adjust pin 的电路中，纹波抑制取决于输出电压；输出纹波会按 VOUT/VREF 的比例直接增加。",
+      "conditions": "原文未给出该比例下的额外测试条件。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[5],"locator":"APPLICATION HINTS, Ripple Rejection","block_ids":["p5b18"]}],
+      "classification": "descriptive"
+    }
+  ]
+}

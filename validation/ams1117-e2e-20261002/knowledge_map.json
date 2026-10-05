@@ -1,0 +1,705 @@
+{
+  "schema_version": "0.1-draft",
+  "task_id": "ams1117-e2e-20261002",
+  "request_summary": "使用 Advanced Monolithic Systems AMS1117-3.3，将标称5V转换为标称3.3V，覆盖输入输出接口、必要外围、功能分区及设计理由。100mA仅为main暂定的低负载验证假设。",
+  "requirements": [
+    {
+      "id": "req_conversion",
+      "statement": "采用AMS1117-3.3固定输出稳压器，实现标称5V输入、标称3.3V输出。",
+      "basis": "assumption",
+      "conditions": "输出精度遵循适用器件规格，不解释为任意输入、负载和温度下精确等于3.300V。",
+      "source_ids": [
+        "src_test_choices"
+      ]
+    },
+    {
+      "id": "req_interfaces",
+      "statement": "提供输入电源接口和输出供电接口，并包含共同参考及电流返回路径。",
+      "basis": "recommendation",
+      "conditions": "连接器类型和机械规格尚未指定。",
+      "source_ids": [
+        "src_test_choices"
+      ]
+    },
+    {
+      "id": "req_peripherals",
+      "statement": "方案应包含维持稳压所需外围，并说明功能分区和重要设计理由。",
+      "basis": "user_required",
+      "conditions": "本次为架构与设计研究，外围具体选型仍须核对。",
+      "source_ids": [
+        "src_request"
+      ]
+    },
+    {
+      "id": "req_load_assumption",
+      "statement": "以100mA连续输出负载作为本次低负载验证工作点。",
+      "basis": "assumption",
+      "conditions": "由main暂定，非用户硬要求；不据此保证实际最大负载或动态负载能力。",
+      "source_ids": [
+        "src_test_choices"
+      ]
+    },
+    {
+      "id": "req_supply_assumption",
+      "statement": "基础验证场景采用受控、正极性5V电源，输出端没有其他电源主动驱动。",
+      "basis": "assumption",
+      "conditions": "输入容差、线缆压降、热插拔、反接及掉电行为尚未确认；条件变化需重新评估保护和输入外围。",
+      "source_ids": [
+        "src_assumptions"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "blk_input",
+      "name": "5V输入与本地旁路",
+      "purpose": "接入外部5V电源，并降低供电连接阻抗对稳压器输入的影响。",
+      "state": "included",
+      "requirement_ids": [
+        "req_conversion",
+        "req_interfaces",
+        "req_peripherals",
+        "req_supply_assumption"
+      ],
+      "part_ids": [
+        "part_input_interface"
+      ],
+      "ports": [
+        {
+          "id": "external_supply",
+          "name": "外部5V供电",
+          "role": "电源输入"
+        },
+        {
+          "id": "conditioned_supply",
+          "name": "稳压级输入供电",
+          "role": "电源输出"
+        },
+        {
+          "id": "return",
+          "name": "输入返回参考",
+          "role": "共同参考及电流返回"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_input_bypass",
+          "statement": "建议在稳压级输入侧设置本地旁路，初始采用10µF储能电容与100nF高频旁路；这是工程建议，AMS本资料未给出固定版本输入电容的统一最低容量。",
+          "basis": "recommendation",
+          "conditions": "容量、耐压和技术类型需结合供电源阻抗、线缆、启动及热插拔条件确认；不能以输入旁路代替必需输出电容。",
+          "source_ids": [
+            "src_practice"
+          ]
+        },
+        {
+          "id": "rule_input_headroom",
+          "statement": "标称5V与3.3V之间有1.7V压差；应核对稳压器实际输入端最低电压，而非仅核对电源标称值。设计初步以至少1.5V压差作为保守核对条件。",
+          "basis": "recommendation",
+          "conditions": "1.5V来自电气特性中的相关测试条件，不是本次100mA工作点测得的最小压差；输入容差和输出偏差仍须计入。",
+          "source_ids": [
+            "src_electrical",
+            "src_calculation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blk_regulation",
+      "name": "固定3.3V稳压与稳定性外围",
+      "purpose": "由固定输出线性稳压器及输出补偿电容形成稳定的3.3V电源。",
+      "state": "included",
+      "requirement_ids": [
+        "req_conversion",
+        "req_peripherals",
+        "req_load_assumption"
+      ],
+      "part_ids": [
+        "part_regulator"
+      ],
+      "ports": [
+        {
+          "id": "supply",
+          "name": "输入供电",
+          "role": "电源输入"
+        },
+        {
+          "id": "regulated_output",
+          "name": "稳压输出",
+          "role": "电源输出"
+        },
+        {
+          "id": "reference",
+          "name": "稳压参考与返回",
+          "role": "共同参考及电流返回"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_fixed_variant",
+          "statement": "使用固定3.3V版本，其参考端采用共同地参考；不添加可调版本的外部分压网络或调整端旁路电容。",
+          "basis": "recommendation",
+          "conditions": "适用于Advanced Monolithic Systems固定AMS1117-3.3；资料中的Basic Adjustable Regulator及其分压、调整端旁路不能直接照搬。",
+          "source_ids": [
+            "src_identity",
+            "src_application",
+            "src_thermal"
+          ]
+        },
+        {
+          "id": "rule_output_stability",
+          "statement": "输出电容是器件频率补偿的一部分；基础方案采用22µF固体钽电容，并使稳压器、输出电容和返回路径保持紧凑。",
+          "basis": "recommendation",
+          "conditions": "原文明确支持22µF固体钽用于稳定性；实际电容需核对容差、耐压、温度及浪涌能力。资料未给出可用于任意替换的数值ESR窗口，不将纯陶瓷电容视为已验证等效替代。",
+          "source_ids": [
+            "src_application",
+            "src_practice"
+          ]
+        },
+        {
+          "id": "rule_load_scope",
+          "statement": "固定AMS1117-3.3的负载调整率表涵盖0至0.8A；Minimum Load Current行标注的是无电压后缀的AMS1117，不能直接据此要求固定版本增加10mA泄放负载。",
+          "basis": "recommendation",
+          "conditions": "固定版本负载调整率测试条件为输入4.75V；本次100mA验证不等于空载、启动和所有工况均已实测。",
+          "source_ids": [
+            "src_electrical"
+          ]
+        },
+        {
+          "id": "rule_current_rating",
+          "statement": "不得将资料首页1A输出能力表述为本方案在任何条件下均可连续输出1A；压差表的保证条件和负载调整率范围主要到0.8A，持续能力还受散热限制。",
+          "basis": "recommendation",
+          "conditions": "本次只采用100mA假设；若提高负载，必须重新核对压差、耗散、温度和电容瞬态表现。",
+          "source_ids": [
+            "src_identity",
+            "src_electrical",
+            "src_thermal"
+          ]
+        },
+        {
+          "id": "rule_thermal",
+          "statement": "100mA时压差损耗约0.17W；若计入5V乘以资料典型5mA静态电流，粗估约0.195W。需保留散热路径，连续正常工作结温不得超过125°C。",
+          "basis": "recommendation",
+          "conditions": "计算使用标称电压和资料静态电流典型值，非最坏情况保证；实际温升取决于封装、板级散热、环境温度及邻近热源，热关断不能代替正常散热设计。",
+          "source_ids": [
+            "src_electrical",
+            "src_thermal",
+            "src_calculation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blk_output",
+      "name": "3.3V输出接口",
+      "purpose": "将稳压电源及共同返回提供给外部负载，支持在输出接口测量验证。",
+      "state": "included",
+      "requirement_ids": [
+        "req_conversion",
+        "req_interfaces",
+        "req_load_assumption"
+      ],
+      "part_ids": [
+        "part_output_interface"
+      ],
+      "ports": [
+        {
+          "id": "supply",
+          "name": "本地3.3V电源",
+          "role": "电源输入"
+        },
+        {
+          "id": "external_load",
+          "name": "外部负载供电",
+          "role": "电源输出"
+        },
+        {
+          "id": "return",
+          "name": "负载返回参考",
+          "role": "共同参考及电流返回"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_output_drop",
+          "statement": "输出接口测量应计入正向供电路径和返回路径的压降；保持供电及返回路径短而低阻，不能以稳压器处电压代替负载端电压保证。",
+          "basis": "recommendation",
+          "conditions": "资料指出三端器件不能提供完整远端负载感测；连接器、线缆和负载距离尚未指定。",
+          "source_ids": [
+            "src_application",
+            "src_thermal",
+            "src_practice"
+          ]
+        },
+        {
+          "id": "rule_output_validation",
+          "statement": "建议在输出接口检查100mA稳态电压、纹波和启动波形，并记录输入实际电压与器件温升；输出验收容差需由main结合器件规格与负载要求确定。",
+          "basis": "recommendation",
+          "conditions": "这是后续验证建议，不表示已经完成电气测试；负载动态和空载要求另行确认。",
+          "source_ids": [
+            "src_practice",
+            "src_electrical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blk_reference",
+      "name": "共同参考与返回组织",
+      "purpose": "为输入、稳压参考、输出电容及负载提供一致的参考和完整返回路径。",
+      "state": "included",
+      "requirement_ids": [
+        "req_interfaces",
+        "req_peripherals"
+      ],
+      "part_ids": [],
+      "ports": [
+        {
+          "id": "input_return",
+          "name": "输入侧返回",
+          "role": "共同参考"
+        },
+        {
+          "id": "regulator_reference",
+          "name": "稳压级参考",
+          "role": "共同参考"
+        },
+        {
+          "id": "output_return",
+          "name": "输出侧返回",
+          "role": "共同参考"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_common_return",
+          "statement": "共同地不是孤立的名称：须提供负载电流返回输入源的路径，并降低返回电流造成的参考偏移。",
+          "basis": "recommendation",
+          "conditions": "本次采用非隔离供电架构；功能分区不能割裂返回路径。",
+          "source_ids": [
+            "src_practice",
+            "src_thermal"
+          ]
+        },
+        {
+          "id": "rule_function_zones",
+          "statement": "图面建议按输入接口及旁路、固定稳压及输出补偿、输出接口三个可读区域组织；共同参考贯穿这些区域，热约束属于稳压级设计理由，不另建串联电气功能块。",
+          "basis": "recommendation",
+          "conditions": "分区表达功能和局部因果关系，不规定具体坐标或实际原理图对象。",
+          "source_ids": [
+            "src_practice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blk_reverse_protection",
+      "name": "异常放电保护评估",
+      "purpose": "在大输出储能或输入快速短路等异常条件下评估输出向输入的放电路径。",
+      "state": "optional",
+      "requirement_ids": [
+        "req_supply_assumption"
+      ],
+      "part_ids": [],
+      "ports": [
+        {
+          "id": "output_side",
+          "name": "输出侧储能",
+          "role": "异常能量来源"
+        },
+        {
+          "id": "input_side",
+          "name": "输入侧放电接收",
+          "role": "异常能量返回"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_protection_condition",
+          "statement": "受控5V输入、22µF输出储能且无输出外部供电的基础方案不默认增加输出至输入保护二极管；若存在输入crowbar或1000至5000µF大输出电容与输入瞬时短路，应按原文重新评估并考虑保护二极管。",
+          "basis": "recommendation",
+          "conditions": "原文称正常应用通常不需要该二极管；这不构成任意输出反灌、持续反向电流或输入反接安全保证。",
+          "source_ids": [
+            "src_application",
+            "src_assumptions"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel_input_power",
+      "from": {
+        "block_id": "blk_input",
+        "port_id": "conditioned_supply"
+      },
+      "to": {
+        "block_id": "blk_regulation",
+        "port_id": "supply"
+      },
+      "kind": "供电",
+      "direction": "from_to",
+      "statement": "输入接口及本地旁路向固定稳压级提供5V供电。",
+      "basis": "recommendation",
+      "conditions": "基础方案纳入；实际输入须满足压差及供电源能力要求。",
+      "source_ids": [
+        "src_request",
+        "src_electrical"
+      ]
+    },
+    {
+      "id": "rel_output_power",
+      "from": {
+        "block_id": "blk_regulation",
+        "port_id": "regulated_output"
+      },
+      "to": {
+        "block_id": "blk_output",
+        "port_id": "supply"
+      },
+      "kind": "供电",
+      "direction": "from_to",
+      "statement": "经输出补偿电容支持的3.3V稳压电源供应输出接口及负载。",
+      "basis": "recommendation",
+      "conditions": "本次工作点暂定100mA，仍需核对输出连接压降和散热。",
+      "source_ids": [
+        "src_application",
+        "src_request"
+      ]
+    },
+    {
+      "id": "rel_input_reference",
+      "from": {
+        "block_id": "blk_input",
+        "port_id": "return"
+      },
+      "to": {
+        "block_id": "blk_reference",
+        "port_id": "input_return"
+      },
+      "kind": "共同参考与返回",
+      "direction": "bidirectional",
+      "statement": "输入电源返回属于系统共同参考，接收负载及稳压器返回电流。",
+      "basis": "recommendation",
+      "conditions": "基础非隔离供电架构。",
+      "source_ids": [
+        "src_practice"
+      ]
+    },
+    {
+      "id": "rel_regulator_reference",
+      "from": {
+        "block_id": "blk_regulation",
+        "port_id": "reference"
+      },
+      "to": {
+        "block_id": "blk_reference",
+        "port_id": "regulator_reference"
+      },
+      "kind": "共同参考与返回",
+      "direction": "bidirectional",
+      "statement": "固定稳压器参考及输出补偿返回采用系统共同参考。",
+      "basis": "recommendation",
+      "conditions": "采用固定3.3V版本；保持局部补偿返回紧凑。",
+      "source_ids": [
+        "src_identity",
+        "src_application",
+        "src_practice"
+      ]
+    },
+    {
+      "id": "rel_output_reference",
+      "from": {
+        "block_id": "blk_output",
+        "port_id": "return"
+      },
+      "to": {
+        "block_id": "blk_reference",
+        "port_id": "output_return"
+      },
+      "kind": "共同参考与返回",
+      "direction": "bidirectional",
+      "statement": "输出负载返回与输入及稳压参考共享共同参考，并构成供电回路。",
+      "basis": "recommendation",
+      "conditions": "返回阻抗及负载电流造成的偏移须计入负载端电压评估。",
+      "source_ids": [
+        "src_practice",
+        "src_thermal"
+      ]
+    },
+    {
+      "id": "rel_protection_output",
+      "from": {
+        "block_id": "blk_regulation",
+        "port_id": "regulated_output"
+      },
+      "to": {
+        "block_id": "blk_reverse_protection",
+        "port_id": "output_side"
+      },
+      "kind": "条件性异常放电",
+      "direction": "from_to",
+      "statement": "启用保护时，输出储能进入保护放电路径。",
+      "basis": "recommendation",
+      "conditions": "仅在main确认大输出储能、输入crowbar或相关瞬时短路风险并选定保护方案时成立；基础方案不启用。",
+      "source_ids": [
+        "src_application"
+      ]
+    },
+    {
+      "id": "rel_protection_input",
+      "from": {
+        "block_id": "blk_reverse_protection",
+        "port_id": "input_side"
+      },
+      "to": {
+        "block_id": "blk_input",
+        "port_id": "conditioned_supply"
+      },
+      "kind": "条件性异常放电",
+      "direction": "from_to",
+      "statement": "启用保护时，异常输出放电沿保护路径返回输入侧。",
+      "basis": "recommendation",
+      "conditions": "与rel_protection_output同时仅在选定保护方案时成立；不解释为基础方案已有此连接或具有反接保护。",
+      "source_ids": [
+        "src_application"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "part_regulator",
+      "role": "固定3.3V线性稳压器",
+      "manufacturer": "Advanced Monolithic Systems",
+      "part_number": "AMS1117-3.3",
+      "package": null,
+      "state": "proposed",
+      "rationale": "Main为基础稳压演示采用AMS原厂AMS1117-3.3，原文订购表确认SOT-223；具体料号属于测试方案采用，不是独立的用户最终采购要求。",
+      "source_ids": [
+        "src_test_choices",
+        "src_identity"
+      ]
+    },
+    {
+      "id": "part_input_interface",
+      "role": "外部5V与返回的输入连接接口",
+      "manufacturer": null,
+      "part_number": null,
+      "package": null,
+      "state": "unresolved",
+      "rationale": "功能需要明确，但用户未指定连接器形式；建议采用清楚标识极性的两导体接口，机械形式及额定能力由main确认。",
+      "source_ids": [
+        "src_request",
+        "src_practice"
+      ]
+    },
+    {
+      "id": "part_output_interface",
+      "role": "外部3.3V与返回的输出连接接口",
+      "manufacturer": null,
+      "part_number": null,
+      "package": null,
+      "state": "unresolved",
+      "rationale": "提供负载供电及测量入口；具体连接器尚未指定，不能从输入接口推定输出机械形式。",
+      "source_ids": [
+        "src_request",
+        "src_practice"
+      ]
+    }
+  ],
+  "research_needs": [
+    {
+      "id": "need_identity",
+      "part_id": "part_regulator",
+      "block_ids": [
+        "blk_regulation"
+      ],
+      "questions": [
+        "main采用的器件是否确为Advanced Monolithic Systems固定AMS1117-3.3，封装及采购订购身份是否与原文SOT-223项一致？"
+      ],
+      "reason": "原文同时涵盖可调、不同固定输出和多种封装，实际器件不能仅凭1117系列名称匹配。"
+    },
+    {
+      "id": "need_capacitors",
+      "part_id": null,
+      "block_ids": [
+        "blk_input",
+        "blk_regulation"
+      ],
+      "questions": [
+        "实际22µF固体钽电容的容量容差、耐压、温度范围及上电浪涌能力是否满足本场景？",
+        "若替换输出电容技术类型，是否有针对本厂固定AMS1117-3.3的原厂依据或稳定性验证？",
+        "输入供电源及线缆条件是否需要调整建议的10µF与100nF本地旁路？"
+      ],
+      "reason": "输出电容影响环路稳定性，输入电容值目前只是有条件的工程起点；原文未提供数值ESR替换窗口。"
+    },
+    {
+      "id": "need_operating_envelope",
+      "part_id": "part_regulator",
+      "block_ids": [
+        "blk_input",
+        "blk_regulation",
+        "blk_output"
+      ],
+      "questions": [
+        "实际最低输入电压、最大连续及瞬态负载、环境温度和允许输出误差分别是多少？",
+        "所选封装及板级散热在实际持续工作点是否满足结温限制？"
+      ],
+      "reason": "100mA仅覆盖暂定验证点，不能推出用户系统的完整供电能力或精度保证。"
+    },
+    {
+      "id": "need_abnormal_supply",
+      "part_id": null,
+      "block_ids": [
+        "blk_input",
+        "blk_output",
+        "blk_reverse_protection"
+      ],
+      "questions": [
+        "是否存在输入反接、输入瞬时短路或crowbar、热插拔、外部输出反灌及显著附加输出储能？"
+      ],
+      "reason": "这些条件决定是否需要增加保护或另行研究；通常无需保护二极管的结论不能覆盖任意异常工况。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_request",
+      "kind": "user_input",
+      "title": "本次knowledge角色任务与main提供的电路条件",
+      "locator": "本聊天用户任务消息，2026-10-02",
+      "note": "用户批准基础稳压电路端到端测试；具体工作点见src_test_choices，不以研究任务提示作为用户原始硬要求。"
+    },
+    {
+      "id": "src_identity",
+      "kind": "document",
+      "title": "AMS1117原厂资料：身份、固定与可调版本及订购信息",
+      "locator": "MCP document_id=ams1117；原PDF第1页；p1b23 page模式",
+      "note": "实际阅读整页图像，确认制造商、固定3.3V、订购表和功能端定义。可见资料未标明明确修订号；不套用其他厂商同名器件参数。"
+    },
+    {
+      "id": "src_electrical",
+      "kind": "document",
+      "title": "AMS1117原厂资料：电气特性及条件脚注",
+      "locator": "MCP document_id=ams1117；原PDF第2–3页；p2b2、p3b1 text及page模式",
+      "note": "实际阅读正文表格并回看原页，核对固定3.3V、负载范围、压差、静态电流、Minimum Load Current适用型号以及温度和耗散脚注；不将OCR合并数字直接作为参数。"
+    },
+    {
+      "id": "src_application",
+      "kind": "document",
+      "title": "AMS1117原厂资料：稳定性、保护及可调应用范围",
+      "locator": "MCP document_id=ams1117；原PDF第4页Application Hints；p4b10 page模式",
+      "note": "实际阅读整页正文及Figure 1、Figure 2；确认22µF固体钽支持稳定性、通常无需保护二极管及大电容/输入短路例外。图中外部分压和调整端旁路属于可调方案。"
+    },
+    {
+      "id": "src_thermal",
+      "kind": "document",
+      "title": "AMS1117原厂资料：固定版本参考、负载压降及热设计",
+      "locator": "MCP document_id=ams1117；原PDF第5页Application Hints、Thermal Considerations、Table 1；p5b7 page模式",
+      "note": "实际阅读整页及Figure 3、热公式和Table 1。固定版本分压上端内部Kelvin连接；散热依赖板级条件，125°C为正常连续工作结温限制。可调调整端纹波旁路不迁移到固定版。"
+    },
+    {
+      "id": "src_practice",
+      "kind": "engineering_practice",
+      "title": "本地旁路、接口、返回及验证的工程建议",
+      "locator": null,
+      "note": "用于提出10µF加100nF输入旁路起点、短而低阻的功率与返回路径、接口极性标识、功能分区及后续测量建议；这些并非原文强制数值或用户硬要求。"
+    },
+    {
+      "id": "src_calculation",
+      "kind": "inference",
+      "title": "本次100mA工作点的压差与耗散推导",
+      "locator": null,
+      "note": "由标称5V、3.3V及100mA计算压差1.7V、压差损耗0.17W；加上5V乘以资料典型静态电流5mA，粗估总耗散0.195W。未计算或保证最坏情况温升。"
+    },
+    {
+      "id": "src_assumptions",
+      "kind": "inference",
+      "title": "基础验证场景的供电假设",
+      "locator": null,
+      "note": "为形成可推进的基础架构，暂按受控正极性5V源、输出无外部供电处理；不是已确认用户条件，需由main核对。"
+    },
+    {
+      "id": "src_test_choices",
+      "kind": "inference",
+      "title": "Main采用的演示工作点与器件",
+      "locator": "main-plan.json",
+      "note": "用户授权基础稳压电路端到端测试；具体5V输入、固定3.3V输出、100mA负载和接口形式是main采用的测试选择，不升级为用户最终产品指标。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap_load_envelope",
+      "question": "真实负载范围、动态变化、空载要求及输出误差验收条件未指定。可继续100mA假设下的架构与初步绘图，不能声明满足最终负载或已经通过电气验收。",
+      "blocking": false,
+      "requirement_ids": [
+        "req_conversion",
+        "req_load_assumption"
+      ],
+      "block_ids": [
+        "blk_regulation",
+        "blk_output"
+      ],
+      "part_ids": [
+        "part_regulator"
+      ]
+    },
+    {
+      "id": "gap_supply_envelope",
+      "question": "5V输入容差、源阻抗、连接压降及异常供电行为未确认。可继续受控电源基础方案，但最低输入裕量和保护完整性尚不能保证。",
+      "blocking": false,
+      "requirement_ids": [
+        "req_conversion",
+        "req_supply_assumption"
+      ],
+      "block_ids": [
+        "blk_input",
+        "blk_reverse_protection"
+      ],
+      "part_ids": []
+    },
+    {
+      "id": "gap_actual_capacitor",
+      "question": "22µF固体钽及输入旁路的实际型号和额定条件未确定。原文已支持输出电容技术路线，但实际选型与替换方案稳定性尚未确认。",
+      "blocking": false,
+      "requirement_ids": [
+        "req_peripherals"
+      ],
+      "block_ids": [
+        "blk_input",
+        "blk_regulation"
+      ],
+      "part_ids": []
+    },
+    {
+      "id": "gap_package_thermal",
+      "question": "实际封装、采购身份、环境温度和板级散热尚未确认。可采用AMS原文建立固定版架构，不能保证实际结温或提高负载后的持续能力。",
+      "blocking": false,
+      "requirement_ids": [
+        "req_conversion",
+        "req_load_assumption"
+      ],
+      "block_ids": [
+        "blk_regulation"
+      ],
+      "part_ids": [
+        "part_regulator"
+      ]
+    },
+    {
+      "id": "gap_connector",
+      "question": "输入输出连接器的具体形式、额定能力及机械要求尚未指定。接口功能可以继续表达，精确器件选择仍需main决定。",
+      "blocking": false,
+      "requirement_ids": [
+        "req_interfaces"
+      ],
+      "block_ids": [
+        "blk_input",
+        "blk_output"
+      ],
+      "part_ids": [
+        "part_input_interface",
+        "part_output_interface"
+      ]
+    }
+  ]
+}

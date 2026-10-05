@@ -1,0 +1,177 @@
+{
+  "device_id": "st-stm32f103-ds5319-rev18",
+  "facts": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "Table61毫米列；Figure62不按比例",
+      "evidence": [
+        {
+          "block_ids": [
+            "p101b2"
+          ],
+          "locator": "§6.8 Table61 Figure62",
+          "pages": [
+            101,
+            102
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "outline",
+      "statement": "LQFP48：体尺寸D1/E1=6.8/7.0/7.2 mm，含引脚D/E=8.8/9.0/9.2 mm（min/typ/max）；高度A≤1.6 mm，A1=0.05–0.15 mm，A2=1.35/1.40/1.45 mm。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "min/typ/max顺序；Table61毫米列",
+      "evidence": [
+        {
+          "locator": "Table61",
+          "pages": [
+            101,
+            102
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "leads",
+      "statement": "引脚间距e典型0.5 mm；宽b=0.17/0.22/0.27 mm，厚c=0.09–0.20 mm，L=0.45/0.60/0.75 mm，L1典型1 mm；k=0/3.5/7°，共面度ccc≤0.08 mm。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "typical_application",
+      "conditions": "参考推荐焊盘，不构成制造验收承诺；未生成封装文件",
+      "evidence": [
+        {
+          "block_ids": [
+            "p102b1"
+          ],
+          "locator": "Figure63",
+          "pages": [
+            102
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "land",
+      "statement": "Figure63推荐焊盘图：节距0.50 mm、焊盘0.30×1.20 mm、焊盘间距0.20 mm、外跨距9.70 mm、内跨距7.30 mm、单排宽5.80 mm。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "不得凭示例标记把C8改为CB；供货身份需实际核对",
+      "evidence": [
+        {
+          "block_ids": [
+            "p103b3"
+          ],
+          "locator": "§6.8 Device marking Figure64",
+          "pages": [
+            103
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "marking",
+      "statement": "Figure64为STM32F103CBT6标记示例，不是C8T6照片；用于方向和标记位置说明。实际供应链标记可变，ES/E标记的工程样品非生产就绪。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Table62自然对流、JESD51-2参考条件；并非任意PCB的固定热阻",
+      "evidence": [
+        {
+          "locator": "§6.9 Table62",
+          "pages": [
+            104
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "theta",
+      "quantity": {
+        "unit": "°C/W",
+        "value": 55
+      },
+      "statement": "LQFP48的结到环境热阻。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "使用实际电流/电平和散热条件；后缀6的TJ上限105°C；不能仅检查环境温度",
+      "evidence": [
+        {
+          "locator": "§6.9",
+          "pages": [
+            104
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "thermal-model",
+      "statement": "TJ,max=TA,max+PD,max×ΘJA；PD,max=PINT,max+PIO,max，PINT,max=IDD×VDD，PIO,max=Σ(VOL×IOL)+Σ((VDD−VOH)×IOH)。最高结温不能超过工作条件Table9。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "仅说明资料适用性边界；未用于本次电路计算",
+      "evidence": [
+        {
+          "locator": "§6.9.2 Figure65",
+          "pages": [
+            105,
+            106
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "thermal-examples",
+      "statement": "105–106页两个功耗例子及Figure65采用LQFP100，不能把其热阻/示例工作点赋给LQFP48。示例也不取消Table7单脚/总电流约束。"
+    }
+  ],
+  "gaps": [
+    "非目标封装的机械图未逐图目视检查；LQFP48关键尺寸及推荐焊盘已回看原图。",
+    "热模型不等于特定PCB、焊接工艺或量产验收保证。"
+  ],
+  "group_id": "package-thermal",
+  "related_groups": [],
+  "schema_version": "0.2-draft",
+  "summary": "仅适用于已核对的C8T6 LQFP48；其它封装不迁移。",
+  "title": "LQFP48机械、标记与热参数"
+}

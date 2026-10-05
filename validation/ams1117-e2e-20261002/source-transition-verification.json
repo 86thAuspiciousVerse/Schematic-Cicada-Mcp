@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-02",
+  "feature": "same_bound_document_explicit_source_transition",
+  "binary_version_directory": "tooling/konnect-build-v13/debug",
+  "binary_sha256": "7514E06EEF0A2BEFDFA9F444B20E62D17E968575571CE3A32E1D08F757AFAE30",
+  "context_parameter": "allow_source_transition",
+  "default": false,
+  "source_and_baseline_advance_only_on_ack": true,
+  "no_ack_status": "initial_baseline",
+  "no_ack_diff": null,
+  "transition_unit_tests": 7,
+  "topology_module_tests": {"passed": 190, "failed": 0, "ignored": 2},
+  "stdio_regression": {
+    "script": "validation/context_mcp_smoke.py",
+    "result": "passed",
+    "independent_processes": 4,
+    "source": "disposable_saved_fixture",
+    "capture_failures_publish_nothing": true,
+    "capture_error_reasons_checked": true,
+    "cross_process_ack": "one advance, one idempotent",
+    "no_live_file_fallback": true
+  },
+  "independent_static_review": "findings corrected; no blocking findings on final review",
+  "current_schematic_mutated": false,
+  "current_codex_connection_reloaded": true,
+  "current_codex_interface_verified": "allow_source_transition exposed on existing context tool",
+  "real_editor_progress": {
+    "file_capture_with_leftover_editor_lock": "refused without fallback",
+    "native_editor_reopened": true,
+    "live_observation_sequence": 34,
+    "live_snapshot_id": "393108b489be540eaf8943511170f07a1ce8435cecd39a48997182204e1613c9",
+    "topology_changed": false,
+    "metadata_changed": false,
+    "components": 6,
+    "nets": 3,
+    "selection": "empty",
+    "annotations_matched": 3,
+    "live_delivery_acknowledged": "b47a0b16-bdea-42cc-89ee-1c04c39fb6a9",
+    "round_trip": {
+      "normal_close_confirmed_by_user": true,
+      "editor_locks_removed_by_normal_close": true,
+      "ordinary_cross_source_reads": "refused in both directions, baseline retained",
+      "live_to_file": {
+        "observation_sequence": 35,
+        "delivery_id": "0a111033-c1fb-4b7e-b8f8-ee55496f6005",
+        "snapshot_id": "135462d0ba1b32ba527382d09211a9d5feffb41443ee229d0ce9f1a594f13bc3",
+        "topology_changed": false,
+        "metadata_changed": false,
+        "annotation_changed": false,
+        "selection": "unavailable",
+        "acknowledged_after_incorporation": true
+      },
+      "file_to_live": {
+        "observation_sequence": 36,
+        "delivery_id": "c7d2bbe0-9973-48e2-9c1a-779eae6762b4",
+        "snapshot_id": "1de1fbd5d91eeb80834ac469df33bb7d17349fdc88a057348f6ad1abd62c9dfe",
+        "topology_changed": false,
+        "metadata_changed": false,
+        "annotation_changed": false,
+        "selection": "empty",
+        "acknowledged_after_incorporation": true
+      },
+      "components": 6,
+      "nets": 3,
+      "annotations_matched": 3
+    }
+  },
+  "real_editor_successful_round_trip_verified": true,
+  "mixed_version_downgrade_verified": false,
+  "power_symbol_dependency_coverage": "pending separate task"
+}

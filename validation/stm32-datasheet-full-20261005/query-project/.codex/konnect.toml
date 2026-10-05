@@ -1,0 +1,5 @@
+transport = "stdio"
+auto_load_toolsets = false
+eager_toolsets = false
+startup_toolsets = ["datasheet"]
+project_dir = "C:/CodeX/Schematic-Cicada-With-Mcp/validation/stm32-datasheet-full-20261005/query-project"

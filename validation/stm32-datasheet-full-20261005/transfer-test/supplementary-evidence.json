@@ -1,0 +1,15 @@
+{
+  "scope": "Supplementary actual fresh stdio read and validator after the initial import test; not a rerun of import",
+  "unknown_variant_check": {
+    "group_id": "package-pins",
+    "variant_id": "STM32F103C8T7",
+    "isError": true,
+    "error_kind": "handler_error",
+    "error_reason": "unknown exact variant_id; fuzzy candidates are not identity"
+  },
+  "supplementary_mcp_exit_code": 0,
+  "pulled_bundle_validator": {"exit_code": 0, "passed": true, "errors": [], "groups": 10},
+  "initial_main_preflight": "Test-Path validation/stm32-datasheet-full-20261005/transfer-test returned False before creation",
+  "initial_transfer_process_exit_codes": "not_recorded",
+  "persistent_index_reuse_vs_rebuild": "not_distinguished"
+}

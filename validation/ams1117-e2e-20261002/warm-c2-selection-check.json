@@ -1,0 +1,477 @@
+{
+  "stage": "warm saved-file ERC and real human C2 selection",
+  "schematic": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\ams1117-e2e-20261002\\warm-reuse\\ams1117-warm.kicad_sch",
+  "schematic_uuid": "41e6dcd9-73f9-48c2-9ea6-b663fb457c62",
+  "snapshot_id": "62fcde8fcbaf6cbb77ee0abc36d02eacc37a13de593ba803258be5b1a8180df9",
+  "source_mode": "live",
+  "diff": {
+    "added_components": [],
+    "after": "62fcde8fcbaf6cbb77ee0abc36d02eacc37a13de593ba803258be5b1a8180df9",
+    "attribution": "unattributed_external_or_agent_change",
+    "before": "62fcde8fcbaf6cbb77ee0abc36d02eacc37a13de593ba803258be5b1a8180df9",
+    "changed_nets": [],
+    "changed_pins": [],
+    "metadata_changed": false,
+    "metadata_changes": [],
+    "removed_components": [],
+    "semantics": "net state difference; not an event history; no baseline was acknowledged or consumed",
+    "source_changed": false,
+    "topology_changed": false
+  },
+  "selection": {
+    "adjacent_net_ids": [
+      "3b3eb92a4fc78f8708fcb14406d37acfa1908d44580f3d98f072f4606c0dab05",
+      "ae333d78f9a22fe30872dd1317a6e42a101697aee624501bc02912255edf3560"
+    ],
+    "consistency": "equal_selection_reads_bracket_equal_source_samples; not atomic; ABA remains possible",
+    "expanded_for_explanation_only": true,
+    "limitations": [
+      "network expansion is explanation context, never authorization to edit all network objects",
+      "wire-only nets, graphical lines, power-symbol objects and ambiguous membership may remain unmapped",
+      "selection contains no design reasons; consult projected annotations when available; unrecorded original intent remains unknown"
+    ],
+    "observed_at_unix_ms": 1790920005333,
+    "raw_object_count": 1,
+    "raw_objects_omitted": true,
+    "schema_version": 2,
+    "schematic_uuid": "41e6dcd9-73f9-48c2-9ea6-b663fb457c62",
+    "selected_component_ids": [
+      "90972794-29d3-460f-b04c-2710956fc74f"
+    ],
+    "selected_net_ids": [],
+    "selection_fingerprint": "f00cccec21acd879b4db685161ec025907683b106b09dfce2d0aea64d92490d2",
+    "sheet_instance_path": [
+      "41e6dcd9-73f9-48c2-9ea6-b663fb457c62"
+    ],
+    "snapshot_id": "62fcde8fcbaf6cbb77ee0abc36d02eacc37a13de593ba803258be5b1a8180df9",
+    "status": "present",
+    "unmapped_object_count": 0
+  },
+  "annotations": {
+    "dormant_count": 0,
+    "index": [
+      {
+        "content_revision": "4951b1f2e9e8ea4b3c99bee1eca4faa73bb394b25bc9c73057186f0d7e650cdf",
+        "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+        "id": "output-stability",
+        "mismatch_count": 0,
+        "missing_target_count": 0,
+        "origin": "design_decision",
+        "status": "matched",
+        "targets": [
+          {
+            "kind": "component",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          },
+          {
+            "kind": "pin",
+            "pin": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          }
+        ],
+        "title": "22uF固体钽输出补偿"
+      },
+      {
+        "content_revision": "72d4feb71f78e506feb72d3158f27670ee1d850310662a06d4206f0ffc28418e",
+        "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+        "id": "fixed-regulator",
+        "mismatch_count": 0,
+        "missing_target_count": 0,
+        "origin": "design_decision",
+        "status": "matched",
+        "targets": [
+          {
+            "kind": "component",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          },
+          {
+            "kind": "component",
+            "symbol_uuid": "f4e30be5-96b2-44a1-98a3-b77f4018b7fc",
+            "unit": 1
+          },
+          {
+            "kind": "component",
+            "symbol_uuid": "9e5c972e-a388-4f13-aacc-31d9a68ac361",
+            "unit": 1
+          }
+        ],
+        "title": "复用固定3.3V器件知识"
+      },
+      {
+        "content_revision": "c9ce068c5a2c9e9a9bc13384c026f79a859d6df323b58479a868909162bb4b6c",
+        "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+        "id": "input-bypass",
+        "mismatch_count": 0,
+        "missing_target_count": 0,
+        "origin": "design_decision",
+        "status": "matched",
+        "targets": [
+          {
+            "kind": "component",
+            "symbol_uuid": "03cdd785-e101-4922-9630-79d018eb2324",
+            "unit": 1
+          },
+          {
+            "kind": "component",
+            "symbol_uuid": "26056823-b6ab-46b6-bc09-16a08286a031",
+            "unit": 1
+          }
+        ],
+        "title": "输入旁路与地测试点"
+      }
+    ],
+    "review_count": 0,
+    "revision": "ac0b8d1e0350a08281f9d6b315d600b300804896b8b2417a61fd038c5b190885",
+    "schema_version": 1,
+    "selected_count": 1,
+    "selected_ids": [
+      "output-stability"
+    ],
+    "semantics": "matched is dependency match only; conditions and source claims are not runtime-validated",
+    "total": 3,
+    "truncated": false
+  },
+  "selected_component": {
+    "footprint": "",
+    "lib_id": "Device:C_Polarized",
+    "reference": "C2",
+    "unit": 1,
+    "uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+    "value": "22u/10V tantalum"
+  },
+  "reason_detail": {
+    "annotation": {
+      "conditions": [
+        "实际电容型号、容差、温度与浪涌能力未验证，封装未选",
+        "matched只表明依赖匹配，不等于环路实测稳定"
+      ],
+      "id": "output-stability",
+      "origin": "design_decision",
+      "reason": "按原文稳定性指导使用22uF固体钽，C2正端接输出、负端接地；不能仅凭容量相同就替换为任意陶瓷。10V耐压为本次main选择，不是datasheet原文指定。",
+      "sources": [
+        "knowledge-library/bundles/advanced-monolithic-systems-ams1117-3-3/groups/fixed-application-stability.json#solid-tantalum-22uf"
+      ],
+      "targets": [
+        {
+          "kind": "component",
+          "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+          "unit": 1
+        },
+        {
+          "kind": "pin",
+          "pin": {
+            "number": "2",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          }
+        }
+      ],
+      "title": "22uF固体钽输出补偿",
+      "watches": [
+        {
+          "dependency": {
+            "field": "lib_id",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            }
+          },
+          "expected": "Device:C_Polarized"
+        },
+        {
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            }
+          },
+          "expected": "22u/10V tantalum"
+        },
+        {
+          "dependency": {
+            "field": "footprint",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            }
+          },
+          "expected": ""
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "1",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": true
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": true
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "1",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "2",
+              "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+              "unit": 1
+            }
+          },
+          "expected": false
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "3",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": false
+        },
+        {
+          "dependency": {
+            "kind": "net_name",
+            "pin": {
+              "number": "2",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "+3V3"
+        },
+        {
+          "dependency": {
+            "kind": "net_name",
+            "pin": {
+              "number": "1",
+              "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+              "unit": 1
+            }
+          },
+          "expected": "GND"
+        }
+      ]
+    },
+    "dependency_observations": [
+      {
+        "current": "Device:C_Polarized",
+        "dependency": {
+          "field": "lib_id",
+          "kind": "component_field",
+          "target": {
+            "kind": "component",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          }
+        },
+        "expected": "Device:C_Polarized",
+        "resolved": true
+      },
+      {
+        "current": "22u/10V tantalum",
+        "dependency": {
+          "field": "value",
+          "kind": "component_field",
+          "target": {
+            "kind": "component",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          }
+        },
+        "expected": "22u/10V tantalum",
+        "resolved": true
+      },
+      {
+        "current": "",
+        "dependency": {
+          "field": "footprint",
+          "kind": "component_field",
+          "target": {
+            "kind": "component",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          }
+        },
+        "expected": "",
+        "resolved": true
+      },
+      {
+        "current": true,
+        "dependency": {
+          "from": {
+            "number": "1",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "2",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          }
+        },
+        "expected": true,
+        "resolved": true
+      },
+      {
+        "current": true,
+        "dependency": {
+          "from": {
+            "number": "2",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "1",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          }
+        },
+        "expected": true,
+        "resolved": true
+      },
+      {
+        "current": false,
+        "dependency": {
+          "from": {
+            "number": "1",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "2",
+            "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+            "unit": 1
+          }
+        },
+        "expected": false,
+        "resolved": true
+      },
+      {
+        "current": false,
+        "dependency": {
+          "from": {
+            "number": "2",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "3",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          }
+        },
+        "expected": false,
+        "resolved": true
+      },
+      {
+        "current": "+3V3",
+        "dependency": {
+          "kind": "net_name",
+          "pin": {
+            "number": "2",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          }
+        },
+        "expected": "+3V3",
+        "resolved": true
+      },
+      {
+        "current": "GND",
+        "dependency": {
+          "kind": "net_name",
+          "pin": {
+            "number": "1",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          }
+        },
+        "expected": "GND",
+        "resolved": true
+      }
+    ],
+    "projection": {
+      "content_revision": "4951b1f2e9e8ea4b3c99bee1eca4faa73bb394b25bc9c73057186f0d7e650cdf",
+      "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+      "id": "output-stability",
+      "mismatch_count": 0,
+      "missing_target_count": 0,
+      "origin": "design_decision",
+      "status": "matched",
+      "targets": [
+        {
+          "kind": "component",
+          "symbol_uuid": "90972794-29d3-460f-b04c-2710956fc74f",
+          "unit": 1
+        },
+        {
+          "kind": "pin",
+          "pin": {
+            "number": "2",
+            "symbol_uuid": "b83e7c24-e48c-4782-b156-422dd9c481af",
+            "unit": 1
+          }
+        }
+      ],
+      "title": "22uF固体钽输出补偿"
+    },
+    "snapshot_id": "62fcde8fcbaf6cbb77ee0abc36d02eacc37a13de593ba803258be5b1a8180df9"
+  },
+  "erc": {
+    "source": "user-confirmed saved file",
+    "report": "warm-reuse/erc-filtered.json",
+    "errors": 0,
+    "warnings": 0,
+    "total": 0
+  },
+  "acknowledged_delivery_id": "b4a91cf9-9031-4724-94fc-75e0111ef2d4"
+}

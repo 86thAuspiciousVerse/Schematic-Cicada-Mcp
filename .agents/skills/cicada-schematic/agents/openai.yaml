@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cicada Schematic"
+  short_description: "Research and collaborate on schematics with project MCP"
+  default_prompt: "Use $cicada-schematic to propose functional regions and net-label connections for this circuit without editing the schematic."

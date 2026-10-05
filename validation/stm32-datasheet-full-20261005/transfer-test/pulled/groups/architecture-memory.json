@@ -1,0 +1,407 @@
+{
+  "device_id": "st-stm32f103-ds5319-rev18",
+  "facts": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "C8；不得使用系列框图128 KB作为C8容量",
+      "evidence": [
+        {
+          "locator": "Table 1/2; §2.3.2/4; §7",
+          "pages": [
+            1,
+            10,
+            14,
+            107
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "capacity",
+      "statement": "STM32F103C8T6具有64 Kbytes Flash和20 Kbytes SRAM；SRAM以CPU时钟0等待访问。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "性能描述而非所有程序吞吐保证",
+      "evidence": [
+        {
+          "locator": "Features; §2 Description; §2.3.1",
+          "pages": [
+            1,
+            9,
+            14
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "cpu",
+      "statement": "Cortex-M3 CPU最高72 MHz，单周期乘法、硬件除法；1.25 DMIPS/MHz为Dhrystone 2.1、0等待访问性能条件。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "LQFP48 C8；复用脚不能同时承担冲突功能",
+      "evidence": [
+        {
+          "block_ids": [
+            "p10b1"
+          ],
+          "locator": "Table 2",
+          "pages": [
+            10
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "counts",
+      "statement": "Cx具有37 GPIO、2个12位ADC（10个外部通道）、3个通用16位定时器和1个高级定时器、2 SPI、2 I2C、3 USART、1 USB及1 CAN。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "§2.2兼容性描述不构成跨型号电气等同",
+      "evidence": [
+        {
+          "block_ids": [
+            "p13b5"
+          ],
+          "locator": "§2.2; Table 3",
+          "pages": [
+            13
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "density-boundary",
+      "statement": "x8/xB为中容量；x4/x6低容量及xC/xD/xE高容量由各自datasheet规范。高容量SDIO/FSMC/I2S/DAC不能赋给C8T6。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "中容量架构；CRC不是整机安全认证",
+      "evidence": [
+        {
+          "locator": "§2.3.3/5",
+          "pages": [
+            14
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "crc-nvic",
+      "statement": "CRC对32位数据字使用固定生成多项式；NVIC最多43个可屏蔽通道（不含Cortex-M3的16条中断），16个优先级。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "地址数字在解析裁剪图中不完整，不生成猜测地址；共存能力需参考手册",
+      "evidence": [
+        {
+          "block_ids": [
+            "p34b2"
+          ],
+          "locator": "Figure 11",
+          "pages": [
+            34
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "map",
+      "statement": "Figure11区分Flash、System memory、option bytes、SRAM和外设；USB/CAN共享512字节SRAM。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "§5.3.5测量前提，配置细节需Flash手册",
+      "evidence": [
+        {
+          "locator": "§5.3.5",
+          "pages": [
+            40
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "flash-waits",
+      "statement": "供电电流测量配置将Flash设为0等待至24 MHz、1等待24–48 MHz、48 MHz以上2等待，prefetch必须在时钟/总线预分频设定前启用。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "-40..105°C；设计规定非量产测试",
+      "evidence": [
+        {
+          "block_ids": [
+            "p56b7"
+          ],
+          "locator": "Table28",
+          "pages": [
+            56,
+            57
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "program",
+      "quantity": {
+        "max": 70,
+        "min": 40,
+        "typ": 52.5,
+        "unit": "µs"
+      },
+      "statement": "16位Flash编程时间"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "-40..105°C；设计规定非量产测试",
+      "evidence": [
+        {
+          "block_ids": [
+            "p56b7"
+          ],
+          "locator": "Table28",
+          "pages": [
+            56,
+            57
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "page-erase",
+      "quantity": {
+        "max": 40,
+        "min": 20,
+        "unit": "ms"
+      },
+      "statement": "1KB页擦除时间"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "-40..105°C；设计规定非量产测试",
+      "evidence": [
+        {
+          "block_ids": [
+            "p56b7"
+          ],
+          "locator": "Table28",
+          "pages": [
+            56,
+            57
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "mass-erase",
+      "quantity": {
+        "max": 40,
+        "min": 20,
+        "unit": "ms"
+      },
+      "statement": "全Flash擦除时间"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Table28工作条件；设计规定非量产测试",
+      "evidence": [
+        {
+          "block_ids": [
+            "p56b7"
+          ],
+          "locator": "Table28",
+          "pages": [
+            56,
+            57
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "program-voltage",
+      "quantity": {
+        "max": 3.6,
+        "min": 2,
+        "unit": "V"
+      },
+      "statement": "Flash编程电压"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "后缀6 TA=-40..85°C；表征非量产测试",
+      "evidence": [
+        {
+          "block_ids": [
+            "p57b1"
+          ],
+          "locator": "Table29",
+          "pages": [
+            57
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "endurance",
+      "quantity": {
+        "min": 10,
+        "unit": "kcycles"
+      },
+      "statement": "Flash擦写耐久下限。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "1kcycle后85°C；循环在全温范围执行，表征非量产测试；保持条件不等于运行温度许可",
+      "evidence": [
+        {
+          "block_ids": [
+            "p57b1"
+          ],
+          "locator": "Table29",
+          "pages": [
+            57
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "ret-85",
+      "quantity": {
+        "min": 30,
+        "unit": "years"
+      },
+      "statement": "Flash数据保持下限。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "1kcycle后105°C；循环在全温范围执行，表征非量产测试；保持条件不等于运行温度许可",
+      "evidence": [
+        {
+          "block_ids": [
+            "p57b1"
+          ],
+          "locator": "Table29",
+          "pages": [
+            57
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "ret-105",
+      "quantity": {
+        "min": 10,
+        "unit": "years"
+      },
+      "statement": "Flash数据保持下限。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "10kcycles后55°C；循环在全温范围执行，表征非量产测试；保持条件不等于运行温度许可",
+      "evidence": [
+        {
+          "block_ids": [
+            "p57b1"
+          ],
+          "locator": "Table29",
+          "pages": [
+            57
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "ret-55",
+      "quantity": {
+        "min": 20,
+        "unit": "years"
+      },
+      "statement": "Flash数据保持下限。"
+    }
+  ],
+  "gaps": [
+    "寄存器/Flash编程与保护序列需参考手册/Flash编程手册；Figure11地址未完整识别，不登记数值地址。"
+  ],
+  "group_id": "architecture-memory",
+  "related_groups": [],
+  "schema_version": "0.2-draft",
+  "summary": "C8T6的CPU、64 KB Flash、20 KB SRAM及外设数量；其它密度不能由本资料替代。",
+  "title": "架构、容量与中容量器件边界"
+}

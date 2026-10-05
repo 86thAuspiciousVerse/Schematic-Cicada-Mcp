@@ -1,0 +1,117 @@
+{
+  "scope": "Task-level main calculations; not datasheet source parameters or a reusable device knowledge entry",
+  "assumptions": {
+    "input_v": 5,
+    "output_v": 3.3,
+    "external_load_a": 0.1
+  },
+  "headroom": [
+    {
+      "id": "five-volt-headroom-derived",
+      "statement": "按main标称假设计算，5.0V-3.3V=1.7V，比原表1.3V最大压差数值多0.4V。原文总述还说明压差随较低负载下降，因此标称100mA方案具有压差余量。",
+      "conditions": "这是工程筛选推导，不是原文100mA实测参数；实际设计还需核对输入最低值、输出偏差、线路压降、温度和稳定性。",
+      "classification": "typical_application",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            1
+          ],
+          "locator": "GENERAL DESCRIPTION, dropout decreases at lower load currents",
+          "block_ids": [
+            "p1b19"
+          ]
+        },
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            3
+          ],
+          "locator": "Dropout Voltage row and Note 4",
+          "block_ids": [
+            "p3b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    }
+  ],
+  "thermal": [
+    {
+      "id": "100ma-thermal-derived",
+      "statement": "按main假设及原文简化公式计算：PD=(5.0-3.3)×0.100=0.17W；若实际θJA为90°C/W，估计温升15.3°C；若对应Table 1的80°C/W安装，温升13.6°C；若对应65°C/W安装，温升11.05°C。条件式为TA(MAX)+0.17×θJA≤125°C。",
+      "conditions": "全部数值为工程计算而非datasheet实测参数；输入5.0V、输出3.3V、负载100mA是main假设。未计静态电流，且90°C/W不是任意PCB的保证最大值，不能据此宣布实际热设计通过。",
+      "classification": "typical_application",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            2
+          ],
+          "locator": "SOT-223 thermal resistance and mounting footnote",
+          "block_ids": [
+            "p2b0"
+          ]
+        },
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            5
+          ],
+          "locator": "Table 1, power formula, junction-temperature formula and continuous temperature limit",
+          "block_ids": [
+            "p5b7",
+            "p5b12",
+            "p5b14",
+            "p5b5"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "quiescent-power-derived",
+      "statement": "更完整的板级功耗估算应考虑输入供电给静态电流的功耗，可用PD≈(VIN-VOUT)×IOUT+VIN×IQ。若仅作敏感性示例，代入5mA或11mA得到0.195W或0.225W；这些不是本工作点的典型值或保证上限。",
+      "conditions": "该扩展公式与数值为工程推导；引用的IQ表参数仅在VIN-VOUT=1.5V及默认测试条件下成立，而main工作点标称压差为1.7V、负载为100mA。",
+      "classification": "typical_application",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            3
+          ],
+          "locator": "Quiescent Current row and default test conditions",
+          "block_ids": [
+            "p3b1"
+          ]
+        },
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            5
+          ],
+          "locator": "Original simplified power dissipation formula",
+          "block_ids": [
+            "p5b12"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    }
+  ]
+}

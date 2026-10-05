@@ -1,0 +1,12 @@
+{
+  "description": "Cicada: project-local schematic context reminder; read-only, never acknowledges delivery.",
+  "hooks": {
+    "UserPromptSubmit": [{"hooks": [{
+      "type": "command",
+      "command": "C:/CodeX/Schematic-Cicada-With-Mcp/.venv-kicad/Scripts/python.exe -B C:/CodeX/Schematic-Cicada-With-Mcp/.codex/hooks/schematic_context.py",
+      "timeout": 12,
+      "additionalContextLimit": 1200,
+      "statusMessage": "Checking this project's schematic context"
+    }]}]
+  }
+}

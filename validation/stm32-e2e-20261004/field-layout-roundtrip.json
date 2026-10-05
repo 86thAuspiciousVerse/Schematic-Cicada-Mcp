@@ -1,0 +1,49 @@
+{
+  "operations": [
+    {
+      "result": {
+        "after_snapshot_id": "d5643b06e84b724a61d4b48ebc53e851351b47e5665da269dc033da13370a892",
+        "change": {
+          "added_components_count": 0,
+          "changed_nets_count": 0,
+          "changed_pins_count": 0,
+          "metadata_changed": false,
+          "metadata_changes_count": 0,
+          "removed_components_count": 0,
+          "topology_changed": false,
+          "updated_uuid": "408c9445-cee3-4d07-ab9d-33ba7becf53d"
+        },
+        "next_context_token": "9f9f1e3a-550e-4c10-a0f7-4b742a30c6d1",
+        "operation_id": "1b9309aa-5645-8cc7-b577-ec3035bb749b",
+        "replayed_receipt": false,
+        "requires_reconciliation": false,
+        "schema_version": 1,
+        "status": "applied_verified"
+      },
+      "saved_file_unchanged": true
+    },
+    {
+      "result": {
+        "after_snapshot_id": "443a35c24d4247ab661cc505e08bbf4610cf5613d542db19246d64e621933bf9",
+        "change": {
+          "added_components_count": 0,
+          "changed_nets_count": 0,
+          "changed_pins_count": 0,
+          "metadata_changed": false,
+          "metadata_changes_count": 0,
+          "removed_components_count": 0,
+          "topology_changed": false,
+          "updated_uuid": "408c9445-cee3-4d07-ab9d-33ba7becf53d"
+        },
+        "next_context_token": "d60b455e-ee22-403c-bd22-8c52f828e7bc",
+        "operation_id": "5dc30832-709c-8046-aa46-bb11cd655fdd",
+        "replayed_receipt": false,
+        "requires_reconciliation": false,
+        "schema_version": 1,
+        "status": "applied_verified"
+      },
+      "saved_file_unchanged": true
+    }
+  ],
+  "native_final_snapshot": "443a35c24d4247ab661cc505e08bbf4610cf5613d542db19246d64e621933bf9"
+}

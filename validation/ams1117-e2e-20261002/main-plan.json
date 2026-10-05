@@ -1,0 +1,31 @@
+{
+  "purpose": "Main adoption plan for isolated end-to-end test; not circuit IR or a shared-library schema",
+  "source_map": "knowledge_map.json",
+  "assumptions": ["Controlled positive 5V input", "Nominal 3.3V output to external 100mA load", "No external output supply or large downstream stored energy"],
+  "adopted_blocks": ["blk_input", "blk_regulation", "blk_output"],
+  "reference_handling": "One shared GND net; blk_reference is represented as a cross-cutting return constraint, not a separate series stage",
+  "excluded_optional_relations": ["rel_protection_output", "rel_protection_input"],
+  "symbols": [
+    {"reference":"J1","lib_id":"Connector_Generic:Conn_01x02","value":"INPUT_5V","x":76.2,"y":76.2,"footprint":"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"},
+    {"reference":"U1","lib_id":"Regulator_Linear:AMS1117-3.3","value":"AMS1117-3.3","x":127.0,"y":76.2,"footprint":"Package_TO_SOT_SMD:SOT-223-3_TabPin2"},
+    {"reference":"C1","lib_id":"Device:C_Polarized","value":"10u/16V","x":101.6,"y":96.52,"footprint":""},
+    {"reference":"C2","lib_id":"Device:C_Polarized","value":"22u/10V tantalum","x":152.4,"y":96.52,"footprint":""},
+    {"reference":"J2","lib_id":"Connector_Generic:Conn_01x02","value":"OUTPUT_3V3","x":190.5,"y":76.2,"footprint":"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"},
+    {"reference":"J3","lib_id":"Connector_Generic:Conn_01x01","value":"GND_TEST","x":76.2,"y":101.6,"footprint":"Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"}
+  ],
+  "wire_groups_before_naming": [
+    {"from":{"reference":"U1","pin":"3"},"to":{"reference":"C1","pin":"1"},"route_order":"horizontal_first"},
+    {"from":{"reference":"U1","pin":"2"},"to":{"reference":"C2","pin":"1"},"route_order":"horizontal_first"}
+  ],
+  "expected_named_nets": {
+    "+5V":["J1:1","U1:3","C1:1"],
+    "+3V3":["U1:2","C2:1","J2:1"],
+    "GND":["J1:2","U1:1","C1:2","C2:2","J2:2","J3:1"]
+  },
+  "capacitor_part_gap": "No specific capacitor vendor/part is selected. Values/type express the test design intent; capacitor footprints remain empty rather than inventing a mechanically verified purchase identity. Capacity tolerance, surge and thermal behavior remain untested.",
+  "input_bypass_basis": "10uF is a main-adopted engineering starting point, not a mandatory numerical AMS datasheet condition. The researcher's additional 100nF suggestion is not required for this controlled basic demonstration and is not adopted here.",
+  "release_gate": "Passed: actual structured package validation and exact-variant reads preceded regulator/periphery placement",
+  "ground_test_point": "J3 is a main-selected one-pin ground measurement header. It also provides a clear anchor for the ground PWR_FLAG; current runtime anchors power markers to component pins, not arbitrary wire coordinates.",
+  "erc_markers": {"input_power_flag":"C1:1","return_power_flag":"J3:1","output_power_flag":"none; U1 VO is already power_out"},
+  "footprint_boundary": "U1 retains the official-library candidate SOT-223-3_TabPin2. The source knowledge does not directly verify SOT-223 tab electrical mapping; no PCB pad-map approval is claimed."
+}

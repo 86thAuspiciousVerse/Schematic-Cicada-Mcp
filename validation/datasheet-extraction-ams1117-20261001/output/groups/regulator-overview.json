@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1-test",
+  "device_id": "ams1117",
+  "group_id": "regulator-overview",
+  "title": "稳压器系列概述",
+  "summary": "记录原文对 AMS1117 可调与固定稳压器系列的整体功能和系列级额定描述。",
+  "applies_to": ["AMS1117 series covered by this datasheet"],
+  "related_groups": ["package-pinout", "electrical-characteristics", "typical-performance-curves"],
+  "gaps": [
+    "本组中的输出电流、压差和 FEATURES 调节率是系列级概述；未给出各变体的测试条件。",
+    "原文称片上修调将参考电压调整至 1.5%，但没有解释 1.5% 的准确含义；未将其解释为精度或容差。"
+  ],
+  "facts": [
+    {
+      "id": "series-function-and-headroom-description",
+      "statement": "AMS1117 系列包含可调与固定输出电压稳压器；原文称其设计目标为最高 1 A 输出电流，并可工作到 1 V 输入输出压差。",
+      "conditions": "系列级一般描述；该段未给出具体变体、负载或测试条件。",
+      "evidence": [
+        {
+          "source_id": "ams1117-datasheet",
+          "pages": [1],
+          "locator": "GENERAL DESCRIPTION",
+          "block_ids": ["p1b19"]
+        }
+      ],
+      "classification": "descriptive"
+    },
+    {
+      "id": "series-dropout-description",
+      "statement": "原文称器件的压差保证最大值为 1.3 V，并随负载电流降低而减小。",
+      "conditions": "系列级一般描述；该段未给出具体变体或完整测试条件。",
+      "evidence": [
+        {
+          "source_id": "ams1117-datasheet",
+          "pages": [1],
+          "locator": "GENERAL DESCRIPTION",
+          "block_ids": ["p1b19"]
+        }
+      ],
+      "classification": "descriptive"
+    },
+    {
+      "id": "series-pin-compatibility-and-packages",
+      "statement": "原文称 AMS1117 器件与其他三端 SCSI 稳压器引脚兼容，并提供低外形表面贴装 SOT-223、8 引脚 SOIC 和 TO-252（DPAK）塑料封装。",
+      "conditions": "系列级一般描述；具体订购型号与封装映射以 ORDERING INFORMATION 表为准。",
+      "evidence": [
+        {
+          "source_id": "ams1117-datasheet",
+          "pages": [1],
+          "locator": "GENERAL DESCRIPTION",
+          "block_ids": ["p1b21"]
+        }
+      ],
+      "classification": "descriptive"
+    },
+    {
+      "id": "feature-regulation-summary",
+      "statement": "FEATURES 部分列出 Line Regulation 最大 0.2% 和 Load Regulation 最大 0.4%。",
+      "conditions": "FEATURES 项未给出测试条件、输出型号或封装；应与各型号在 Electrical Characteristics 表中的条件化数值分别阅读。",
+      "evidence": [
+        {"source_id":"ams1117-datasheet","pages":[1],"locator":"FEATURES, Line Regulation","block_ids":["p1b6"]},
+        {"source_id":"ams1117-datasheet","pages":[1],"locator":"FEATURES, Load Regulation","block_ids":["p1b7"]}
+      ],
+      "classification": "descriptive"
+    },
+    {
+      "id": "on-chip-trimming-and-overload-current-limit",
+      "statement": "原文称片上修调将参考电压调整至 1.5%；并称限流值设定为在过载条件下减轻稳压器与电源电路两者的应力。",
+      "conditions": "GENERAL DESCRIPTION；1.5% 的语义未由该段进一步定义。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[1],"locator":"GENERAL DESCRIPTION, on-chip trimming and current-limit sentences","block_ids":["p1b20"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "compatibility-and-comparative-description",
+      "statement": "APPLICATION HINTS 称该系列与较早的三端可调稳压器引脚兼容，并列出较低压差、更精确的参考容差及更好的温度稳定性作为特点。",
+      "conditions": "比较对象未在资料中指定具体型号。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"APPLICATION HINTS introductory paragraph","block_ids":["p4b2"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "manufacturer-as-printed",
+      "statement": "第 1 页页脚将制造商名称印为 Advanced Monolithic Systems, Inc.。",
+      "conditions": "按原始 datasheet 页脚转录。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[1],"locator":"Page 1 footer","block_ids":["p1b32"]}],
+      "classification": "descriptive"
+    }
+  ],
+  "application_notes": [
+    {
+      "id": "datasheet-listed-use-cases",
+      "statement": "APPLICATIONS 列出：高效率线性稳压器、开关电源的后级稳压器、5 V 至 3.3 V 线性稳压器、电池充电器、有源 SCSI 终端、笔记本电源管理、电池供电仪器。",
+      "conditions": "这些是资料列出的应用示例，不表示每种应用的外围连接或输入输出条件均已在本资料中完整给出。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[1],"locator":"APPLICATIONS list","block_ids":["p1b11","p1b12","p1b13","p1b14","p1b15","p1b16","p1b17"]}],
+      "classification": "typical_application",
+      "strength": "example"
+    },
+    {
+      "id": "datasheet-rohs-label",
+      "statement": "第 1 页将 AMS1117 标注为 RoHS Compliant。",
+      "conditions": "这是登记 datasheet 页面上的声明。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[1],"locator":"Page 1, RoHS Compliant label","block_ids":["p1b9"]}],
+      "classification": "descriptive"
+    }
+  ]
+}

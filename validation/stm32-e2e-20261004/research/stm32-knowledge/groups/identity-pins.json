@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "stm32f103c8t6",
+  "group_id": "identity-pins",
+  "title": "订购身份与最小系统引脚",
+  "summary": "核对STM32F103C8T6订购编码，并提供由LQFP48原图和跨页引脚表确认的最小系统引脚。",
+  "related_groups": ["power", "reset-boot-debug", "hse"],
+  "gaps": ["仅列本次所需引脚，不是完整48脚功能表或KiCad符号校验。"],
+  "facts": [
+    {
+      "id": "ordering-identity",
+      "statement": "STM32F103C8T6中C表示48脚，8表示64 Kbytes Flash，T表示LQFP，6表示工业温度范围-40至85°C。",
+      "conditions": "按本资料第7节订购编码解释；示例图使用温度码7，本候选使用同图明确列出的温度码6。",
+      "classification": "descriptive",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [
+        {"source_id": "ds5319-rev18", "pages": [107], "locator": "Ordering information scheme，实际读图", "block_ids": ["p107b2"]}
+      ]
+    },
+    {
+      "id": "osc-reset-function",
+      "statement": "LQFP48的5、6脚在复位后配置为OSC_IN、OSC_OUT；PD0、PD1功能可通过软件重映射。",
+      "conditions": "引脚表注7；本设计使用HSE时保留振荡器功能。",
+      "classification": "descriptive",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [
+        {"source_id": "ds5319-rev18", "pages": [28, 33], "locator": "Table 5，OSC_IN/OSC_OUT行及注7；33页原图核对", "block_ids": ["p28b0", "p33b6"]}
+      ]
+    },
+    {
+      "id": "reference-package",
+      "statement": "LQFP48没有独立引出的VREF+、VREF-引脚；本次供电/参考去耦使用VDDA、VSSA端点。",
+      "conditions": "Table 5的LQFP48列及Figure 40注1；不向48脚封装添加100脚封装的独立参考引脚。",
+      "classification": "descriptive",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [
+        {"source_id": "ds5319-rev18", "pages": [28, 78], "locator": "Table 5参考引脚行；Figure 40及注1", "block_ids": ["p28b0", "p78b0"]}
+      ]
+    }
+  ],
+  "pin_mappings": [
+    {
+      "package": "LQFP48",
+      "view": "封装顶视引脚排列，Figure 8；功能由Table 5的LQFP48/UFQFPN48列交叉核对",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "pins": [
+        {"number": "1", "name": "VBAT", "function": "备份域供电"},
+        {"number": "5", "name": "PD0-OSC_IN", "function": "HSE输入；复位后OSC_IN"},
+        {"number": "6", "name": "PD1-OSC_OUT", "function": "HSE输出；复位后OSC_OUT"},
+        {"number": "7", "name": "NRST", "function": "复位输入/输出"},
+        {"number": "8", "name": "VSSA", "function": "模拟地"},
+        {"number": "9", "name": "VDDA", "function": "模拟电源"},
+        {"number": "20", "name": "PB2", "function": "PB2/BOOT1"},
+        {"number": "23", "name": "VSS_1", "function": "数字电源地1"},
+        {"number": "24", "name": "VDD_1", "function": "数字电源1"},
+        {"number": "34", "name": "PA13", "function": "复位后JTMS/SWDIO"},
+        {"number": "35", "name": "VSS_2", "function": "数字电源地2"},
+        {"number": "36", "name": "VDD_2", "function": "数字电源2"},
+        {"number": "37", "name": "PA14", "function": "复位后JTCK/SWCLK"},
+        {"number": "44", "name": "BOOT0", "function": "启动选择输入"},
+        {"number": "47", "name": "VSS_3", "function": "数字电源地3"},
+        {"number": "48", "name": "VDD_3", "function": "数字电源3；Figure 14要求4.7 µF接此电源"}
+      ],
+      "evidence": [
+        {"source_id": "ds5319-rev18", "pages": [26], "locator": "Figure 8，实际读图", "block_ids": ["p26b0"]},
+        {"source_id": "ds5319-rev18", "pages": [28, 30, 31, 32, 33], "locator": "Table 5相关行；逐页回看原PDF表头、续表和注释", "block_ids": ["p28b0"]},
+        {"source_id": "ds5319-rev18", "pages": [107], "locator": "C8T6封装身份解释", "block_ids": ["p107b2"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,837 @@
+{
+  "application_notes": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "typical_application",
+      "conditions": "Figure24典型8MHz；REXT由晶体特性决定。优质高频陶瓷CL1/2典型5–25pF通常相同，串联负载须计PCB/脚电容（10pF仅粗估），晶体和电容靠近脚位",
+      "evidence": [
+        {
+          "block_ids": [
+            "p53b1"
+          ],
+          "locator": "Figure24; preceding paragraph",
+          "pages": [
+            52,
+            53
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "hse-network",
+      "statement": "晶体一端接OSC_IN（5脚），另一端经REXT接OSC_OUT（6脚）；CL1从OSC_IN晶体端接地，CL2从晶体另一端接地；RF为内部反馈。",
+      "strength": "example"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "typical_application",
+      "conditions": "Figure25；陶瓷CL1/2通常相同、5–15pF；CL=CL1×CL2/(CL1+CL2)+Cstray，Cstray典型2–7pF；晶体及电容靠近引脚",
+      "evidence": [
+        {
+          "block_ids": [
+            "p54b8"
+          ],
+          "locator": "Figure25; note and formula",
+          "pages": [
+            53,
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-network",
+      "statement": "32.768kHz晶体接OSC32_IN（3脚）与OSC32_OUT（4脚），两端各通过CL1/CL2接地；反馈RF内部。",
+      "strength": "example"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "typical_application",
+      "conditions": "Figure31外部保护示例；外部电路必须能把NRST降到0.8V以下，否则不接受复位",
+      "evidence": [
+        {
+          "block_ids": [
+            "p67b0"
+          ],
+          "locator": "Figure31 notes2,3",
+          "pages": [
+            67
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "nrst-network",
+      "statement": "推荐NRST（7脚）经0.1µF接地，复位开关从NRST接地；RPU为芯片内NRST到VDD永久上拉。",
+      "strength": "recommended"
+    }
+  ],
+  "device_id": "st-stm32f103-ds5319-rev18",
+  "facts": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "外部时钟监测及中断配置见参考手册",
+      "evidence": [
+        {
+          "block_ids": [
+            "p12b0"
+          ],
+          "locator": "Figure 2; §2.3.7",
+          "pages": [
+            12,
+            15
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "clocks",
+      "statement": "复位CPU默认8 MHz HSI；HSE失效可回退内部RC，软件使能时产生中断。AHB/APB2最高72 MHz，APB1最高36 MHz。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "遵守各外设电气最大频率",
+      "evidence": [
+        {
+          "block_ids": [
+            "p12b0"
+          ],
+          "locator": "Figure 2",
+          "pages": [
+            12
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "tree",
+      "statement": "PLL输入为HSI/2或HSE（可/2）；HSI作为PLL输入最高系统频率64 MHz。APB预分频=1时TIMCLK=PCLK，否则=2×PCLK；ADC预分频/2、/4、/6、/8。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "USB启用；§2.3.20要求HSE晶体源",
+      "evidence": [
+        {
+          "block_ids": [
+            "p12b0"
+          ],
+          "locator": "Figure 2 note 2; §2.3.20",
+          "pages": [
+            12,
+            19
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "usb-clock",
+      "statement": "USB需要HSE和PLL同时启用，USBCLK=48 MHz；PLL输出经/1或/1.5提供USB时钟。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "未给BOOT0/BOOT1真值表，详情AN2606",
+      "evidence": [
+        {
+          "locator": "§2.3.8",
+          "pages": [
+            15
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "boot",
+      "statement": "启动引脚选择用户Flash、System memory或SRAM；System memory bootloader通过USART1重新编程Flash。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "具体脚位待引脚表",
+      "evidence": [
+        {
+          "locator": "§2.3.24",
+          "pages": [
+            20
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "swj",
+      "statement": "SWJ-DP兼容JTAG和SWD；TMS/TCK分别共享SWDIO/SWCLK，TMS上指定序列切换调试协议。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "OSC_IN外部时钟，Table9条件；设计规定非量产测试，区别于晶体4–16MHz",
+      "evidence": [
+        {
+          "block_ids": [
+            "p50b4"
+          ],
+          "locator": "Table 20",
+          "pages": [
+            50
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "hse-bypass",
+      "quantity": {
+        "max": 25,
+        "min": 1,
+        "typ": 8,
+        "unit": "MHz"
+      },
+      "statement": "外部用户时钟HSE输入频率。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Table9条件；频率/脉宽/边沿/电容设计规定非量产测试",
+      "evidence": [
+        {
+          "block_ids": [
+            "p50b4"
+          ],
+          "locator": "Table 20",
+          "pages": [
+            50
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "hse-bypass-timing",
+      "statement": "外部HSE输入高≥0.7VDD、低≤0.3VDD，高/低脉宽至少5 ns、上升/下降最多20 ns、占空45–55%；输入电容典型5 pF，泄漏最大±1µA。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "OSC32_IN，Table9条件；频率/脉宽/边沿/电容设计规定非量产测试",
+      "evidence": [
+        {
+          "block_ids": [
+            "p51b2",
+            "p52b0"
+          ],
+          "locator": "Table21; Figure23",
+          "pages": [
+            51,
+            52
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-bypass",
+      "statement": "LSE外部用户时钟典型32.768 kHz、最大1000 kHz；高≥0.7VDD、低≤0.3VDD，高/低至少450ns、上升/下降≤50ns、占空30–70%，输入电容典型5pF。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "表征、非量产测试；2ms随晶体厂家显著变化，不是保证最大",
+      "evidence": [
+        {
+          "block_ids": [
+            "p52b3"
+          ],
+          "locator": "Table22 and note4",
+          "pages": [
+            52
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "hse-crystal",
+      "statement": "HSE晶体/陶瓷谐振器4–16MHz；反馈电阻典型200kΩ、启动gm最低25mA/V；稳定供电后的8MHz典型启动2ms。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "表征非量产测试；启动从软件使能至稳定，厂家影响大",
+      "evidence": [
+        {
+          "block_ids": [
+            "p53b4"
+          ],
+          "locator": "Table23 notes1–3",
+          "pages": [
+            53,
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-start",
+      "statement": "LSE反馈电阻典型5MΩ；RS30kΩ条件负载参数最大15pF，gm最低5µA/V，驱动电流最高1.4µA（3.3V、VIN=VSS）。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "TA=50°C，VDD已稳定，标准32.768kHz晶体；表征非量产测试，非最大保证",
+      "evidence": [
+        {
+          "block_ids": [
+            "p53b4"
+          ],
+          "locator": "Table23",
+          "pages": [
+            53,
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-start-50",
+      "quantity": {
+        "typ": 1.5,
+        "unit": "s"
+      },
+      "statement": "LSE典型启动时间。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "TA=25°C，VDD已稳定，标准32.768kHz晶体；表征非量产测试，非最大保证",
+      "evidence": [
+        {
+          "block_ids": [
+            "p53b4"
+          ],
+          "locator": "Table23",
+          "pages": [
+            53,
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-start-25",
+      "quantity": {
+        "typ": 2.5,
+        "unit": "s"
+      },
+      "statement": "LSE典型启动时间。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "TA=10°C，VDD已稳定，标准32.768kHz晶体；表征非量产测试，非最大保证",
+      "evidence": [
+        {
+          "block_ids": [
+            "p53b4"
+          ],
+          "locator": "Table23",
+          "pages": [
+            53,
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-start-10",
+      "quantity": {
+        "typ": 4,
+        "unit": "s"
+      },
+      "statement": "LSE典型启动时间。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "TA=0°C，VDD已稳定，标准32.768kHz晶体；表征非量产测试，非最大保证",
+      "evidence": [
+        {
+          "block_ids": [
+            "p53b4"
+          ],
+          "locator": "Table23",
+          "pages": [
+            53,
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-start-0",
+      "quantity": {
+        "typ": 6,
+        "unit": "s"
+      },
+      "statement": "LSE典型启动时间。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "TA=-10°C，VDD已稳定，标准32.768kHz晶体；表征非量产测试，非最大保证",
+      "evidence": [
+        {
+          "block_ids": [
+            "p53b4"
+          ],
+          "locator": "Table23",
+          "pages": [
+            53,
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-start-n10",
+      "quantity": {
+        "typ": 10,
+        "unit": "s"
+      },
+      "statement": "LSE典型启动时间。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "TA=-20°C，VDD已稳定，标准32.768kHz晶体；表征非量产测试，非最大保证",
+      "evidence": [
+        {
+          "block_ids": [
+            "p53b4"
+          ],
+          "locator": "Table23",
+          "pages": [
+            53,
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-start-n20",
+      "quantity": {
+        "typ": 17,
+        "unit": "s"
+      },
+      "statement": "LSE典型启动时间。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "TA=-30°C，VDD已稳定，标准32.768kHz晶体；表征非量产测试，非最大保证",
+      "evidence": [
+        {
+          "block_ids": [
+            "p53b4"
+          ],
+          "locator": "Table23",
+          "pages": [
+            53,
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-start-n30",
+      "quantity": {
+        "typ": 32,
+        "unit": "s"
+      },
+      "statement": "LSE典型启动时间。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "TA=-40°C，VDD已稳定，标准32.768kHz晶体；表征非量产测试，非最大保证",
+      "evidence": [
+        {
+          "block_ids": [
+            "p53b4"
+          ],
+          "locator": "Table23",
+          "pages": [
+            53,
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-start-n40",
+      "quantity": {
+        "typ": 60,
+        "unit": "s"
+      },
+      "statement": "LSE典型启动时间。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "VDD3.3V，TA=-40..105°C；表征非量产测试，回流可影响频率但仍在范围内",
+      "evidence": [
+        {
+          "block_ids": [
+            "p54b12"
+          ],
+          "locator": "Table24 notes1,4,5",
+          "pages": [
+            54,
+            55
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "hsi-40",
+      "quantity": {
+        "max": 2.5,
+        "min": -2,
+        "unit": "%"
+      },
+      "statement": "出厂校准HSI精度。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "VDD3.3V，TA=-10..85°C；表征非量产测试，回流可影响频率但仍在范围内",
+      "evidence": [
+        {
+          "block_ids": [
+            "p54b12"
+          ],
+          "locator": "Table24 notes1,4,5",
+          "pages": [
+            54,
+            55
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "hsi-10",
+      "quantity": {
+        "max": 2.2,
+        "min": -1.5,
+        "unit": "%"
+      },
+      "statement": "出厂校准HSI精度。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "VDD3.3V，TA=0..70°C；表征非量产测试，回流可影响频率但仍在范围内",
+      "evidence": [
+        {
+          "block_ids": [
+            "p54b12"
+          ],
+          "locator": "Table24 notes1,4,5",
+          "pages": [
+            54,
+            55
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "hsi-0",
+      "quantity": {
+        "max": 2,
+        "min": -1.3,
+        "unit": "%"
+      },
+      "statement": "出厂校准HSI精度。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "VDD3.3V，TA=25°C；表征非量产测试，回流可影响频率但仍在范围内",
+      "evidence": [
+        {
+          "block_ids": [
+            "p54b12"
+          ],
+          "locator": "Table24 notes1,4,5",
+          "pages": [
+            54,
+            55
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "hsi-25",
+      "quantity": {
+        "max": 1.8,
+        "min": -1.1,
+        "unit": "%"
+      },
+      "statement": "出厂校准HSI精度。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "VDD3.3V；用户校准精度设计规定、其余表征非量产测试；AN2868未读",
+      "evidence": [
+        {
+          "locator": "Table24",
+          "pages": [
+            54,
+            55
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "hsi-trim",
+      "statement": "HSI用户RCC_CR校准精度最大1%，启动1–2µs，耗电典型80/最大100µA，标称8MHz。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "VDD3V，-40..105°C；表征非量产测试；目标仍受后缀6工作温度条件",
+      "evidence": [
+        {
+          "block_ids": [
+            "p55b2"
+          ],
+          "locator": "Table25",
+          "pages": [
+            55
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lsi-range",
+      "quantity": {
+        "max": 60,
+        "min": 30,
+        "typ": 40,
+        "unit": "kHz"
+      },
+      "statement": "LSI频率。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "VDD3V，设计规定非量产测试",
+      "evidence": [
+        {
+          "block_ids": [
+            "p55b2"
+          ],
+          "locator": "Table25",
+          "pages": [
+            55
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lsi-start",
+      "statement": "LSI启动最多85µs，耗电典型0.65/最大1.2µA。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Table9条件；min/max表征非量产测试",
+      "evidence": [
+        {
+          "block_ids": [
+            "p56b3"
+          ],
+          "locator": "Table27",
+          "pages": [
+            56
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "pll",
+      "statement": "PLL输入1–25MHz、占空40–60%，输出16–72MHz，锁定最多200µs、cycle-cycle jitter最多300ps；乘数必须使输出合法。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Table9条件；门限/过滤设计规定非量产测试；100–300ns不推断保证结果，绝对最大电压仍适用",
+      "evidence": [
+        {
+          "block_ids": [
+            "p66b4"
+          ],
+          "locator": "Table38",
+          "pages": [
+            66
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "nrst",
+      "statement": "NRST永久弱上拉30–50kΩ、典型40kΩ，低门限最大0.8V、高门限最小2V、典型迟滞200mV；≤100ns脉冲可滤除，≥300ns不滤除。"
+    }
+  ],
+  "gaps": [
+    "参考手册、AN2606、AN2867、AN2868未读；没有把BOOT真值表或晶体选型稳定性补成保证。"
+  ],
+  "group_id": "clock-boot-debug",
+  "related_groups": [],
+  "requirements": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "本Rev18明确caution；原文示例CL6pF/Cstray2pF给CL1=CL2=8pF不是通用选值",
+      "evidence": [
+        {
+          "locator": "Caution below Table23",
+          "pages": [
+            54
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "lse-load",
+      "statement": "强烈推荐LSE谐振器CL≤7pF，绝不使用CL=12.5pF，避免CL1/CL2超过15pF。",
+      "strength": "mandatory"
+    }
+  ],
+  "schema_version": "0.2-draft",
+  "summary": "复位默认HSI、总线限制、USB时钟条件、启动存储区及SWJ端口。",
+  "title": "时钟、启动与调试"
+}

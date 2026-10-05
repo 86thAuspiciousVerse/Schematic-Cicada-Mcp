@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1-test",
+  "device_id": "ams1117",
+  "manufacturer": "Advanced Monolithic Systems, Inc.",
+  "family": "AMS1117 series adjustable and fixed voltage regulators",
+  "aliases": ["AMS1117"],
+  "variants": [
+    {"variant_id":"AMS1117CD","part_number":"AMS1117CD","packages":["TO-252"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, TO-252 column, unnumbered row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CD-1.5","part_number":"AMS1117CD-1.5","packages":["TO-252"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, TO-252 column, 1.5 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CD-1.8","part_number":"AMS1117CD-1.8","packages":["TO-252"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, TO-252 column, 1.8 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CD-2.5","part_number":"AMS1117CD-2.5","packages":["TO-252"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, TO-252 column, 2.5 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CD-2.85","part_number":"AMS1117CD-2.85","packages":["TO-252"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, TO-252 column, 2.85 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CD-3.3","part_number":"AMS1117CD-3.3","packages":["TO-252"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, TO-252 column, 3.3 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CD-5.0","part_number":"AMS1117CD-5.0","packages":["TO-252"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, TO-252 column, 5.0 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117","part_number":"AMS1117","packages":["SOT-223"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, SOT-223 column, unnumbered row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117-1.5","part_number":"AMS1117-1.5","packages":["SOT-223"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, SOT-223 column, 1.5 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117-1.8","part_number":"AMS1117-1.8","packages":["SOT-223"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, SOT-223 column, 1.8 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117-2.5","part_number":"AMS1117-2.5","packages":["SOT-223"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, SOT-223 column, 2.5 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117-2.85","part_number":"AMS1117-2.85","packages":["SOT-223"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, SOT-223 column, 2.85 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117-3.3","part_number":"AMS1117-3.3","packages":["SOT-223"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, SOT-223 column, 3.3 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117-5.0","part_number":"AMS1117-5.0","packages":["SOT-223"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, SOT-223 column, 5.0 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CS","part_number":"AMS1117CS","packages":["8L SOIC"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, 8L SOIC column, unnumbered row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CS-1.5","part_number":"AMS1117CS-1.5","packages":["8L SOIC"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, 8L SOIC column, 1.5 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CS-1.8","part_number":"AMS1117CS-1.8","packages":["8L SOIC"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, 8L SOIC column, 1.8 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CS-2.5","part_number":"AMS1117CS-2.5","packages":["8L SOIC"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, 8L SOIC column, 2.5 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CS-2.85","part_number":"AMS1117CS-2.85","packages":["8L SOIC"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, 8L SOIC column, 2.85 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CS-3.3","part_number":"AMS1117CS-3.3","packages":["8L SOIC"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, 8L SOIC column, 3.3 row","block_ids":["p1b23"]}]},
+    {"variant_id":"AMS1117CS-5.0","part_number":"AMS1117CS-5.0","packages":["8L SOIC"],"evidence":[{"source_id":"ams1117-datasheet","pages":[1],"locator":"ORDERING INFORMATION table, 8L SOIC column, 5.0 row","block_ids":["p1b23"]}]}
+  ],
+  "sources": [
+    {
+      "source_id": "ams1117-datasheet",
+      "document_id": "ams1117",
+      "title": "Advanced Monolithic Systems AMS1117",
+      "revision": null
+    }
+  ],
+  "coverage": {
+    "scope": "The eight-page registered datasheet was reviewed for identity, ordering variants, packages and pins, ratings, electrical characteristics, application guidance, thermal design, typical curves, and package outlines.",
+    "reviewed_pages": [1, 2, 3, 4, 5, 6, 7, 8],
+    "gaps": [
+      "The source states that additional fixed output voltages may be available by contacting the factory but does not enumerate them; only the listed 1.5 V, 1.8 V, 2.5 V, 2.85 V, 3.3 V, and 5.0 V options are recorded.",
+      "No revision identifier or date was found in the eight-page registered PDF; source revision is therefore null.",
+      "The electrical-characteristics tables omit the CD/CS package suffixes, so their values are not assigned to those package-coded order variants.",
+      "The PDF has no separate Recommended Operating Conditions table; operating ranges and test conditions appear in the general description, ratings table, and per-parameter electrical-characteristics rows."
+    ]
+  }
+}

@@ -1,0 +1,295 @@
+{
+ "name": "STM32F103C8T6",
+ "refPrefix": "U",
+ "description": "STM32F103C8T6 ARM Cortex-M3 32-bit MCU, LQFP48, 48 pins (64KB Flash, 20KB SRAM). Sides: left=left pins1-12, bottom=bottom pins13-24, right=right pins25-36, top=top pins37-48 (LQFP48, 12 pins/side).",
+ "pins": [
+  {
+   "number": "1",
+   "name": "VBAT",
+   "electrical": "power_in",
+   "side": "left"
+  },
+  {
+   "number": "2",
+   "name": "PC13",
+   "electrical": "bidirectional",
+   "side": "left"
+  },
+  {
+   "number": "3",
+   "name": "PC14",
+   "electrical": "bidirectional",
+   "side": "left"
+  },
+  {
+   "number": "4",
+   "name": "PC15",
+   "electrical": "bidirectional",
+   "side": "left"
+  },
+  {
+   "number": "5",
+   "name": "OSC_IN",
+   "electrical": "input",
+   "side": "left"
+  },
+  {
+   "number": "6",
+   "name": "OSC_OUT",
+   "electrical": "output",
+   "side": "left"
+  },
+  {
+   "number": "7",
+   "name": "NRST",
+   "electrical": "input",
+   "side": "left"
+  },
+  {
+   "number": "8",
+   "name": "VSSA",
+   "electrical": "power_in",
+   "side": "left"
+  },
+  {
+   "number": "9",
+   "name": "VDDA",
+   "electrical": "power_in",
+   "side": "left"
+  },
+  {
+   "number": "10",
+   "name": "PA0",
+   "electrical": "bidirectional",
+   "side": "left"
+  },
+  {
+   "number": "11",
+   "name": "PA1",
+   "electrical": "bidirectional",
+   "side": "left"
+  },
+  {
+   "number": "12",
+   "name": "PA2",
+   "electrical": "bidirectional",
+   "side": "left"
+  },
+  {
+   "number": "13",
+   "name": "PA3",
+   "electrical": "bidirectional",
+   "side": "bottom"
+  },
+  {
+   "number": "14",
+   "name": "PA4",
+   "electrical": "bidirectional",
+   "side": "bottom"
+  },
+  {
+   "number": "15",
+   "name": "PA5",
+   "electrical": "bidirectional",
+   "side": "bottom"
+  },
+  {
+   "number": "16",
+   "name": "PA6",
+   "electrical": "bidirectional",
+   "side": "bottom"
+  },
+  {
+   "number": "17",
+   "name": "PA7",
+   "electrical": "bidirectional",
+   "side": "bottom"
+  },
+  {
+   "number": "18",
+   "name": "PB0",
+   "electrical": "bidirectional",
+   "side": "bottom"
+  },
+  {
+   "number": "19",
+   "name": "PB1",
+   "electrical": "bidirectional",
+   "side": "bottom"
+  },
+  {
+   "number": "20",
+   "name": "PB2",
+   "electrical": "bidirectional",
+   "side": "bottom"
+  },
+  {
+   "number": "21",
+   "name": "PB10",
+   "electrical": "bidirectional",
+   "side": "bottom"
+  },
+  {
+   "number": "22",
+   "name": "PB11",
+   "electrical": "bidirectional",
+   "side": "bottom"
+  },
+  {
+   "number": "23",
+   "name": "VSS_1",
+   "electrical": "power_in",
+   "side": "bottom"
+  },
+  {
+   "number": "24",
+   "name": "VDD_1",
+   "electrical": "power_in",
+   "side": "bottom"
+  },
+  {
+   "number": "25",
+   "name": "PB12",
+   "electrical": "bidirectional",
+   "side": "right"
+  },
+  {
+   "number": "26",
+   "name": "PB13",
+   "electrical": "bidirectional",
+   "side": "right"
+  },
+  {
+   "number": "27",
+   "name": "PB14",
+   "electrical": "bidirectional",
+   "side": "right"
+  },
+  {
+   "number": "28",
+   "name": "PB15",
+   "electrical": "bidirectional",
+   "side": "right"
+  },
+  {
+   "number": "29",
+   "name": "PA8",
+   "electrical": "bidirectional",
+   "side": "right"
+  },
+  {
+   "number": "30",
+   "name": "PA9",
+   "electrical": "bidirectional",
+   "side": "right"
+  },
+  {
+   "number": "31",
+   "name": "PA10",
+   "electrical": "bidirectional",
+   "side": "right"
+  },
+  {
+   "number": "32",
+   "name": "PA11",
+   "electrical": "bidirectional",
+   "side": "right"
+  },
+  {
+   "number": "33",
+   "name": "PA12",
+   "electrical": "bidirectional",
+   "side": "right"
+  },
+  {
+   "number": "34",
+   "name": "PA13",
+   "electrical": "bidirectional",
+   "side": "right"
+  },
+  {
+   "number": "35",
+   "name": "VSS_2",
+   "electrical": "power_in",
+   "side": "right"
+  },
+  {
+   "number": "36",
+   "name": "VDD_2",
+   "electrical": "power_in",
+   "side": "right"
+  },
+  {
+   "number": "37",
+   "name": "PA14",
+   "electrical": "bidirectional",
+   "side": "top"
+  },
+  {
+   "number": "38",
+   "name": "PA15",
+   "electrical": "bidirectional",
+   "side": "top"
+  },
+  {
+   "number": "39",
+   "name": "PB3",
+   "electrical": "bidirectional",
+   "side": "top"
+  },
+  {
+   "number": "40",
+   "name": "PB4",
+   "electrical": "bidirectional",
+   "side": "top"
+  },
+  {
+   "number": "41",
+   "name": "PB5",
+   "electrical": "bidirectional",
+   "side": "top"
+  },
+  {
+   "number": "42",
+   "name": "PB6",
+   "electrical": "bidirectional",
+   "side": "top"
+  },
+  {
+   "number": "43",
+   "name": "PB7",
+   "electrical": "bidirectional",
+   "side": "top"
+  },
+  {
+   "number": "44",
+   "name": "BOOT0",
+   "electrical": "input",
+   "side": "top"
+  },
+  {
+   "number": "45",
+   "name": "PB8",
+   "electrical": "bidirectional",
+   "side": "top"
+  },
+  {
+   "number": "46",
+   "name": "PB9",
+   "electrical": "bidirectional",
+   "side": "top"
+  },
+  {
+   "number": "47",
+   "name": "VSS_3",
+   "electrical": "power_in",
+   "side": "top"
+  },
+  {
+   "number": "48",
+   "name": "VDD_3",
+   "electrical": "power_in",
+   "side": "top"
+  }
+ ]
+}

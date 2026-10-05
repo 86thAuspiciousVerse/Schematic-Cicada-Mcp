@@ -1,0 +1,1043 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "st-stm32f103-ds5319-rev18",
+  "group_id": "gpio-adc",
+  "title": "GPIO、ADC与片内模拟量",
+  "summary": "GPIO模式、双ADC扫描/同步/触发、模拟watchdog和温度。",
+  "related_groups": [],
+  "gaps": [
+    "未复制Table48/49全部EO/EG/ED/EL单元，做特定精度设计需回看；温度传感器个体校准和参考手册转换算法未读。"
+  ],
+  "facts": [
+    {
+      "id": "gpio-modes",
+      "statement": "GPIO可push-pull/open-drain输出、带/不带上下拉输入和复用；复用配置可按指定序列锁定，APB2 I/O最高18 MHz翻转。",
+      "conditions": "速率受负载/电气表限制，5 V容限逐脚核对",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            20
+          ],
+          "locator": "§2.3.21"
+        }
+      ]
+    },
+    {
+      "id": "adc-modes",
+      "statement": "双12位ADC可单次/扫描、同时/交错sample-hold、single-shunt、DMA及模拟watchdog中断；TIM事件可同步转换/注入触发。",
+      "conditions": "C8T6只有10外部通道，系列16不适用于此封装",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            10,
+            20
+          ],
+          "locator": "Table 2; §2.3.22"
+        }
+      ]
+    },
+    {
+      "id": "temp-channel",
+      "statement": "温度传感器内部连接ADC12_IN16，输出随温度线性变化。",
+      "conditions": "§2.3.23描述2<VDDA<3.6 V；同时遵守ADC至少2.4 V，精度待Table 50",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            20
+          ],
+          "locator": "§2.3.23"
+        }
+      ]
+    },
+    {
+      "id": "vrefint",
+      "statement": "内部参考VREFINT。",
+      "conditions": "-40<TA<85°C，Table9条件",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            40
+          ],
+          "locator": "Table 12",
+          "block_ids": [
+            "p40b2"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "V",
+        "min": 1.16,
+        "typ": 1.2,
+        "max": 1.24
+      }
+    },
+    {
+      "id": "vref-sampling",
+      "statement": "读取VREFINT ADC采样时间典型5.1 µs、最大17.1 µs，最短时间可在应用中迭代确定。",
+      "conditions": "最大值设计规定非量产测试；并非5.1µs保证最小",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            40
+          ],
+          "locator": "Table 12"
+        }
+      ]
+    },
+    {
+      "id": "thresholds",
+      "statement": "除BOOT0外输入VIL最大0.35VDD、VIH最小0.65VDD为量产测试门限；标准脚与FT的仿真门限公式另列Table35。",
+      "conditions": "不能把仿真曲线/公式当量产逐脚测试；Table9条件",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            61
+          ],
+          "locator": "Table35 notes1,2",
+          "block_ids": [
+            "p61b3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pulls",
+      "statement": "弱上下拉等效电阻范围。",
+      "conditions": "上拉VIN=VSS、下拉VIN=VDD；Table9条件",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            61,
+            62
+          ],
+          "locator": "Table35 notes7",
+          "block_ids": [
+            "p61b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "kΩ",
+        "min": 30,
+        "typ": 40,
+        "max": 50
+      }
+    },
+    {
+      "id": "leakage",
+      "statement": "标准输入VSS≤VIN≤VDD泄漏最大±1µA；FT在VIN5V最大3µA；I/O电容典型5pF。",
+      "conditions": "邻脚负注入可使泄漏超过max；电容不是保证最大",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            61
+          ],
+          "locator": "Table35 note6",
+          "block_ids": [
+            "p61b3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "output-current",
+      "statement": "一般GPIO可灌/拉8mA，放宽VOL/VOH时20mA；总I/O灌或拉加MCU最大运行电流不得超过对应150mA总地/电源绝对最大。",
+      "conditions": "PC13–15另受Table5限制（不得源流驱动），不要用§5.3.13概述覆盖更严格脚注",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            64
+          ],
+          "locator": "Output driving current"
+        }
+      ]
+    },
+    {
+      "id": "out-8",
+      "statement": "VOL≤0.4V，VOH≥VDD-0.4V。",
+      "conditions": "8脚同时，±8mA，2.7<VDD<3.6V；总电流限制同时满足",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            64
+          ],
+          "locator": "Table36",
+          "block_ids": [
+            "p64b7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out-20",
+      "statement": "VOL≤1.3V，VOH≥VDD-1.3V。",
+      "conditions": "8脚同时，±20mA，2.7<VDD<3.6V；表征非量产测试；总电流限制同时满足",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            64
+          ],
+          "locator": "Table36",
+          "block_ids": [
+            "p64b7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out-6",
+      "statement": "VOL≤0.4V，VOH≥VDD-0.4V。",
+      "conditions": "8脚同时，±6mA，2<VDD<2.7V；表征非量产测试；总电流限制同时满足",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            64
+          ],
+          "locator": "Table36",
+          "block_ids": [
+            "p64b7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "io-2",
+      "statement": "I/O最大输出频率，rise/fall上限125ns。",
+      "conditions": "MODE=10，50pF，VDD2–3.6V；rise/fall设计规定非量产测试，Figure30条件(tr+tf)≤2T/3，占空45–55%",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            65,
+            66
+          ],
+          "locator": "Table37; Figure30",
+          "block_ids": [
+            "p65b3",
+            "p66b0"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "MHz",
+        "max": 2
+      }
+    },
+    {
+      "id": "io-10",
+      "statement": "I/O最大输出频率，rise/fall上限25ns。",
+      "conditions": "MODE=01，50pF，VDD2–3.6V；rise/fall设计规定非量产测试，Figure30条件(tr+tf)≤2T/3，占空45–55%",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            65,
+            66
+          ],
+          "locator": "Table37; Figure30",
+          "block_ids": [
+            "p65b3",
+            "p66b0"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "MHz",
+        "max": 10
+      }
+    },
+    {
+      "id": "io-50",
+      "statement": "I/O最大输出频率，rise/fall上限5ns。",
+      "conditions": "MODE=11，30pF，VDD2.7–3.6V；rise/fall设计规定非量产测试，Figure30条件(tr+tf)≤2T/3，占空45–55%",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            65,
+            66
+          ],
+          "locator": "Table37; Figure30",
+          "block_ids": [
+            "p65b3",
+            "p66b0"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "MHz",
+        "max": 50
+      }
+    },
+    {
+      "id": "io-30",
+      "statement": "I/O最大输出频率，rise/fall上限8ns。",
+      "conditions": "MODE=11，50pF，VDD2.7–3.6V；rise/fall设计规定非量产测试，Figure30条件(tr+tf)≤2T/3，占空45–55%",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            65,
+            66
+          ],
+          "locator": "Table37; Figure30",
+          "block_ids": [
+            "p65b3",
+            "p66b0"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "MHz",
+        "max": 30
+      }
+    },
+    {
+      "id": "io-20",
+      "statement": "I/O最大输出频率，rise/fall上限12ns。",
+      "conditions": "MODE=11，50pF，VDD2–2.7V；rise/fall设计规定非量产测试，Figure30条件(tr+tf)≤2T/3，占空45–55%",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            65,
+            66
+          ],
+          "locator": "Table37; Figure30",
+          "block_ids": [
+            "p65b3",
+            "p66b0"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "MHz",
+        "max": 20
+      }
+    },
+    {
+      "id": "exti-width",
+      "statement": "EXTI可检测外部信号最小脉宽10ns。",
+      "conditions": "Table9条件",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            65
+          ],
+          "locator": "Table37",
+          "block_ids": [
+            "p65b3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adc-clock",
+      "statement": "ADC时钟",
+      "conditions": "Table9/PCLK2条件；VDDA2.4–3.6V",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            74
+          ],
+          "locator": "Table46",
+          "block_ids": [
+            "p74b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "MHz",
+        "min": 0.6,
+        "max": 14
+      }
+    },
+    {
+      "id": "adc-rate",
+      "statement": "ADC采样率",
+      "conditions": "设计规定非量产测试；VDDA2.4–3.6V",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            74
+          ],
+          "locator": "Table46",
+          "block_ids": [
+            "p74b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "MS/s",
+        "min": 0.05,
+        "max": 1
+      }
+    },
+    {
+      "id": "adc-sample",
+      "statement": "ADC采样时间",
+      "conditions": "设计规定；14MHz时0.107–17.1µs；VDDA2.4–3.6V",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            74
+          ],
+          "locator": "Table46",
+          "block_ids": [
+            "p74b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "ADC cycles",
+        "min": 1.5,
+        "max": 239.5
+      }
+    },
+    {
+      "id": "adc-conversion",
+      "statement": "ADC含采样总转换时间",
+      "conditions": "tS+12.5 cycles，14MHz时1–18µs，设计规定；VDDA2.4–3.6V",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            74
+          ],
+          "locator": "Table46",
+          "block_ids": [
+            "p74b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "ADC cycles",
+        "min": 14,
+        "max": 252
+      }
+    },
+    {
+      "id": "adc-input",
+      "statement": "C8T6 ADC转换输入0..VDDA；片内采样开关RADC最大1kΩ、CADC最大8pF；外部RAIN上限50kΩ且受采样时间进一步限制。",
+      "conditions": "LQFP48内部VREF+=VDDA；不能用50kΩ配最短采样",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            74,
+            75
+          ],
+          "locator": "Table46/47; Equation1",
+          "block_ids": [
+            "p74b3",
+            "p75b3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rain-1p5",
+      "statement": "外部ADC源阻抗上限。",
+      "conditions": "fADC14MHz、采样1.5 cycles，<1/4LSB充电误差；表征非量产测试，71.5/239.5 cycles原表NA不代表无限阻抗",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            75
+          ],
+          "locator": "Table47",
+          "block_ids": [
+            "p75b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "kΩ",
+        "max": 0.4
+      }
+    },
+    {
+      "id": "rain-7p5",
+      "statement": "外部ADC源阻抗上限。",
+      "conditions": "fADC14MHz、采样7.5 cycles，<1/4LSB充电误差；表征非量产测试，71.5/239.5 cycles原表NA不代表无限阻抗",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            75
+          ],
+          "locator": "Table47",
+          "block_ids": [
+            "p75b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "kΩ",
+        "max": 5.9
+      }
+    },
+    {
+      "id": "rain-13p5",
+      "statement": "外部ADC源阻抗上限。",
+      "conditions": "fADC14MHz、采样13.5 cycles，<1/4LSB充电误差；表征非量产测试，71.5/239.5 cycles原表NA不代表无限阻抗",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            75
+          ],
+          "locator": "Table47",
+          "block_ids": [
+            "p75b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "kΩ",
+        "max": 11.4
+      }
+    },
+    {
+      "id": "rain-28p5",
+      "statement": "外部ADC源阻抗上限。",
+      "conditions": "fADC14MHz、采样28.5 cycles，<1/4LSB充电误差；表征非量产测试，71.5/239.5 cycles原表NA不代表无限阻抗",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            75
+          ],
+          "locator": "Table47",
+          "block_ids": [
+            "p75b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "kΩ",
+        "max": 25.2
+      }
+    },
+    {
+      "id": "rain-41p5",
+      "statement": "外部ADC源阻抗上限。",
+      "conditions": "fADC14MHz、采样41.5 cycles，<1/4LSB充电误差；表征非量产测试，71.5/239.5 cycles原表NA不代表无限阻抗",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            75
+          ],
+          "locator": "Table47",
+          "block_ids": [
+            "p75b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "kΩ",
+        "max": 37.2
+      }
+    },
+    {
+      "id": "rain-55p5",
+      "statement": "外部ADC源阻抗上限。",
+      "conditions": "fADC14MHz、采样55.5 cycles，<1/4LSB充电误差；表征非量产测试，71.5/239.5 cycles原表NA不代表无限阻抗",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            75
+          ],
+          "locator": "Table47",
+          "block_ids": [
+            "p75b3"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "kΩ",
+        "max": 50
+      }
+    },
+    {
+      "id": "rain-formula",
+      "statement": "RAIN < Ts/[fADC×CADC×ln(2^(N+2))]−RADC，N=12。",
+      "conditions": "Ts为采样周期数；原文用于小于1/4LSB误差，非本任务推算",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            75
+          ],
+          "locator": "Equation1"
+        }
+      ]
+    },
+    {
+      "id": "adc-start-trigger",
+      "statement": "每次上电推荐ADC校准；校准83 ADC周期（14MHz时5.9µs），上电稳定最多1µs；注入/规则触发latency最多3/2 ADC周期，外部触发另加1/PCLK2。",
+      "conditions": "设计规定非量产测试；外部触发最大823kHz在14MHz，原表另列17周期，不把周期字段误写为频率",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            74
+          ],
+          "locator": "Table46 notes2,4",
+          "block_ids": [
+            "p74b3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adc-tue-limited",
+      "statement": "ADC总未调误差绝对幅值。",
+      "conditions": "PCLK2=56MHz、fADC14MHz、RAIN<10kΩ、校准后；25°C，VDDA3–3.6V；max表征非量产测试",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            75,
+            76
+          ],
+          "locator": "Table48/49"
+        }
+      ],
+      "quantity": {
+        "unit": "LSB",
+        "typ": 1.3,
+        "max": 2
+      }
+    },
+    {
+      "id": "adc-tue-full",
+      "statement": "ADC总未调误差绝对幅值。",
+      "conditions": "PCLK2=56MHz、fADC14MHz、RAIN<10kΩ、校准后；Table9温度，VDDA2.4–3.6V；max表征非量产测试",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            75,
+            76
+          ],
+          "locator": "Table48/49"
+        }
+      ],
+      "quantity": {
+        "unit": "LSB",
+        "typ": 2,
+        "max": 5
+      }
+    },
+    {
+      "id": "adc-error-defs",
+      "statement": "1LSB=VREF+/2^n（本目标VDDA/4096）；offset为首次转换偏移，gain为末端偏移，DNL为步宽偏差，INL相对于端点相关线偏差，TUE相对理想曲线偏差。",
+      "conditions": "Figure37定义；不把12位分辨率当12位绝对精度",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            76
+          ],
+          "locator": "Figure37",
+          "block_ids": [
+            "p76b4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temp-slope",
+      "statement": "温度传感器平均斜率",
+      "conditions": "表征非量产测试",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            78
+          ],
+          "locator": "Table50",
+          "block_ids": [
+            "p78b2"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "mV/°C",
+        "min": 4,
+        "typ": 4.3,
+        "max": 4.6
+      }
+    },
+    {
+      "id": "temp-v25",
+      "statement": "温度传感器25°C电压",
+      "conditions": "表征非量产测试",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            78
+          ],
+          "locator": "Table50",
+          "block_ids": [
+            "p78b2"
+          ]
+        }
+      ],
+      "quantity": {
+        "unit": "V",
+        "min": 1.34,
+        "typ": 1.43,
+        "max": 1.52
+      }
+    },
+    {
+      "id": "temp-limits",
+      "statement": "温度传感器线性度典型±1/最大±2°C，启动4–10µs；温度ADC采样时间最大17.1µs，最短可迭代确定。",
+      "conditions": "线性度不等于未校准绝对温度精度；启动/采样设计规定，线性度表征，非量产测试",
+      "classification": "electrical_characteristic",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            78
+          ],
+          "locator": "Table50 notes1–3",
+          "block_ids": [
+            "p78b2"
+          ]
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "negative-injection",
+      "statement": "避免任意模拟脚负注入，它会显著恶化另一模拟通道精度；建议可能负注入的标准模拟脚加对地Schottky钳位。",
+      "conditions": "Table34 PA4/PA5/PC13/LSE零注入限制仍优先；原文未直接标二极管极性，若落实需以负压钳位功能确认，不伪造已见图",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            75,
+            76
+          ],
+          "locator": "Table48 note2; Table49 note3"
+        }
+      ],
+      "strength": "recommended"
+    }
+  ],
+  "application_notes": [
+    {
+      "id": "adc-model",
+      "statement": "Figure38模型：外部VAIN经RAIN接模拟输入节点；该节点Cparasitic对地，片内经模拟开关和RADC到CADC（对VSSA）及转换器；泄漏到VSS并有轨钳位。",
+      "conditions": "Cparasitic含PCB+pad，过大降低精度，应降低fADC；这不是要求外置8pF电容",
+      "classification": "typical_application",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            77
+          ],
+          "locator": "Figure38 notes1–4",
+          "block_ids": [
+            "p77b0"
+          ]
+        }
+      ],
+      "strength": "example"
+    }
+  ]
+}

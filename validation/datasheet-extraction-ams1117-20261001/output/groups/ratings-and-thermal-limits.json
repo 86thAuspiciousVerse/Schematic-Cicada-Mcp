@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.1-test",
+  "device_id": "ams1117",
+  "group_id": "ratings-and-thermal-limits",
+  "title": "额定限制与热条件",
+  "summary": "区分绝对最大额定值、工作结温描述和封装热阻，并保留热设计脚注条件。",
+  "applies_to": [
+    "AMS1117CD", "AMS1117CD-1.5", "AMS1117CD-1.8", "AMS1117CD-2.5", "AMS1117CD-2.85", "AMS1117CD-3.3", "AMS1117CD-5.0",
+    "AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0",
+    "AMS1117CS", "AMS1117CS-1.5", "AMS1117CS-1.8", "AMS1117CS-2.5", "AMS1117CS-2.85", "AMS1117CS-3.3", "AMS1117CS-5.0"
+  ],
+  "related_groups": ["package-pinout", "electrical-characteristics", "capacitor-stability-protection"],
+  "gaps": [
+    "绝对最大额定值表列有封装热阻，但板级热阻会受铜面积、安装方式和散热层影响；需要结合应用实际热设计。",
+    "第 5 页 Table 1 未重新指明封装；其板级热阻组合未作为任一订购变体的保证值。"
+  ],
+  "facts": [
+    {
+      "id": "absolute-maximum-input-voltage",
+      "statement": "输入电压绝对最大额定值为 15 V。",
+      "conditions": "ABSOLUTE MAXIMUM RATINGS；Note 1 说明超出绝对最大额定值可能损坏器件。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[2,3],"locator":"Page 2 ABSOLUTE MAXIMUM RATINGS, Input Voltage; page 3 Note 1","block_ids":["p2b0","p3b1"]}],
+      "quantity": {"max":15,"unit":"V"},
+      "parameter": "Input Voltage",
+      "classification": "absolute_maximum"
+    },
+    {
+      "id": "absolute-maximum-power-dissipation",
+      "statement": "功耗标为内部限制；该表没有给出一个不依赖条件的单一功耗数值。",
+      "conditions": "ABSOLUTE MAXIMUM RATINGS；实际保证功耗还受输入输出压差、输出电流和封装热条件影响，相关说明见 page 3 Note 2。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[2,3],"locator":"Page 2 ABSOLUTE MAXIMUM RATINGS, Power Dissipation; page 3 Note 2","block_ids":["p2b0","p3b1"]}],
+      "parameter": "Power Dissipation",
+      "classification": "absolute_maximum"
+    },
+    {
+      "id": "operating-junction-temperature-range",
+      "statement": "表中 Control Section 与 Power Transistor 的工作结温范围均列为 −40 °C 至 125 °C。",
+      "conditions": "该范围出现在 ABSOLUTE MAXIMUM RATINGS 表的 Operating Junction Temperature 项下；电气表注释称粗体参数覆盖完整工作温度范围。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[2,3],"locator":"Page 2 Operating Junction Temperature rows; page 3 electrical-characteristics note on boldface values","block_ids":["p2b0","p3b1"]}],
+      "quantity": {"min":-40,"max":125,"unit":"°C"},
+      "parameter": "Operating Junction Temperature",
+      "classification": "recommended_operation"
+    },
+    {
+      "id": "absolute-maximum-storage-temperature",
+      "statement": "存储温度绝对最大范围为 −65 °C 至 +150 °C。",
+      "conditions": "ABSOLUTE MAXIMUM RATINGS。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[2],"locator":"ABSOLUTE MAXIMUM RATINGS, Storage temperature","block_ids":["p2b0"]}],
+      "quantity": {"min":-65,"max":150,"unit":"°C"},
+      "parameter": "Storage temperature",
+      "classification": "absolute_maximum"
+    },
+    {
+      "id": "absolute-maximum-lead-temperature",
+      "statement": "焊接信息列出的引脚温度为 265 °C，持续 25 s。",
+      "conditions": "ABSOLUTE MAXIMUM RATINGS, Soldering information。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[2],"locator":"ABSOLUTE MAXIMUM RATINGS, Lead Temperature (25 sec)","block_ids":["p2b0"]}],
+      "quantity": {"value":265,"unit":"°C"},
+      "parameter": "Lead Temperature",
+      "classification": "absolute_maximum"
+    },
+    {
+      "id": "junction-to-ambient-thermal-resistance-so8",
+      "statement": "热阻表为 SO-8 封装列出 160 °C/W 结到环境热阻。",
+      "conditions": "Page 2 ABSOLUTE MAXIMUM RATINGS 中的 Thermal Resistance 表；该表用 SO-8 名称，订购表用 8L SOIC 名称。",
+      "applies_to": ["AMS1117CS", "AMS1117CS-1.5", "AMS1117CS-1.8", "AMS1117CS-2.5", "AMS1117CS-2.85", "AMS1117CS-3.3", "AMS1117CS-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[1,2],"locator":"Page 2 Thermal Resistance, SO-8 package; page 1 ORDERING INFORMATION, 8L SOIC column","block_ids":["p2b0","p1b23"]}],
+      "quantity": {"value":160,"unit":"°C/W"},
+      "parameter": "Junction-to-ambient thermal resistance",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "junction-to-ambient-thermal-resistance-to252",
+      "statement": "TO-252 封装的结到环境热阻列为 80 °C/W。",
+      "conditions": "Page 2 ABSOLUTE MAXIMUM RATINGS 中的 Thermal Resistance 表。",
+      "applies_to": ["AMS1117CD", "AMS1117CD-1.5", "AMS1117CD-1.8", "AMS1117CD-2.5", "AMS1117CD-2.85", "AMS1117CD-3.3", "AMS1117CD-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[1,2],"locator":"Page 2 Thermal Resistance, TO-252 package; page 1 ORDERING INFORMATION, TO-252 column","block_ids":["p2b0","p1b23"]}],
+      "quantity": {"value":80,"unit":"°C/W"},
+      "parameter": "Junction-to-ambient thermal resistance",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "junction-to-ambient-thermal-resistance-sot223",
+      "statement": "SOT-223 封装的结到环境热阻表列值为 90 °C/W；脚注称器件焊接到背面接地平面或内部电源平面上的铜区域时，热阻可从 46 °C/W 变化到大于 90 °C/W，具体取决于安装方式和铜面积。",
+      "conditions": "Page 2 Thermal Resistance 表及星号脚注；90 °C/W 不是覆盖所有安装方式的板级保证值。",
+      "applies_to": ["AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[1,2],"locator":"Page 2 Thermal Resistance, SOT-223 package and footnote; page 1 ORDERING INFORMATION, SOT-223 column","block_ids":["p2b0","p1b23"]}],
+      "quantity": {"value":90,"unit":"°C/W"},
+      "parameter": "Junction-to-ambient thermal resistance",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "regulation-guarantee-power-limits",
+      "statement": "Line 与 Load Regulation 的保证范围受最大功耗限制：SOT-223 为 1.2 W，TO-252 为 2.2 W，8-Lead SOIC 为 780 mW。原文说明功耗由输入输出压差和输出电流决定，整个输入输出范围内不一定都能达到所列保证最大功耗。",
+      "conditions": "Electrical Characteristics Note 2；应结合具体输入输出压差、电流和散热条件判断。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics Note 2","block_ids":["p3b1"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "internal-overload-limits-and-junction-temperature",
+      "statement": "AMS1117 系列具有内部功率与热限制电路以在过载条件下保护器件；原文同时要求连续正常负载时结温不得超过 125 °C。",
+      "conditions": "Thermal Considerations；过载保护不替代正常工作时的结温限制。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[5],"locator":"APPLICATION HINTS, Thermal Considerations","block_ids":["p5b5","p5b15"]}],
+      "quantity": {"max":125,"unit":"°C"},
+      "parameter": "Junction Temperature",
+      "classification": "recommended_operation",
+      "strength": "mandatory"
+    },
+    {
+      "id": "sot223-tab-thermal-path",
+      "statement": "SOT-223 应考虑器件附近的其他热源；PCB 与铜箔用于散热。AMS1117 的结到 tab 热阻列为 15 °C/W，tab 到环境热阻可低至 30 °C/W。",
+      "conditions": "Thermal Considerations；板级热阻取决于 PCB 铜箔和周边热源。",
+      "applies_to": ["AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[5],"locator":"Thermal Considerations, SOT-223 and junction/tab thermal resistance paragraph","block_ids":["p5b6"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "board-level-thermal-resistance-guidance",
+      "statement": "原文称结到环境总热阻可低至 45 °C/W，需尺寸适当且至少有一层铜用于扩散热量。Table 1 在六种铜面积/板面积组合下列出 55、55、65、80、60、65 °C/W：顶层铜/背层铜/板面积依次为 2500/2500/2500、1000/2500/2500、225/2500/2500、100/2500/2500、1000/1000/1000、1000/0/1000 平方毫米。星号说明器件 tab 接到顶层铜。",
+      "conditions": "表格数据使用 1/16 英寸 FR-4 板与 1 oz 铜箔，只作热阻估算粗略参考；热扩散铜层不必与 tab 电气连接。热阻会受其他板上器件的热相互作用影响，确定实际值需要实验。Table 1 未明确重述适用封装。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[5],"locator":"Thermal Considerations paragraphs and Table 1 with footnote","block_ids":["p5b7","p5b8","p5b9","p5b10"]}],
+      "classification": "typical_application"
+    },
+    {
+      "id": "thermal-design-equations",
+      "statement": "热耗散公式为 PD=(VIN−VOUT)×IOUT；最高结温公式写为 TJ=TA(MAX)+PD×(junction-to-ambient thermal resistance)。",
+      "conditions": "Thermal Considerations；原文紧接着规定最高结温不得超过 125 °C。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[5],"locator":"Thermal Considerations power-dissipation and maximum-junction-temperature equations","block_ids":["p5b11","p5b12","p5b13","p5b14","p5b15"]}],
+      "classification": "descriptive"
+    }
+  ]
+}

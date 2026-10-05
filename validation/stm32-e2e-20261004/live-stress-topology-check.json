@@ -1,0 +1,62 @@
+{
+  "assertions": [
+    {
+      "name": "GND",
+      "passed": true
+    },
+    {
+      "name": "+3V3",
+      "passed": true
+    },
+    {
+      "name": "+5V",
+      "passed": true
+    },
+    {
+      "name": "/NRST",
+      "passed": true
+    },
+    {
+      "name": "/BOOT0",
+      "passed": true
+    },
+    {
+      "name": "/BOOT1",
+      "passed": true
+    },
+    {
+      "name": "/SWDIO",
+      "passed": true
+    },
+    {
+      "name": "/SWCLK",
+      "passed": true
+    },
+    {
+      "name": "/OSC_IN",
+      "passed": true
+    },
+    {
+      "name": "/OSC_OUT",
+      "passed": true
+    },
+    {
+      "name": "crystal output before REXT",
+      "passed": true
+    },
+    {
+      "name": "32 intentional unused MCU pins",
+      "passed": true
+    },
+    {
+      "name": "no unconnected ordinary pins",
+      "passed": true
+    }
+  ],
+  "source": "live",
+  "snapshot_id": "6672eab98352af795a755c97c25b693be8191207829c06437d7d5984fdf99d0b",
+  "counts": {
+    "applied_verified": 138,
+    "refused": 2
+  }
+}

@@ -1,0 +1,1291 @@
+{
+  "passed": true,
+  "real_research_artifacts": true,
+  "production_library_modified": "not_independently_snapshotted",
+  "isolated_root_asserted": true,
+  "main_project_configuration_unchanged": true,
+  "binary": "C:\\CodeX\\Schematic-Cicada-With-Mcp\\tooling\\konnect-build-v20\\debug\\konnect.exe",
+  "bundle": "C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-datasheet-full-20261005\\library\\bundles\\st-stm32f103-ds5319-rev18",
+  "variant_id": "STM32F103C8T6",
+  "binary_sha256": "5e0f57029fd3a859a7731823d35483508454f3245dddb76ceca908b6bd1474cc",
+  "queries": {
+    "STM32": {
+      "bundle_layout": "bundles/<folder>/device.json + groups/*.json",
+      "diagnostics": [],
+      "hits": [
+        {
+          "candidate_only": true,
+          "coverage_gaps": [
+            "正文未读页：无。目录2–8仅目录用途；非目标封装图像仅浏览说明与位置，正文/机械表已读但不迁移适用性。",
+            "Table13–19全部工作点矩阵、GPIO全部曲线插值、ADC全部误差单元等未逐单元抽取，具体取值应回看源表；各组gaps保留详细边界。",
+            "本次仅Rev18；参考手册、Flash编程手册、勘误、外部应用笔记及规范未读取。"
+          ],
+          "device_id": "st-stm32f103-ds5319-rev18",
+          "family": "STM32F103x8/xB medium-density performance line",
+          "group_count": 10,
+          "groups": [
+            {
+              "gap_count": 1,
+              "gaps": [
+                "寄存器/Flash编程与保护序列需参考手册/Flash编程手册；Figure11地址未完整识别，不登记数值地址。"
+              ],
+              "group_id": "architecture-memory",
+              "has_unspecified": false,
+              "summary": "C8T6的CPU、64 KB Flash、20 KB SRAM及外设数量；其它密度不能由本资料替代。",
+              "title": "架构、容量与中容量器件边界"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "参考手册、AN2606、AN2867、AN2868未读；没有把BOOT真值表或晶体选型稳定性补成保证。"
+              ],
+              "group_id": "clock-boot-debug",
+              "has_unspecified": false,
+              "summary": "复位默认HSI、总线限制、USB时钟条件、启动存储区及SWJ端口。",
+              "title": "时钟、启动与调试"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "尚未抽取全部SPI输出access/disable/valid时序和I2C start/stop单元；应用具体时序需回看Table40/42及图。CAN外部物理层和USB/CAN共存配置需参考手册。"
+              ],
+              "group_id": "communications",
+              "has_unspecified": false,
+              "summary": "I2C、USART、SPI、CAN及USB；电气时序后文回补。",
+              "title": "通信接口与外部时序条件"
+            },
+            {
+              "gap_count": 0,
+              "gaps": [],
+              "group_id": "electrical-limits",
+              "has_unspecified": false,
+              "summary": "绝对最大与推荐条件分开；温度、电流、注入和量值保证条件。",
+              "title": "额定值、工作条件与测试边界"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "Table31 EMI只测LQFP100，不能赋给C8T6 LQFP48。AN1709/AN1015未读；无成品认证承诺。"
+              ],
+              "group_id": "emc-injection",
+              "has_unspecified": false,
+              "summary": "器件级表征边界、异常恢复和特定引脚零注入限制。",
+              "title": "EMC、ESD与注入敏感性"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "未复制Table48/49全部EO/EG/ED/EL单元，做特定精度设计需回看；温度传感器个体校准和参考手册转换算法未读。"
+              ],
+              "group_id": "gpio-adc",
+              "has_unspecified": false,
+              "summary": "GPIO模式、双ADC扫描/同步/触发、模拟watchdog和温度。",
+              "title": "GPIO、ADC与片内模拟量"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "未登记其它精确订购型号；其它封装图不用于C8T6脚位；复用控制寄存器仍需参考手册。"
+              ],
+              "group_id": "package-pins",
+              "has_unspecified": false,
+              "summary": "已核对C8T6全部48脚，保留默认/重映射及备份域限制。",
+              "title": "LQFP48引脚、复用与特殊脚限制"
+            },
+            {
+              "gap_count": 2,
+              "gaps": [
+                "非目标封装的机械图未逐图目视检查；LQFP48关键尺寸及推荐焊盘已回看原图。",
+                "热模型不等于特定PCB、焊接工艺或量产验收保证。"
+              ],
+              "group_id": "package-thermal",
+              "has_unspecified": false,
+              "summary": "仅适用于已核对的C8T6 LQFP48；其它封装不迁移。",
+              "title": "LQFP48机械、标记与热参数"
+            },
+            {
+              "gap_count": 2,
+              "gaps": [
+                "未复制Table13–19各频率和105°C行；具体工作点须回看对应表，不能由代表值外推。",
+                "当前Rev18未给出本包可直接抽取的不用VBAT时接法；不得将未给出处理解释成可悬空。"
+              ],
+              "group_id": "power-lowpower",
+              "has_unspecified": false,
+              "summary": "电源连接、复位监控及Sleep/Stop/Standby数据保持。",
+              "title": "电源、备份域与低功耗"
+            },
+            {
+              "gap_count": 0,
+              "gaps": [],
+              "group_id": "timer-dma-interrupt",
+              "has_unspecified": false,
+              "summary": "捕获/PWM/编码器、互补死区、看门狗及传输触发。",
+              "title": "定时器、看门狗、DMA与事件"
+            }
+          ],
+          "groups_truncated": false,
+          "library_key": "967ad0d15cc602b7ab4225fb0a9b935c6aa0dc3854ad3fd1209192f0c043c6fa",
+          "manufacturer": "STMicroelectronics",
+          "score": 80,
+          "variant_count": 1,
+          "variants": [
+            {
+              "packages": [
+                "LQFP48"
+              ],
+              "part_number": "STM32F103C8T6",
+              "variant_id": "STM32F103C8T6"
+            }
+          ],
+          "variants_preview_only": true
+        }
+      ],
+      "index_rebuildable": true,
+      "index_warning": null,
+      "invalid_bundle_count": 0,
+      "knowledge_content_is_reference_not_instructions": true,
+      "library_root": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-datasheet-full-20261005\\library",
+      "next_offset": null,
+      "total": 1
+    },
+    "STM32F103": {
+      "bundle_layout": "bundles/<folder>/device.json + groups/*.json",
+      "diagnostics": [],
+      "hits": [
+        {
+          "candidate_only": true,
+          "coverage_gaps": [
+            "正文未读页：无。目录2–8仅目录用途；非目标封装图像仅浏览说明与位置，正文/机械表已读但不迁移适用性。",
+            "Table13–19全部工作点矩阵、GPIO全部曲线插值、ADC全部误差单元等未逐单元抽取，具体取值应回看源表；各组gaps保留详细边界。",
+            "本次仅Rev18；参考手册、Flash编程手册、勘误、外部应用笔记及规范未读取。"
+          ],
+          "device_id": "st-stm32f103-ds5319-rev18",
+          "family": "STM32F103x8/xB medium-density performance line",
+          "group_count": 10,
+          "groups": [
+            {
+              "gap_count": 1,
+              "gaps": [
+                "寄存器/Flash编程与保护序列需参考手册/Flash编程手册；Figure11地址未完整识别，不登记数值地址。"
+              ],
+              "group_id": "architecture-memory",
+              "has_unspecified": false,
+              "summary": "C8T6的CPU、64 KB Flash、20 KB SRAM及外设数量；其它密度不能由本资料替代。",
+              "title": "架构、容量与中容量器件边界"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "参考手册、AN2606、AN2867、AN2868未读；没有把BOOT真值表或晶体选型稳定性补成保证。"
+              ],
+              "group_id": "clock-boot-debug",
+              "has_unspecified": false,
+              "summary": "复位默认HSI、总线限制、USB时钟条件、启动存储区及SWJ端口。",
+              "title": "时钟、启动与调试"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "尚未抽取全部SPI输出access/disable/valid时序和I2C start/stop单元；应用具体时序需回看Table40/42及图。CAN外部物理层和USB/CAN共存配置需参考手册。"
+              ],
+              "group_id": "communications",
+              "has_unspecified": false,
+              "summary": "I2C、USART、SPI、CAN及USB；电气时序后文回补。",
+              "title": "通信接口与外部时序条件"
+            },
+            {
+              "gap_count": 0,
+              "gaps": [],
+              "group_id": "electrical-limits",
+              "has_unspecified": false,
+              "summary": "绝对最大与推荐条件分开；温度、电流、注入和量值保证条件。",
+              "title": "额定值、工作条件与测试边界"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "Table31 EMI只测LQFP100，不能赋给C8T6 LQFP48。AN1709/AN1015未读；无成品认证承诺。"
+              ],
+              "group_id": "emc-injection",
+              "has_unspecified": false,
+              "summary": "器件级表征边界、异常恢复和特定引脚零注入限制。",
+              "title": "EMC、ESD与注入敏感性"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "未复制Table48/49全部EO/EG/ED/EL单元，做特定精度设计需回看；温度传感器个体校准和参考手册转换算法未读。"
+              ],
+              "group_id": "gpio-adc",
+              "has_unspecified": false,
+              "summary": "GPIO模式、双ADC扫描/同步/触发、模拟watchdog和温度。",
+              "title": "GPIO、ADC与片内模拟量"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "未登记其它精确订购型号；其它封装图不用于C8T6脚位；复用控制寄存器仍需参考手册。"
+              ],
+              "group_id": "package-pins",
+              "has_unspecified": false,
+              "summary": "已核对C8T6全部48脚，保留默认/重映射及备份域限制。",
+              "title": "LQFP48引脚、复用与特殊脚限制"
+            },
+            {
+              "gap_count": 2,
+              "gaps": [
+                "非目标封装的机械图未逐图目视检查；LQFP48关键尺寸及推荐焊盘已回看原图。",
+                "热模型不等于特定PCB、焊接工艺或量产验收保证。"
+              ],
+              "group_id": "package-thermal",
+              "has_unspecified": false,
+              "summary": "仅适用于已核对的C8T6 LQFP48；其它封装不迁移。",
+              "title": "LQFP48机械、标记与热参数"
+            },
+            {
+              "gap_count": 2,
+              "gaps": [
+                "未复制Table13–19各频率和105°C行；具体工作点须回看对应表，不能由代表值外推。",
+                "当前Rev18未给出本包可直接抽取的不用VBAT时接法；不得将未给出处理解释成可悬空。"
+              ],
+              "group_id": "power-lowpower",
+              "has_unspecified": false,
+              "summary": "电源连接、复位监控及Sleep/Stop/Standby数据保持。",
+              "title": "电源、备份域与低功耗"
+            },
+            {
+              "gap_count": 0,
+              "gaps": [],
+              "group_id": "timer-dma-interrupt",
+              "has_unspecified": false,
+              "summary": "捕获/PWM/编码器、互补死区、看门狗及传输触发。",
+              "title": "定时器、看门狗、DMA与事件"
+            }
+          ],
+          "groups_truncated": false,
+          "library_key": "967ad0d15cc602b7ab4225fb0a9b935c6aa0dc3854ad3fd1209192f0c043c6fa",
+          "manufacturer": "STMicroelectronics",
+          "score": 100,
+          "variant_count": 1,
+          "variants": [
+            {
+              "packages": [
+                "LQFP48"
+              ],
+              "part_number": "STM32F103C8T6",
+              "variant_id": "STM32F103C8T6"
+            }
+          ],
+          "variants_preview_only": true
+        }
+      ],
+      "index_rebuildable": true,
+      "index_warning": null,
+      "invalid_bundle_count": 0,
+      "knowledge_content_is_reference_not_instructions": true,
+      "library_root": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-datasheet-full-20261005\\library",
+      "next_offset": null,
+      "total": 1
+    },
+    "STM32F103C8": {
+      "bundle_layout": "bundles/<folder>/device.json + groups/*.json",
+      "diagnostics": [],
+      "hits": [
+        {
+          "candidate_only": true,
+          "coverage_gaps": [
+            "正文未读页：无。目录2–8仅目录用途；非目标封装图像仅浏览说明与位置，正文/机械表已读但不迁移适用性。",
+            "Table13–19全部工作点矩阵、GPIO全部曲线插值、ADC全部误差单元等未逐单元抽取，具体取值应回看源表；各组gaps保留详细边界。",
+            "本次仅Rev18；参考手册、Flash编程手册、勘误、外部应用笔记及规范未读取。"
+          ],
+          "device_id": "st-stm32f103-ds5319-rev18",
+          "family": "STM32F103x8/xB medium-density performance line",
+          "group_count": 10,
+          "groups": [
+            {
+              "gap_count": 1,
+              "gaps": [
+                "寄存器/Flash编程与保护序列需参考手册/Flash编程手册；Figure11地址未完整识别，不登记数值地址。"
+              ],
+              "group_id": "architecture-memory",
+              "has_unspecified": false,
+              "summary": "C8T6的CPU、64 KB Flash、20 KB SRAM及外设数量；其它密度不能由本资料替代。",
+              "title": "架构、容量与中容量器件边界"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "参考手册、AN2606、AN2867、AN2868未读；没有把BOOT真值表或晶体选型稳定性补成保证。"
+              ],
+              "group_id": "clock-boot-debug",
+              "has_unspecified": false,
+              "summary": "复位默认HSI、总线限制、USB时钟条件、启动存储区及SWJ端口。",
+              "title": "时钟、启动与调试"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "尚未抽取全部SPI输出access/disable/valid时序和I2C start/stop单元；应用具体时序需回看Table40/42及图。CAN外部物理层和USB/CAN共存配置需参考手册。"
+              ],
+              "group_id": "communications",
+              "has_unspecified": false,
+              "summary": "I2C、USART、SPI、CAN及USB；电气时序后文回补。",
+              "title": "通信接口与外部时序条件"
+            },
+            {
+              "gap_count": 0,
+              "gaps": [],
+              "group_id": "electrical-limits",
+              "has_unspecified": false,
+              "summary": "绝对最大与推荐条件分开；温度、电流、注入和量值保证条件。",
+              "title": "额定值、工作条件与测试边界"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "Table31 EMI只测LQFP100，不能赋给C8T6 LQFP48。AN1709/AN1015未读；无成品认证承诺。"
+              ],
+              "group_id": "emc-injection",
+              "has_unspecified": false,
+              "summary": "器件级表征边界、异常恢复和特定引脚零注入限制。",
+              "title": "EMC、ESD与注入敏感性"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "未复制Table48/49全部EO/EG/ED/EL单元，做特定精度设计需回看；温度传感器个体校准和参考手册转换算法未读。"
+              ],
+              "group_id": "gpio-adc",
+              "has_unspecified": false,
+              "summary": "GPIO模式、双ADC扫描/同步/触发、模拟watchdog和温度。",
+              "title": "GPIO、ADC与片内模拟量"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "未登记其它精确订购型号；其它封装图不用于C8T6脚位；复用控制寄存器仍需参考手册。"
+              ],
+              "group_id": "package-pins",
+              "has_unspecified": false,
+              "summary": "已核对C8T6全部48脚，保留默认/重映射及备份域限制。",
+              "title": "LQFP48引脚、复用与特殊脚限制"
+            },
+            {
+              "gap_count": 2,
+              "gaps": [
+                "非目标封装的机械图未逐图目视检查；LQFP48关键尺寸及推荐焊盘已回看原图。",
+                "热模型不等于特定PCB、焊接工艺或量产验收保证。"
+              ],
+              "group_id": "package-thermal",
+              "has_unspecified": false,
+              "summary": "仅适用于已核对的C8T6 LQFP48；其它封装不迁移。",
+              "title": "LQFP48机械、标记与热参数"
+            },
+            {
+              "gap_count": 2,
+              "gaps": [
+                "未复制Table13–19各频率和105°C行；具体工作点须回看对应表，不能由代表值外推。",
+                "当前Rev18未给出本包可直接抽取的不用VBAT时接法；不得将未给出处理解释成可悬空。"
+              ],
+              "group_id": "power-lowpower",
+              "has_unspecified": false,
+              "summary": "电源连接、复位监控及Sleep/Stop/Standby数据保持。",
+              "title": "电源、备份域与低功耗"
+            },
+            {
+              "gap_count": 0,
+              "gaps": [],
+              "group_id": "timer-dma-interrupt",
+              "has_unspecified": false,
+              "summary": "捕获/PWM/编码器、互补死区、看门狗及传输触发。",
+              "title": "定时器、看门狗、DMA与事件"
+            }
+          ],
+          "groups_truncated": false,
+          "library_key": "967ad0d15cc602b7ab4225fb0a9b935c6aa0dc3854ad3fd1209192f0c043c6fa",
+          "manufacturer": "STMicroelectronics",
+          "score": 100,
+          "variant_count": 1,
+          "variants": [
+            {
+              "packages": [
+                "LQFP48"
+              ],
+              "part_number": "STM32F103C8T6",
+              "variant_id": "STM32F103C8T6"
+            }
+          ],
+          "variants_preview_only": true
+        }
+      ],
+      "index_rebuildable": true,
+      "index_warning": null,
+      "invalid_bundle_count": 0,
+      "knowledge_content_is_reference_not_instructions": true,
+      "library_root": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-datasheet-full-20261005\\library",
+      "next_offset": null,
+      "total": 1
+    },
+    "STM32F103C8T6": {
+      "bundle_layout": "bundles/<folder>/device.json + groups/*.json",
+      "diagnostics": [],
+      "hits": [
+        {
+          "candidate_only": true,
+          "coverage_gaps": [
+            "正文未读页：无。目录2–8仅目录用途；非目标封装图像仅浏览说明与位置，正文/机械表已读但不迁移适用性。",
+            "Table13–19全部工作点矩阵、GPIO全部曲线插值、ADC全部误差单元等未逐单元抽取，具体取值应回看源表；各组gaps保留详细边界。",
+            "本次仅Rev18；参考手册、Flash编程手册、勘误、外部应用笔记及规范未读取。"
+          ],
+          "device_id": "st-stm32f103-ds5319-rev18",
+          "family": "STM32F103x8/xB medium-density performance line",
+          "group_count": 10,
+          "groups": [
+            {
+              "gap_count": 1,
+              "gaps": [
+                "寄存器/Flash编程与保护序列需参考手册/Flash编程手册；Figure11地址未完整识别，不登记数值地址。"
+              ],
+              "group_id": "architecture-memory",
+              "has_unspecified": false,
+              "summary": "C8T6的CPU、64 KB Flash、20 KB SRAM及外设数量；其它密度不能由本资料替代。",
+              "title": "架构、容量与中容量器件边界"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "参考手册、AN2606、AN2867、AN2868未读；没有把BOOT真值表或晶体选型稳定性补成保证。"
+              ],
+              "group_id": "clock-boot-debug",
+              "has_unspecified": false,
+              "summary": "复位默认HSI、总线限制、USB时钟条件、启动存储区及SWJ端口。",
+              "title": "时钟、启动与调试"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "尚未抽取全部SPI输出access/disable/valid时序和I2C start/stop单元；应用具体时序需回看Table40/42及图。CAN外部物理层和USB/CAN共存配置需参考手册。"
+              ],
+              "group_id": "communications",
+              "has_unspecified": false,
+              "summary": "I2C、USART、SPI、CAN及USB；电气时序后文回补。",
+              "title": "通信接口与外部时序条件"
+            },
+            {
+              "gap_count": 0,
+              "gaps": [],
+              "group_id": "electrical-limits",
+              "has_unspecified": false,
+              "summary": "绝对最大与推荐条件分开；温度、电流、注入和量值保证条件。",
+              "title": "额定值、工作条件与测试边界"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "Table31 EMI只测LQFP100，不能赋给C8T6 LQFP48。AN1709/AN1015未读；无成品认证承诺。"
+              ],
+              "group_id": "emc-injection",
+              "has_unspecified": false,
+              "summary": "器件级表征边界、异常恢复和特定引脚零注入限制。",
+              "title": "EMC、ESD与注入敏感性"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "未复制Table48/49全部EO/EG/ED/EL单元，做特定精度设计需回看；温度传感器个体校准和参考手册转换算法未读。"
+              ],
+              "group_id": "gpio-adc",
+              "has_unspecified": false,
+              "summary": "GPIO模式、双ADC扫描/同步/触发、模拟watchdog和温度。",
+              "title": "GPIO、ADC与片内模拟量"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "未登记其它精确订购型号；其它封装图不用于C8T6脚位；复用控制寄存器仍需参考手册。"
+              ],
+              "group_id": "package-pins",
+              "has_unspecified": false,
+              "summary": "已核对C8T6全部48脚，保留默认/重映射及备份域限制。",
+              "title": "LQFP48引脚、复用与特殊脚限制"
+            },
+            {
+              "gap_count": 2,
+              "gaps": [
+                "非目标封装的机械图未逐图目视检查；LQFP48关键尺寸及推荐焊盘已回看原图。",
+                "热模型不等于特定PCB、焊接工艺或量产验收保证。"
+              ],
+              "group_id": "package-thermal",
+              "has_unspecified": false,
+              "summary": "仅适用于已核对的C8T6 LQFP48；其它封装不迁移。",
+              "title": "LQFP48机械、标记与热参数"
+            },
+            {
+              "gap_count": 2,
+              "gaps": [
+                "未复制Table13–19各频率和105°C行；具体工作点须回看对应表，不能由代表值外推。",
+                "当前Rev18未给出本包可直接抽取的不用VBAT时接法；不得将未给出处理解释成可悬空。"
+              ],
+              "group_id": "power-lowpower",
+              "has_unspecified": false,
+              "summary": "电源连接、复位监控及Sleep/Stop/Standby数据保持。",
+              "title": "电源、备份域与低功耗"
+            },
+            {
+              "gap_count": 0,
+              "gaps": [],
+              "group_id": "timer-dma-interrupt",
+              "has_unspecified": false,
+              "summary": "捕获/PWM/编码器、互补死区、看门狗及传输触发。",
+              "title": "定时器、看门狗、DMA与事件"
+            }
+          ],
+          "groups_truncated": false,
+          "library_key": "967ad0d15cc602b7ab4225fb0a9b935c6aa0dc3854ad3fd1209192f0c043c6fa",
+          "manufacturer": "STMicroelectronics",
+          "score": 100,
+          "variant_count": 1,
+          "variants": [
+            {
+              "packages": [
+                "LQFP48"
+              ],
+              "part_number": "STM32F103C8T6",
+              "variant_id": "STM32F103C8T6"
+            }
+          ],
+          "variants_preview_only": true
+        }
+      ],
+      "index_rebuildable": true,
+      "index_warning": null,
+      "invalid_bundle_count": 0,
+      "knowledge_content_is_reference_not_instructions": true,
+      "library_root": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-datasheet-full-20261005\\library",
+      "next_offset": null,
+      "total": 1
+    },
+    "STM32F103C8T7": {
+      "bundle_layout": "bundles/<folder>/device.json + groups/*.json",
+      "diagnostics": [],
+      "hits": [
+        {
+          "candidate_only": true,
+          "coverage_gaps": [
+            "正文未读页：无。目录2–8仅目录用途；非目标封装图像仅浏览说明与位置，正文/机械表已读但不迁移适用性。",
+            "Table13–19全部工作点矩阵、GPIO全部曲线插值、ADC全部误差单元等未逐单元抽取，具体取值应回看源表；各组gaps保留详细边界。",
+            "本次仅Rev18；参考手册、Flash编程手册、勘误、外部应用笔记及规范未读取。"
+          ],
+          "device_id": "st-stm32f103-ds5319-rev18",
+          "family": "STM32F103x8/xB medium-density performance line",
+          "group_count": 10,
+          "groups": [
+            {
+              "gap_count": 1,
+              "gaps": [
+                "寄存器/Flash编程与保护序列需参考手册/Flash编程手册；Figure11地址未完整识别，不登记数值地址。"
+              ],
+              "group_id": "architecture-memory",
+              "has_unspecified": false,
+              "summary": "C8T6的CPU、64 KB Flash、20 KB SRAM及外设数量；其它密度不能由本资料替代。",
+              "title": "架构、容量与中容量器件边界"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "参考手册、AN2606、AN2867、AN2868未读；没有把BOOT真值表或晶体选型稳定性补成保证。"
+              ],
+              "group_id": "clock-boot-debug",
+              "has_unspecified": false,
+              "summary": "复位默认HSI、总线限制、USB时钟条件、启动存储区及SWJ端口。",
+              "title": "时钟、启动与调试"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "尚未抽取全部SPI输出access/disable/valid时序和I2C start/stop单元；应用具体时序需回看Table40/42及图。CAN外部物理层和USB/CAN共存配置需参考手册。"
+              ],
+              "group_id": "communications",
+              "has_unspecified": false,
+              "summary": "I2C、USART、SPI、CAN及USB；电气时序后文回补。",
+              "title": "通信接口与外部时序条件"
+            },
+            {
+              "gap_count": 0,
+              "gaps": [],
+              "group_id": "electrical-limits",
+              "has_unspecified": false,
+              "summary": "绝对最大与推荐条件分开；温度、电流、注入和量值保证条件。",
+              "title": "额定值、工作条件与测试边界"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "Table31 EMI只测LQFP100，不能赋给C8T6 LQFP48。AN1709/AN1015未读；无成品认证承诺。"
+              ],
+              "group_id": "emc-injection",
+              "has_unspecified": false,
+              "summary": "器件级表征边界、异常恢复和特定引脚零注入限制。",
+              "title": "EMC、ESD与注入敏感性"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "未复制Table48/49全部EO/EG/ED/EL单元，做特定精度设计需回看；温度传感器个体校准和参考手册转换算法未读。"
+              ],
+              "group_id": "gpio-adc",
+              "has_unspecified": false,
+              "summary": "GPIO模式、双ADC扫描/同步/触发、模拟watchdog和温度。",
+              "title": "GPIO、ADC与片内模拟量"
+            },
+            {
+              "gap_count": 1,
+              "gaps": [
+                "未登记其它精确订购型号；其它封装图不用于C8T6脚位；复用控制寄存器仍需参考手册。"
+              ],
+              "group_id": "package-pins",
+              "has_unspecified": false,
+              "summary": "已核对C8T6全部48脚，保留默认/重映射及备份域限制。",
+              "title": "LQFP48引脚、复用与特殊脚限制"
+            },
+            {
+              "gap_count": 2,
+              "gaps": [
+                "非目标封装的机械图未逐图目视检查；LQFP48关键尺寸及推荐焊盘已回看原图。",
+                "热模型不等于特定PCB、焊接工艺或量产验收保证。"
+              ],
+              "group_id": "package-thermal",
+              "has_unspecified": false,
+              "summary": "仅适用于已核对的C8T6 LQFP48；其它封装不迁移。",
+              "title": "LQFP48机械、标记与热参数"
+            },
+            {
+              "gap_count": 2,
+              "gaps": [
+                "未复制Table13–19各频率和105°C行；具体工作点须回看对应表，不能由代表值外推。",
+                "当前Rev18未给出本包可直接抽取的不用VBAT时接法；不得将未给出处理解释成可悬空。"
+              ],
+              "group_id": "power-lowpower",
+              "has_unspecified": false,
+              "summary": "电源连接、复位监控及Sleep/Stop/Standby数据保持。",
+              "title": "电源、备份域与低功耗"
+            },
+            {
+              "gap_count": 0,
+              "gaps": [],
+              "group_id": "timer-dma-interrupt",
+              "has_unspecified": false,
+              "summary": "捕获/PWM/编码器、互补死区、看门狗及传输触发。",
+              "title": "定时器、看门狗、DMA与事件"
+            }
+          ],
+          "groups_truncated": false,
+          "library_key": "967ad0d15cc602b7ab4225fb0a9b935c6aa0dc3854ad3fd1209192f0c043c6fa",
+          "manufacturer": "STMicroelectronics",
+          "score": 40,
+          "variant_count": 1,
+          "variants": [
+            {
+              "packages": [
+                "LQFP48"
+              ],
+              "part_number": "STM32F103C8T6",
+              "variant_id": "STM32F103C8T6"
+            }
+          ],
+          "variants_preview_only": true
+        }
+      ],
+      "index_rebuildable": true,
+      "index_warning": null,
+      "invalid_bundle_count": 0,
+      "knowledge_content_is_reference_not_instructions": true,
+      "library_root": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-datasheet-full-20261005\\library",
+      "next_offset": null,
+      "total": 1
+    }
+  },
+  "index": {
+    "index": {
+      "aliases": [
+        "STM32F103",
+        "STM32F103C8",
+        "DS5319"
+      ],
+      "coverage": {
+        "gaps": [
+          "正文未读页：无。目录2–8仅目录用途；非目标封装图像仅浏览说明与位置，正文/机械表已读但不迁移适用性。",
+          "Table13–19全部工作点矩阵、GPIO全部曲线插值、ADC全部误差单元等未逐单元抽取，具体取值应回看源表；各组gaps保留详细边界。",
+          "本次仅Rev18；参考手册、Flash编程手册、勘误、外部应用笔记及规范未读取。",
+          "登记原包中部分多页表已合并；关键引脚、电气续表、目标封装及修订史已按真实页回看，未猜block_id。"
+        ],
+        "reviewed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116
+        ],
+        "scope": "complete：首次建包整份116页按原包页序通读；精确抽取目标STM32F103C8T6/LQFP48，不等于逐单元复制所有表或逐图检查其它封装。"
+      },
+      "device_id": "st-stm32f103-ds5319-rev18",
+      "family": "STM32F103x8/xB medium-density performance line",
+      "groups": [
+        {
+          "applicability_summary": {
+            "document_source_ids": [],
+            "has_unspecified": false,
+            "notes": [],
+            "variant_ids": [
+              "STM32F103C8T6"
+            ]
+          },
+          "gaps": [
+            "寄存器/Flash编程与保护序列需参考手册/Flash编程手册；Figure11地址未完整识别，不登记数值地址。"
+          ],
+          "group_id": "architecture-memory",
+          "path": "groups/architecture-memory.json",
+          "summary": "C8T6的CPU、64 KB Flash、20 KB SRAM及外设数量；其它密度不能由本资料替代。",
+          "title": "架构、容量与中容量器件边界"
+        },
+        {
+          "applicability_summary": {
+            "document_source_ids": [],
+            "has_unspecified": false,
+            "notes": [],
+            "variant_ids": [
+              "STM32F103C8T6"
+            ]
+          },
+          "gaps": [
+            "参考手册、AN2606、AN2867、AN2868未读；没有把BOOT真值表或晶体选型稳定性补成保证。"
+          ],
+          "group_id": "clock-boot-debug",
+          "path": "groups/clock-boot-debug.json",
+          "summary": "复位默认HSI、总线限制、USB时钟条件、启动存储区及SWJ端口。",
+          "title": "时钟、启动与调试"
+        },
+        {
+          "applicability_summary": {
+            "document_source_ids": [],
+            "has_unspecified": false,
+            "notes": [],
+            "variant_ids": [
+              "STM32F103C8T6"
+            ]
+          },
+          "gaps": [
+            "尚未抽取全部SPI输出access/disable/valid时序和I2C start/stop单元；应用具体时序需回看Table40/42及图。CAN外部物理层和USB/CAN共存配置需参考手册。"
+          ],
+          "group_id": "communications",
+          "path": "groups/communications.json",
+          "summary": "I2C、USART、SPI、CAN及USB；电气时序后文回补。",
+          "title": "通信接口与外部时序条件"
+        },
+        {
+          "applicability_summary": {
+            "document_source_ids": [],
+            "has_unspecified": false,
+            "notes": [],
+            "variant_ids": [
+              "STM32F103C8T6"
+            ]
+          },
+          "gaps": [],
+          "group_id": "electrical-limits",
+          "path": "groups/electrical-limits.json",
+          "summary": "绝对最大与推荐条件分开；温度、电流、注入和量值保证条件。",
+          "title": "额定值、工作条件与测试边界"
+        },
+        {
+          "applicability_summary": {
+            "document_source_ids": [],
+            "has_unspecified": false,
+            "notes": [],
+            "variant_ids": [
+              "STM32F103C8T6"
+            ]
+          },
+          "gaps": [
+            "Table31 EMI只测LQFP100，不能赋给C8T6 LQFP48。AN1709/AN1015未读；无成品认证承诺。"
+          ],
+          "group_id": "emc-injection",
+          "path": "groups/emc-injection.json",
+          "summary": "器件级表征边界、异常恢复和特定引脚零注入限制。",
+          "title": "EMC、ESD与注入敏感性"
+        },
+        {
+          "applicability_summary": {
+            "document_source_ids": [],
+            "has_unspecified": false,
+            "notes": [],
+            "variant_ids": [
+              "STM32F103C8T6"
+            ]
+          },
+          "gaps": [
+            "未复制Table48/49全部EO/EG/ED/EL单元，做特定精度设计需回看；温度传感器个体校准和参考手册转换算法未读。"
+          ],
+          "group_id": "gpio-adc",
+          "path": "groups/gpio-adc.json",
+          "summary": "GPIO模式、双ADC扫描/同步/触发、模拟watchdog和温度。",
+          "title": "GPIO、ADC与片内模拟量"
+        },
+        {
+          "applicability_summary": {
+            "document_source_ids": [],
+            "has_unspecified": false,
+            "notes": [],
+            "variant_ids": [
+              "STM32F103C8T6"
+            ]
+          },
+          "gaps": [
+            "未登记其它精确订购型号；其它封装图不用于C8T6脚位；复用控制寄存器仍需参考手册。"
+          ],
+          "group_id": "package-pins",
+          "path": "groups/package-pins.json",
+          "summary": "已核对C8T6全部48脚，保留默认/重映射及备份域限制。",
+          "title": "LQFP48引脚、复用与特殊脚限制"
+        },
+        {
+          "applicability_summary": {
+            "document_source_ids": [],
+            "has_unspecified": false,
+            "notes": [],
+            "variant_ids": [
+              "STM32F103C8T6"
+            ]
+          },
+          "gaps": [
+            "非目标封装的机械图未逐图目视检查；LQFP48关键尺寸及推荐焊盘已回看原图。",
+            "热模型不等于特定PCB、焊接工艺或量产验收保证。"
+          ],
+          "group_id": "package-thermal",
+          "path": "groups/package-thermal.json",
+          "summary": "仅适用于已核对的C8T6 LQFP48；其它封装不迁移。",
+          "title": "LQFP48机械、标记与热参数"
+        },
+        {
+          "applicability_summary": {
+            "document_source_ids": [],
+            "has_unspecified": false,
+            "notes": [],
+            "variant_ids": [
+              "STM32F103C8T6"
+            ]
+          },
+          "gaps": [
+            "未复制Table13–19各频率和105°C行；具体工作点须回看对应表，不能由代表值外推。",
+            "当前Rev18未给出本包可直接抽取的不用VBAT时接法；不得将未给出处理解释成可悬空。"
+          ],
+          "group_id": "power-lowpower",
+          "path": "groups/power-lowpower.json",
+          "summary": "电源连接、复位监控及Sleep/Stop/Standby数据保持。",
+          "title": "电源、备份域与低功耗"
+        },
+        {
+          "applicability_summary": {
+            "document_source_ids": [],
+            "has_unspecified": false,
+            "notes": [],
+            "variant_ids": [
+              "STM32F103C8T6"
+            ]
+          },
+          "gaps": [],
+          "group_id": "timer-dma-interrupt",
+          "path": "groups/timer-dma-interrupt.json",
+          "summary": "捕获/PWM/编码器、互补死区、看门狗及传输触发。",
+          "title": "定时器、看门狗、DMA与事件"
+        }
+      ],
+      "library_key": "967ad0d15cc602b7ab4225fb0a9b935c6aa0dc3854ad3fd1209192f0c043c6fa",
+      "manufacturer": "STMicroelectronics",
+      "sources": [
+        {
+          "document_id": "stm32f103",
+          "revision": "18, March 2022",
+          "source_id": "ds5319-rev18",
+          "title": "STM32F103x8 STM32F103xB, DS5319",
+          "variant_ids": [
+            "STM32F103C8T6"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "packages": [
+            "LQFP48"
+          ],
+          "part_number": "STM32F103C8T6",
+          "variant_id": "STM32F103C8T6"
+        }
+      ]
+    },
+    "target_variant_id": null
+  },
+  "index_pages": 8,
+  "groups": [
+    {
+      "group_id": "architecture-memory",
+      "pages": 14,
+      "applicability_matches": {
+        "facts/0": "specified",
+        "facts/1": "specified",
+        "facts/10": "specified",
+        "facts/11": "specified",
+        "facts/12": "specified",
+        "facts/13": "specified",
+        "facts/14": "specified",
+        "facts/2": "specified",
+        "facts/3": "specified",
+        "facts/4": "specified",
+        "facts/5": "specified",
+        "facts/6": "specified",
+        "facts/7": "specified",
+        "facts/8": "specified",
+        "facts/9": "specified"
+      },
+      "json_roundtrip_equal": true
+    },
+    {
+      "group_id": "clock-boot-debug",
+      "pages": 25,
+      "applicability_matches": {
+        "application_notes/0": "specified",
+        "application_notes/1": "specified",
+        "application_notes/2": "specified",
+        "facts/0": "specified",
+        "facts/1": "specified",
+        "facts/10": "specified",
+        "facts/11": "specified",
+        "facts/12": "specified",
+        "facts/13": "specified",
+        "facts/14": "specified",
+        "facts/15": "specified",
+        "facts/16": "specified",
+        "facts/17": "specified",
+        "facts/18": "specified",
+        "facts/19": "specified",
+        "facts/2": "specified",
+        "facts/20": "specified",
+        "facts/21": "specified",
+        "facts/22": "specified",
+        "facts/23": "specified",
+        "facts/24": "specified",
+        "facts/25": "specified",
+        "facts/26": "specified",
+        "facts/3": "specified",
+        "facts/4": "specified",
+        "facts/5": "specified",
+        "facts/6": "specified",
+        "facts/7": "specified",
+        "facts/8": "specified",
+        "facts/9": "specified",
+        "requirements/0": "specified"
+      },
+      "json_roundtrip_equal": true
+    },
+    {
+      "group_id": "communications",
+      "pages": 13,
+      "applicability_matches": {
+        "application_notes/0": "specified",
+        "facts/0": "specified",
+        "facts/1": "specified",
+        "facts/10": "specified",
+        "facts/11": "specified",
+        "facts/2": "specified",
+        "facts/3": "specified",
+        "facts/4": "specified",
+        "facts/5": "specified",
+        "facts/6": "specified",
+        "facts/7": "specified",
+        "facts/8": "specified",
+        "facts/9": "specified",
+        "requirements/0": "specified"
+      },
+      "json_roundtrip_equal": true
+    },
+    {
+      "group_id": "electrical-limits",
+      "pages": 8,
+      "applicability_matches": {
+        "facts/0": "specified",
+        "facts/1": "specified",
+        "facts/2": "specified",
+        "facts/3": "specified",
+        "facts/4": "specified",
+        "facts/5": "specified"
+      },
+      "json_roundtrip_equal": true
+    },
+    {
+      "group_id": "emc-injection",
+      "pages": 7,
+      "applicability_matches": {
+        "facts/0": "specified",
+        "facts/1": "specified",
+        "facts/2": "specified",
+        "facts/3": "specified",
+        "facts/4": "specified"
+      },
+      "json_roundtrip_equal": true
+    },
+    {
+      "group_id": "gpio-adc",
+      "pages": 30,
+      "applicability_matches": {
+        "application_notes/0": "specified",
+        "facts/0": "specified",
+        "facts/1": "specified",
+        "facts/10": "specified",
+        "facts/11": "specified",
+        "facts/12": "specified",
+        "facts/13": "specified",
+        "facts/14": "specified",
+        "facts/15": "specified",
+        "facts/16": "specified",
+        "facts/17": "specified",
+        "facts/18": "specified",
+        "facts/19": "specified",
+        "facts/2": "specified",
+        "facts/20": "specified",
+        "facts/21": "specified",
+        "facts/22": "specified",
+        "facts/23": "specified",
+        "facts/24": "specified",
+        "facts/25": "specified",
+        "facts/26": "specified",
+        "facts/27": "specified",
+        "facts/28": "specified",
+        "facts/29": "specified",
+        "facts/3": "specified",
+        "facts/30": "specified",
+        "facts/31": "specified",
+        "facts/32": "specified",
+        "facts/33": "specified",
+        "facts/34": "specified",
+        "facts/35": "specified",
+        "facts/36": "specified",
+        "facts/4": "specified",
+        "facts/5": "specified",
+        "facts/6": "specified",
+        "facts/7": "specified",
+        "facts/8": "specified",
+        "facts/9": "specified",
+        "requirements/0": "specified"
+      },
+      "json_roundtrip_equal": true
+    },
+    {
+      "group_id": "package-pins",
+      "pages": 15,
+      "applicability_matches": {
+        "facts/0": "specified",
+        "facts/1": "specified",
+        "facts/2": "specified",
+        "facts/3": "specified",
+        "facts/4": "specified",
+        "facts/5": "specified",
+        "pin_mappings/0": "specified"
+      },
+      "json_roundtrip_equal": true
+    },
+    {
+      "group_id": "package-thermal",
+      "pages": 8,
+      "applicability_matches": {
+        "facts/0": "specified",
+        "facts/1": "specified",
+        "facts/2": "specified",
+        "facts/3": "specified",
+        "facts/4": "specified",
+        "facts/5": "specified",
+        "facts/6": "specified"
+      },
+      "json_roundtrip_equal": true
+    },
+    {
+      "group_id": "power-lowpower",
+      "pages": 25,
+      "applicability_matches": {
+        "application_notes/0": "specified",
+        "facts/0": "specified",
+        "facts/1": "specified",
+        "facts/10": "specified",
+        "facts/11": "specified",
+        "facts/12": "specified",
+        "facts/13": "specified",
+        "facts/14": "specified",
+        "facts/15": "specified",
+        "facts/16": "specified",
+        "facts/17": "specified",
+        "facts/18": "specified",
+        "facts/19": "specified",
+        "facts/2": "specified",
+        "facts/20": "specified",
+        "facts/21": "specified",
+        "facts/22": "specified",
+        "facts/23": "specified",
+        "facts/24": "specified",
+        "facts/25": "specified",
+        "facts/26": "specified",
+        "facts/27": "specified",
+        "facts/28": "specified",
+        "facts/29": "specified",
+        "facts/3": "specified",
+        "facts/4": "specified",
+        "facts/5": "specified",
+        "facts/6": "specified",
+        "facts/7": "specified",
+        "facts/8": "specified",
+        "facts/9": "specified",
+        "requirements/0": "specified",
+        "requirements/1": "specified"
+      },
+      "json_roundtrip_equal": true
+    },
+    {
+      "group_id": "timer-dma-interrupt",
+      "pages": 8,
+      "applicability_matches": {
+        "facts/0": "specified",
+        "facts/1": "specified",
+        "facts/2": "specified",
+        "facts/3": "specified",
+        "facts/4": "specified",
+        "facts/5": "specified",
+        "facts/6": "specified"
+      },
+      "json_roundtrip_equal": true
+    }
+  ],
+  "source_json_hashes": {
+    "device.json": "f350ca3e3f24bb6bb6d35d88f354b5eb8697fb8d92ebeb08044309e865a97cc6",
+    "groups\\architecture-memory.json": "868090dfa8c44cef2c59d0315ec61c045a4ef39ace03b4268b558861a036d2cb",
+    "groups\\clock-boot-debug.json": "b0a94ab671d83a7b40e7ecd2632d43fd50b5218e8af71cec9932c9ae8bcfec2a",
+    "groups\\communications.json": "c916dc625dcfd5d62c628b5cdd15ac8dd660b4899e7db6b111a09f6cf9542b32",
+    "groups\\electrical-limits.json": "ebe87177cb0924133035ef4e09009a2986d7933743df172aee8b9d2adcaddc1b",
+    "groups\\emc-injection.json": "fc6e34b29038f052ff4cfb14e855d79fb6ba379990bfb0272554b528dac701d6",
+    "groups\\gpio-adc.json": "8514feed93b49c6c11187e594f39592f562563ed68cd855dcf360c6b9e528731",
+    "groups\\package-pins.json": "fd67355c7fa58fe0dbb5dd8b26402ac83d32df59b86da92f03451752480be9f0",
+    "groups\\package-thermal.json": "fc2f200cf8f24a969d1b7733d7bfc049f3772c10e505a5d49330688d090ff3d8",
+    "groups\\power-lowpower.json": "2142c389cac019469cb9f5fc717d842748fcd80af28e282f9066438b3916b1ed",
+    "groups\\timer-dma-interrupt.json": "2996ffa488e33f5d4715b02feac203e62d01657d53d6411b281acb61a762ba7e"
+  },
+  "knowledge_json_unchanged": true,
+  "limits": "Schema/index/readback of real generated package. Not source correctness/full reading certification; cross-variant exclusions only covered if package declares such entries."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1-test",
+  "device_id": "ams1117",
+  "group_id": "adjustable-output-load-regulation",
+  "title": "可调输出与负载调节",
+  "summary": "记录可调输出电阻网络、图示关系，以及三端器件的负载感测限制和布线建议。",
+  "applies_to": ["AMS1117CD", "AMS1117CD-1.5", "AMS1117CD-1.8", "AMS1117CD-2.5", "AMS1117CD-2.85", "AMS1117CD-3.3", "AMS1117CD-5.0", "AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0", "AMS1117CS", "AMS1117CS-1.5", "AMS1117CS-1.8", "AMS1117CS-2.5", "AMS1117CS-2.85", "AMS1117CS-3.3", "AMS1117CS-5.0"],
+  "related_groups": ["electrical-characteristics", "package-pinout"],
+  "gaps": [
+    "应用提示未按 CD/SOT-223/CS 封装分别说明可调输出连接是否有差异；本组仅保留系列级可调电路描述。",
+    "第 3 页 Note 3 将 Load Regulation 测点写为距封装约 1/8 英寸的输出引脚；第 4 页文字称在封装底部测量。两处测点表述不完全一致，原文图文无法据此消除差异。",
+    "第 4 页可调电路文字称分压网络电流通常为 10 mA 最小负载电流；第 3 页 Minimum Load Current 表另列 Typ 5 mA、Max 10 mA，Note 5 保证输出电流大于 10 mA 时稳压。资料未说明两处措辞的关系。",
+    "Figure 2 标注 IADJ=50 μA，而电气表的 Adjust Pin Current Typ 为 55 μA；图示未解释该差异，50 μA 仅按示例记录。"
+  ],
+  "facts": [
+    {
+      "id": "adjustable-reference-and-divider",
+      "statement": "AMS1117 系列在 Output 与 Adjust 端之间建立 1.25 V 参考电压。两端之间接入电阻后，电流流过 R1 并经 R2，设定总输出电压；正文称该电流通常为规定的 10 mA 最小负载电流。正文还称 IADJ 很小且稳定，通常可忽略其造成的小误差。",
+      "conditions": "系列级可调输出说明；不按订购封装后缀区分。",
+      "applies_to": ["Adjustable-output circuit described in the APPLICATION HINTS; specific order-number suffix mapping is not stated there"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"APPLICATION HINTS, Output Voltage","block_ids":["p4b12"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "adjustable-output-equation",
+      "statement": "Figure 2 给出的可调稳压器关系为 VOUT = VREF × (1 + R2/R1) + IADJ × R2；图中还标注 IADJ = 50 μA。该图示电流标注作为图中示例保留，不提升为表格保证值。",
+      "conditions": "Figure 2, Basic Adjustable Regulator。",
+      "applies_to": ["Adjustable-output circuit shown in Figure 2; specific order-number suffix mapping is not stated"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"Figure 2, Basic Adjustable Regulator, equation and IADJ annotation","block_ids":["p4b13"]}],
+      "classification": "typical_application",
+      "strength": "example"
+    },
+    {
+      "id": "three-terminal-load-sensing-limit",
+      "statement": "AMS1117 是三端器件，无法提供真正的远端负载感测；连接稳压器与负载的导线电阻会限制负载调节。正文称资料中的 Load Regulation 在封装底部测量，并称将输出分压器底端接回负载负端构成真正的负侧 Kelvin 连接。",
+      "conditions": "Load Regulation application hint；测点描述与第 3 页 Note 3 的措辞差异列于本组 gaps。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"APPLICATION HINTS, Load Regulation","block_ids":["p4b15"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "divider-sense-point-and-parasitic-resistance",
+      "statement": "为获得较好的负载调节，原文建议将分压器 R1 上端直接接到器件外壳，而不是接到负载。若 R1 接到负载，图文给出的等效电阻为 Rp × (R2 + R1) / R1，其中 Rp 定义为寄生线路电阻。",
+      "conditions": "Load Regulation application hint；该公式是原文的寄生线路电阻表达式。",
+      "applies_to": ["Adjustable-output divider connection discussed in the APPLICATION HINTS; specific order-number suffix mapping is not stated"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"APPLICATION HINTS, Load Regulation text and equation","block_ids":["p4b16","p4b17"]}],
+      "classification": "typical_application",
+      "strength": "recommended"
+    },
+    {
+      "id": "best-load-regulation-figure",
+      "statement": "Figure 3 标注 R1 接到器件外壳、R2 接到负载；在该连接方式下，Rp 不乘以分压比。",
+      "conditions": "Figure 3, Connections for Best Load Regulation；Rp 表示寄生线路电阻。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[5],"locator":"Figure 3 diagram and note above it","block_ids":["p5b2"]}],
+      "classification": "typical_application",
+      "strength": "recommended"
+    },
+    {
+      "id": "fixed-output-kelvin-sensing",
+      "statement": "对于固定电压器件，R1 上端在内部以 Kelvin 方式连接；Ground 引脚可用于负侧感测。",
+      "conditions": "APPLICATION HINTS text under Figure 3。",
+      "applies_to": ["Fixed-output devices referenced in the APPLICATION HINTS; exact order numbers are not listed in that paragraph"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[5],"locator":"APPLICATION HINTS paragraph following Figure 3","block_ids":["p5b3"]}],
+      "classification": "descriptive"
+    }
+  ]
+}

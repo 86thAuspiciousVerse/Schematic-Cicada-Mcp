@@ -1,0 +1,178 @@
+{
+  "schema_version": "0.1-test",
+  "device_id": "ams1117",
+  "group_id": "electrical-characteristics",
+  "title": "电气特性",
+  "summary": "记录第 2–3 页电气特性表的型号、数值、条件和跨温度粗体值规则。",
+  "applies_to": ["AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+  "related_groups": ["ratings-and-thermal-limits", "capacitor-stability-protection", "adjustable-output-load-regulation", "ripple-rejection-application", "typical-performance-curves"],
+  "gaps": [
+    "电气特性表使用 AMS1117 与 AMS1117-<电压> 名称，没有列出订购表中的 CD 或 CS 后缀型号；本组数值未扩展到 AMS1117CD/AMS1117CS 变体。",
+    "Thermal Regulation 行的单位在原页渲染为 `%W`，斜线是否存在无法可靠辨认；已记录可辨认数值但不标准化单位。",
+    "Temperature Stability、Long Term Stability、RMS Output Noise 等表格行未填写 Device 单元格；资料没有逐项说明这些行的封装/订购型号适用范围。"
+  ],
+  "facts": [
+    {
+      "id": "electrical-table-default-conditions",
+      "statement": "电气特性表的总条件写为 IOUT = 0 mA、TJ = +25 °C，除非另有说明；表注说明粗体数值适用于完整工作温度范围。",
+      "conditions": "各行另列的条件与该总条件一并阅读。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[2,3],"locator":"Electrical Characteristics table headings and boldface note","block_ids":["p2b2","p3b1"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "adjustable-reference-voltage",
+      "statement": "AMS1117 可调型号 Reference Voltage：默认温度下 Min/Typ/Max = 1.232/1.250/1.268 V；粗体全工作温度范围值 = 1.2125/1.250/1.2875 V。",
+      "conditions": "IOUT = 10 mA，1.5 V ≤ (VIN − VOUT) ≤ 12 V；Note 2 applies。",
+      "applies_to": ["AMS1117"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[2],"locator":"Electrical Characteristics, Reference Voltage (Note 2), AMS1117 row","block_ids":["p2b2"]}],
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "fixed-output-voltage-values",
+      "statement": "Output Voltage 表列值如下；每项依次为默认温度 Min/Typ/Max，随后为粗体全工作温度范围 Min/Typ/Max：AMS1117-1.5，VIN=3 V：1.478/1.500/1.522 V；1.455/1.500/1.545 V。AMS1117-1.8，VIN=3.3 V：1.773/1.800/1.827 V；1.746/1.800/1.854 V。AMS1117-2.5，VIN=4 V：2.463/2.500/2.537 V；2.425/2.500/2.575 V。AMS1117-2.85，VIN=4.35 V：2.808/2.850/2.892 V；2.7645/2.850/2.9355 V。AMS1117-3.3，VIN=4.8 V：3.251/3.300/3.349 V；3.201/3.300/3.399 V。AMS1117-5.0，VIN=6.5 V：4.925/5.000/5.075 V；4.850/5.000/5.150 V。",
+      "conditions": "表列默认条件 IOUT = 0 mA、TJ = +25 °C，除非另有说明；粗体值适用于完整工作温度范围。",
+      "applies_to": ["AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[2],"locator":"Electrical Characteristics, Output Voltage rows for AMS1117-1.5 through -5.0","block_ids":["p2b2"]}],
+      "parameter": "Output Voltage",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "line-regulation-values",
+      "statement": "Line Regulation 表列 Typ/Max 值按默认温度、粗体全工作温度范围顺序为：AMS1117 可调型号 0.015/0.2 %、0.035/0.2 %；AMS1117-1.5/-1.8 各 0.3/5 mV、0.6/6 mV；AMS1117-2.5/-2.85 各 0.3/6 mV、0.6/6 mV；AMS1117-3.3/-5.0 各 0.5/10 mV、1.0/10 mV。",
+      "conditions": "所有列出的行均为 1.5 V ≤ (VIN − VOUT) ≤ 12 V；粗体值适用于完整工作温度范围。",
+      "applies_to": ["AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[2],"locator":"Electrical Characteristics, Line Regulation rows","block_ids":["p2b2"]}],
+      "parameter": "Line Regulation",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "load-regulation-values",
+      "statement": "Load Regulation 的 Typ/Max 值按默认温度、粗体全工作温度范围顺序为：AMS1117 可调型号 0.1/0.3 %、0.2/0.4 %；AMS1117-1.5，VIN=3 V：3/10、6/20 mV；-1.8，VIN=3.3 V：3/10、6/20 mV；-2.5，VIN=5 V：3/12、6/20 mV；-2.85，VIN=4.35 V：3/12、6/20 mV；-3.3，VIN=4.75 V：3/15、7/25 mV；-5.0，VIN=6.5 V：5/20、10/35 mV。",
+      "conditions": "固定输出行均为 0 ≤ IOUT ≤ 0.8 A；可调行为 (VIN − VOUT)=1.5 V、10 mA ≤ IOUT ≤ 0.8 A。Notes 2 and 3 apply; 粗体值适用于完整工作温度范围。",
+      "applies_to": ["AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[2,3],"locator":"Electrical Characteristics, Load Regulation (Notes 2, 3) rows","block_ids":["p2b2","p3b1"]}],
+      "parameter": "Load Regulation",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "dropout-voltage-fixed-variants",
+      "statement": "固定输出型号 AMS1117-1.5/-1.8/-2.5/-2.85/-3.3/-5.0 的 Dropout Voltage 为 Typ 1.1 V、Max 1.3 V。",
+      "conditions": "ΔVOUT、ΔVREF = 1%，IOUT = 0.8 A (Note 4)；Note 4 说明仅规定到 0.8 A，超过 0.8 A 时压差会更高；该行数值为粗体，适用于完整工作温度范围。",
+      "applies_to": ["AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Dropout Voltage row and Note 4","block_ids":["p3b1"]}],
+      "quantity": {"typ":1.1,"max":1.3,"unit":"V"},
+      "parameter": "Dropout Voltage (VIN − VOUT)",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "current-limit-fixed-variants",
+      "statement": "固定输出型号 AMS1117-1.5/-1.8/-2.5/-2.85/-3.3/-5.0 的 Current Limit 为 Min 900 mA、Typ 1,100 mA、Max 1,500 mA；表中值为粗体。",
+      "conditions": "(VIN − VOUT) = 1.5 V；粗体值适用于完整工作温度范围。",
+      "applies_to": ["AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Current Limit row","block_ids":["p3b1"]}],
+      "quantity": {"min":900,"typ":1100,"max":1500,"unit":"mA"},
+      "parameter": "Current Limit",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "minimum-load-current-adjustable",
+      "statement": "AMS1117 可调型号 Minimum Load Current 的 Typ/Max 为 5/10 mA。Note 5 定义它为维持稳压所需的最小输出电流，并说明在 1.5 V ≤ (VIN − VOUT) ≤ 12 V 时，IOUT > 10 mA 可保证稳压。",
+      "conditions": "表列压差条件为 (VIN − VOUT) = 1.5 V (Note 5)；数值为粗体，适用于完整工作温度范围。",
+      "applies_to": ["AMS1117"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Minimum Load Current row and Note 5","block_ids":["p3b1"]}],
+      "quantity": {"typ":5,"max":10,"unit":"mA"},
+      "parameter": "Minimum Load Current",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "quiescent-current-fixed-variants",
+      "statement": "固定输出型号 AMS1117-1.5/-1.8/-2.5/-2.85/-3.3/-5.0 的 Quiescent Current 为 Typ 5 mA、Max 11 mA；表中值为粗体。",
+      "conditions": "(VIN − VOUT) = 1.5 V；粗体值适用于完整工作温度范围。",
+      "applies_to": ["AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Quiescent Current row","block_ids":["p3b1"]}],
+      "quantity": {"typ":5,"max":11,"unit":"mA"},
+      "parameter": "Quiescent Current",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "ripple-rejection-values",
+      "statement": "Ripple Rejection 的 Min/Typ 值均为粗体：AMS1117 可调型号为 60/75 dB；AMS1117-1.5/-1.8/-2.5/-2.85 为 60/72 dB；AMS1117-3.3 为 60/72 dB；AMS1117-5.0 为 60/68 dB。",
+      "conditions": "全部行 f=120 Hz、COUT=22 μF tantalum、IOUT=1 A；可调型号另列 (VIN − VOUT)=3 V、CADJ=10 μF；-1.5/-1.8/-2.5/-2.85 行 VIN=4.35 V；-3.3 行 VIN=4.75 V；-5.0 行 VIN=6.5 V。粗体值适用于完整工作温度范围。",
+      "applies_to": ["AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Ripple Rejection rows","block_ids":["p3b1"]}],
+      "parameter": "Ripple Rejection",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "thermal-regulation-unit-unclear",
+      "statement": "Thermal Regulation 行给出的 Typ/Max 数值为 0.008/0.04；单位字样呈现为 `%W`，无法可靠辨认是否含斜线，因此不标准化为量值。",
+      "conditions": "TA=25 °C，30 ms pulse；Device 单元格为空。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Thermal Regulation row","block_ids":["p3b1"]}],
+      "parameter": "Thermal Regulation",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "adjust-pin-current",
+      "statement": "AMS1117 Adjust Pin Current 的 Typ 为 55 μA、Max 为 120 μA；最大值为粗体。",
+      "conditions": "IOUT=10 mA，1.5 V ≤ (VIN − VOUT) ≤ 12 V；粗体值适用于完整工作温度范围。",
+      "applies_to": ["AMS1117"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Adjust Pin Current row","block_ids":["p3b1"]}],
+      "quantity": {"typ":55,"max":120,"unit":"μA"},
+      "parameter": "Adjust Pin Current",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "adjust-pin-current-change",
+      "statement": "AMS1117 Adjust Pin Current Change 的粗体 Typ/Max 为 0.2/5 μA，适用于完整工作温度范围。",
+      "conditions": "IOUT=10 mA，1.5 V ≤ (VIN − VOUT) ≤ 12 V。",
+      "applies_to": ["AMS1117"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Adjust Pin Current Change row","block_ids":["p3b1"]}],
+      "quantity": {"typ":0.2,"max":5,"unit":"μA"},
+      "parameter": "Adjust Pin Current Change",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "temperature-stability",
+      "statement": "Temperature Stability 行列出粗体 Typ=0.5 %；Device 单元格未填写。",
+      "conditions": "该行未列出单独测试条件或具体 Device；粗体值适用于完整工作温度范围。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Temperature Stability row and boldface note","block_ids":["p3b1"]}],
+      "quantity": {"typ":0.5,"unit":"%"},
+      "parameter": "Temperature Stability",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "long-term-stability",
+      "statement": "Long Term Stability 的 Typ/Max 为 0.3/1 %；Device 单元格未填写。",
+      "conditions": "TA=125 °C，1000 hours。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Long Term Stability row","block_ids":["p3b1"]}],
+      "quantity": {"typ":0.3,"max":1,"unit":"%"},
+      "parameter": "Long Term Stability",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "rms-output-noise",
+      "statement": "RMS Output Noise (% of VOUT) 的 Typ 为 0.003 %；Device 单元格未填写。",
+      "conditions": "TA=25 °C，10 Hz ≤ f ≤ 10 kHz。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, RMS Output Noise row","block_ids":["p3b1"]}],
+      "quantity": {"typ":0.003,"unit":"%"},
+      "parameter": "RMS Output Noise (% of VOUT)",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "junction-to-case-thermal-resistance",
+      "statement": "Thermal Resistance Junction-to-Case 的 Max 为 15 °C/W；Conditions 单元格写明 All packages。",
+      "conditions": "Device 单元格未填写；All packages 是来源表格中给出的适用范围。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics, Thermal Resistance Junction-to-Case row","block_ids":["p3b1"]}],
+      "quantity": {"max":15,"unit":"°C/W"},
+      "parameter": "Thermal Resistance Junction-to-Case",
+      "classification": "electrical_characteristic"
+    },
+    {
+      "id": "regulation-measurement-method",
+      "statement": "Line 与 Load Regulation 在结温恒定条件下用低占空比脉冲测试；Load Regulation 在距封装约 1/8 英寸的输出引脚处测量。Note 3 指向 Thermal Regulation 作为输出电压受发热影响的说明。",
+      "conditions": "Electrical Characteristics Note 3。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[3],"locator":"Electrical Characteristics Note 3","block_ids":["p3b1"]}],
+      "classification": "descriptive"
+    }
+  ]
+}

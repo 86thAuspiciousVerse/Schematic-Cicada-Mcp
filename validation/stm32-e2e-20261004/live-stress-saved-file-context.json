@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "schematic context refused; no schematic changes or fallback: editor lock present: use source=live; saved file is not the current editor state"
+    }
+  ],
+  "isError": true
+}

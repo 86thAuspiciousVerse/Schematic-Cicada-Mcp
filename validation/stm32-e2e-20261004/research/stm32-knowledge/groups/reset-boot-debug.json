@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "stm32f103c8t6",
+  "group_id": "reset-boot-debug",
+  "title": "复位、启动选择与SWD接口",
+  "summary": "保留NRST内部上拉和推荐保护电路，确认三种启动来源与SWD共享引脚；启动电平组合仍有缺口。",
+  "related_groups": ["identity-pins", "power"],
+  "gaps": [
+    "BOOT0/BOOT1真值表、采样时序和外部上拉/下拉阻值未确认，不生成默认10 kΩ要求。",
+    "SWD连接器脚序、外部上下拉或串联电阻要求未由本资料确认。",
+    "参考手册的调试配置与AN2606未读。"
+  ],
+  "facts": [
+    {
+      "id": "por-pdr",
+      "statement": "器件内置始终有效的POR/PDR；VDD低于规定阈值时保持复位，不需要额外外部复位电路来实现该电源监控功能。",
+      "conditions": "此描述不取消Figure 31推荐的NRST抗干扰保护。",
+      "classification": "descriptive",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [15], "locator": "2.3.10", "block_ids": ["p15b19"]}]
+    },
+    {
+      "id": "nrst-pullup",
+      "statement": "NRST连接永久内部弱上拉，其等效电阻最小30、典型40、最大50 kΩ。",
+      "conditions": "VIN=VSS；除另有说明外使用Table 9的温度及供电条件。上拉由真实电阻与PMOS串联实现，注2说明PMOS贡献约10%。",
+      "quantity": {"unit": "kΩ", "min": 30, "typ": 40, "max": 50},
+      "classification": "electrical_characteristic",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [66], "locator": "5.3.14；Table 38 RPU及注2", "block_ids": ["p66b2", "p66b3", "p66b4", "p66b8"]}]
+    },
+    {
+      "id": "boot-sources",
+      "statement": "启动引脚在启动时选择用户Flash、System memory或内嵌SRAM三种来源。",
+      "conditions": "本节没有给出本次可引用的BOOT0/BOOT1电平组合；不由该描述推定默认连接。",
+      "classification": "descriptive",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [15], "locator": "2.3.8 Boot modes", "block_ids": ["p15b7", "p15b8", "p15b9", "p15b10"]}]
+    },
+    {
+      "id": "system-bootloader",
+      "statement": "System memory内的bootloader可通过USART1重新编程Flash，更多细节引用AN2606。",
+      "conditions": "AN2606未读，不能据此声明完整下载接线和启动流程已确认。",
+      "classification": "descriptive",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [15], "locator": "2.3.8末段", "block_ids": ["p15b11"]}]
+    },
+    {
+      "id": "swd-shared",
+      "statement": "SWJ-DP支持JTAG或SWD探针；JTMS与SWDIO共用，JTCK与SWCLK共用，通过TMS上的特定序列切换JTAG-DP和SW-DP。",
+      "conditions": "LQFP48对应PA13/34脚、PA14/37脚；精确映射见identity-pins。",
+      "classification": "descriptive",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [
+        {"source_id": "ds5319-rev18", "pages": [20], "locator": "2.3.24", "block_ids": ["p20b16"]},
+        {"source_id": "ds5319-rev18", "pages": [31, 32], "locator": "Table 5 PA13、PA14行", "block_ids": ["p28b0"]}
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "nrst-assert-low",
+      "statement": "外部复位必须使NRST电平低于VIL(NRST)最大值0.8 V，否则器件不会识别该复位。",
+      "conditions": "Figure 31注3；Table 38低电平范围-0.5至0.8 V，电平参数由设计规定、不在生产中测试。负值不是推荐驱动电压。",
+      "strength": "mandatory",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [66, 67], "locator": "Table 38及Figure 31注3", "block_ids": ["p66b4", "p67b0"]}]
+    },
+    {
+      "id": "nrst-network",
+      "statement": "推荐NRST保护电路为NRST到地的0.1 µF电容，并用按键将NRST短接到地；图中的RPU位于芯片内部并上拉至VDD。",
+      "conditions": "Figure 31推荐保护应用；不能把内部RPU抄成必须增加的外部电阻。",
+      "strength": "recommended",
+      "quantity": {"unit": "µF", "value": 0.1},
+      "classification": "typical_application",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [67], "locator": "Figure 31，裁剪图和原PDF页已读", "block_ids": ["p67b0"]}]
+    }
+  ]
+}

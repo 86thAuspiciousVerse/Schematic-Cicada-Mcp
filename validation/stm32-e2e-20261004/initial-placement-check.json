@@ -1,0 +1,3422 @@
+{
+  "date": "2026-10-04",
+  "requirements": {
+    "part": "STM32F103C8T6",
+    "package": "LQFP48",
+    "supply": "5V input to onboard 3.3V",
+    "includes": [
+      "supply and decoupling",
+      "reset button",
+      "boot configuration",
+      "SWD",
+      "external HSE crystal"
+    ],
+    "excludes": [
+      "USB",
+      "LSE",
+      "LED",
+      "GPIO headers"
+    ]
+  },
+  "initial": {
+    "acknowledged_sequence": null,
+    "annotation_diff": {
+      "baseline_known": false,
+      "changed": null,
+      "changed_count": 0,
+      "removed_count": 0
+    },
+    "annotations": {
+      "dormant_count": 0,
+      "index": [],
+      "review_count": 0,
+      "revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "schema_version": 1,
+      "selected_count": 0,
+      "selected_ids": [],
+      "semantics": "matched is dependency match only; conditions and source claims are not runtime-validated",
+      "total": 0,
+      "truncated": false
+    },
+    "baseline_advanced": false,
+    "delivery_id": "9da66c4a-1c82-411b-8384-acc338743bf0",
+    "design_id": "d6ece6d0-e101-429b-94ca-4bb4c8c7f232",
+    "diff": null,
+    "observation_sequence": 3,
+    "selection": {
+      "adjacent_net_ids": [],
+      "consistency": "equal_selection_reads_bracket_equal_source_samples; not atomic; ABA remains possible",
+      "expanded_for_explanation_only": true,
+      "limitations": [
+        "network expansion is explanation context, never authorization to edit all network objects",
+        "wire-only nets, graphical lines, power-symbol objects and ambiguous membership may remain unmapped",
+        "selection contains no design reasons; consult projected annotations when available; unrecorded original intent remains unknown"
+      ],
+      "observed_at_unix_ms": 1791122126491,
+      "raw_object_count": 0,
+      "raw_objects_omitted": true,
+      "schema_version": 2,
+      "schematic_uuid": "16041965-b772-40db-b46a-f719dad0d566",
+      "selected_component_ids": [],
+      "selected_net_ids": [],
+      "selection_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sheet_instance_path": [
+        "16041965-b772-40db-b46a-f719dad0d566"
+      ],
+      "snapshot_id": "37ddd440d198e902b84a27c62760cd0ecab1802e4db53fc35b621f75e0d89e3a",
+      "status": "empty",
+      "unmapped_object_count": 0
+    },
+    "semantics": "state difference, not event history; read does not acknowledge delivery; explicitly acknowledge only after receiving this view",
+    "session_id": "01a0b431-dbe8-7a32-acfa-d2940e11fa2a",
+    "source_transition": null,
+    "status": "initial_baseline",
+    "view": {
+      "complete": true,
+      "components": [],
+      "consistency": "two_equal_complete_observations; not atomic; ABA/interleaving remains possible",
+      "limitations": [],
+      "metadata_revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "nets": [],
+      "not_covered": [
+        "wire/label-only nets and drawing geometry",
+        "all non-winning net aliases",
+        "power-symbol objects as standalone components",
+        "persistent design binding, atomic write guards and event history"
+      ],
+      "path": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-e2e-20261004\\stm32-minimum.kicad_sch",
+      "pins": [],
+      "power_symbols": [],
+      "schema_version": 1,
+      "schematic_uuid": "16041965-b772-40db-b46a-f719dad0d566",
+      "scope": "single_root_sheet_pin_networks",
+      "snapshot_id": "37ddd440d198e902b84a27c62760cd0ecab1802e4db53fc35b621f75e0d89e3a",
+      "source_fingerprint": "cbc2e30f1842379a5310cad1fc5444252dbaa888fab49bf02308bcc76525df59",
+      "source_mode": "live",
+      "topology_revision": "5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2"
+    }
+  },
+  "placement": {
+    "after_view": {
+      "complete": true,
+      "components": [
+        {
+          "footprint": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+          "lib_id": "MCU_ST_STM32F1:STM32F103C8Tx",
+          "reference": "U1",
+          "unit": 1,
+          "uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+          "value": "STM32F103C8Tx"
+        }
+      ],
+      "consistency": "two_equal_complete_observations; not atomic; ABA/interleaving remains possible",
+      "limitations": [],
+      "metadata_revision": "d444250b9d3912898e69960398bffd6dfdc3ed0d3bd2f96cc37e849fff51cb77",
+      "nets": [
+        {
+          "display_name": "unconnected-(U1-PA9-Pad30)",
+          "id": "012db653f59a9bbb2a9d535e58fe8eb7de50964ec1a3404e6c469cabe82ad1a2",
+          "pins": [
+            {
+              "number": "30",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PC13-Pad2)",
+          "id": "02c354e3ef123f8af6c37ab12f3e446ff67572f6d091bc48f4fff679a3241216",
+          "pins": [
+            {
+              "number": "2",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB5-Pad41)",
+          "id": "064a5cd066dfb4779b0c38bed9089cdfa470aed13fd50a66b83735c3ac2def19",
+          "pins": [
+            {
+              "number": "41",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB13-Pad26)",
+          "id": "06d3ac53614edd94bc59567ce16b30ef6c69a48be04dfaec476d234af6c9b805",
+          "pins": [
+            {
+              "number": "26",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB2-Pad20)",
+          "id": "0d8d72d75ea9bcaca91d4e5cd6b5606b4b0485b60e0ba514c59fe711310d9528",
+          "pins": [
+            {
+              "number": "20",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VDD-Pad48)",
+          "id": "0f1b534cb343bff55391a06501af4f6715ba794bdc438eb8271b91b4e80a5079",
+          "pins": [
+            {
+              "number": "48",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB11-Pad22)",
+          "id": "1377be397e3fe4ebe014997949e65aefbb075a70c644b7ce914c4fabd9d9649a",
+          "pins": [
+            {
+              "number": "22",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB10-Pad21)",
+          "id": "1cb645d7f72ed47ef6b8521bf239f0bbdcdf6475b99ece8a731537e7b192c4c9",
+          "pins": [
+            {
+              "number": "21",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB6-Pad42)",
+          "id": "22654e92fe4faf60f58cb801bc2d0522d6018282331332d48610109d88c6b633",
+          "pins": [
+            {
+              "number": "42",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB0-Pad18)",
+          "id": "27f5b475ad30ff0b9b3d9ace99d23eb39cd800338cdf54507bef23a5d0dd47a9",
+          "pins": [
+            {
+              "number": "18",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA6-Pad16)",
+          "id": "308616ec26ae976d9192cc71ebb14b1110ad81a34097520ad27ca6034deac098",
+          "pins": [
+            {
+              "number": "16",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB8-Pad45)",
+          "id": "39511a16521dd5deed6a8c4f7f3603e1c7ee4b6181c6b734d0c8d995efa470dd",
+          "pins": [
+            {
+              "number": "45",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB15-Pad28)",
+          "id": "3a29ff273dc06e0210704bef74206356f25acf831d88f022e25797196de32b26",
+          "pins": [
+            {
+              "number": "28",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA7-Pad17)",
+          "id": "40eeb0d957850dcc22af2ab7b87b7e5510e0844ab9d06f1016e8603002e4c21a",
+          "pins": [
+            {
+              "number": "17",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB14-Pad27)",
+          "id": "4304fb4bd557477b150a83b2d1dab1097f2c761a5110cbc5c372ad15386e827e",
+          "pins": [
+            {
+              "number": "27",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB12-Pad25)",
+          "id": "4626a43ad42a1955f98ba1dd26b3e8c626e7864b63b9897f70825993df2c0410",
+          "pins": [
+            {
+              "number": "25",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VDDA-Pad9)",
+          "id": "478e009db3f19332c519408c5cf3b2251ad80fa7a4ef04be2f8532e30cce2ea9",
+          "pins": [
+            {
+              "number": "9",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PD1-Pad6)",
+          "id": "4a1082fde1f825397f8011df035334ed0c933bdcbbe75a0cbc3aff18239e900f",
+          "pins": [
+            {
+              "number": "6",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA11-Pad32)",
+          "id": "62c18ccb8c4946e1a1c0225462b44bd5dbc2be10741994ec902aaa1a27d12967",
+          "pins": [
+            {
+              "number": "32",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA3-Pad13)",
+          "id": "633257a22ff07b65d5974f6153f8ce49ad41e6deb2bba3a351bce92e72ffa53e",
+          "pins": [
+            {
+              "number": "13",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA15-Pad38)",
+          "id": "654a4b317d4b59bedd810d3511a3434e5269e0911fc0e46f5fefcdfa71058ecb",
+          "pins": [
+            {
+              "number": "38",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB4-Pad40)",
+          "id": "67f84a869546c20d60bdd0d42f77e6b1fd0bee704d7b62a342ba1bdfee6307e0",
+          "pins": [
+            {
+              "number": "40",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VBAT-Pad1)",
+          "id": "74b175963a2d7e20a318a681c5b53a4eaf090003f4ebaff6d8e43d1bf9e838ad",
+          "pins": [
+            {
+              "number": "1",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VDD-Pad24)",
+          "id": "7e9a27ceb2eecb1a64a36b8ce192f36990717b04d687e9fe2d8b8b6a8ae6ab42",
+          "pins": [
+            {
+              "number": "24",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA12-Pad33)",
+          "id": "8d6e65311b1d9a82af859669b2821cfb3d84afbb031d86e6c233c730e294f755",
+          "pins": [
+            {
+              "number": "33",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PC14-Pad3)",
+          "id": "8e743f4a76a8eae07b7635c1ac7d65bd975e08a4bc57dbf1822eae4c5b5e0f6b",
+          "pins": [
+            {
+              "number": "3",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA1-Pad11)",
+          "id": "92c6590406d6459ef29120c53141d5397a49b81d9c4ecbed6d71913bd34d89a4",
+          "pins": [
+            {
+              "number": "11",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-NRST-Pad7)",
+          "id": "936da49e27f07535f08918299a035646d90a75c320e044473417137336974148",
+          "pins": [
+            {
+              "number": "7",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PD0-Pad5)",
+          "id": "995908d62e5ef4217c5050a39f4c31dae2f31fd1b227d8c27972514432764609",
+          "pins": [
+            {
+              "number": "5",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA13-Pad34)",
+          "id": "9a2edbaba4c1476366a776ea3ea25e341449279088d553d75afd703036cdb750",
+          "pins": [
+            {
+              "number": "34",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB1-Pad19)",
+          "id": "9c65bbb2f585b646eda3ae40eefbe5348dd072343ae15cc503cbecff19f37d57",
+          "pins": [
+            {
+              "number": "19",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA4-Pad14)",
+          "id": "a26e64b04f9be178fece8689c1bdcd2386cbc376e65955fffa166534c1f199ed",
+          "pins": [
+            {
+              "number": "14",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PC15-Pad4)",
+          "id": "a61fab4c82fca386a195e44d9daa6816a52e6099280c4711038d53edf1d89fca",
+          "pins": [
+            {
+              "number": "4",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VDD-Pad36)",
+          "id": "b4bb560eb82aebb0552e22a9321d00d6cf0821a64c22bc2f7d3f7d1df954d2f9",
+          "pins": [
+            {
+              "number": "36",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA10-Pad31)",
+          "id": "b5c279d91f5412dcef41d300cd75b8f2bbd84fddde4bfdedfd9a16a45aab724d",
+          "pins": [
+            {
+              "number": "31",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA5-Pad15)",
+          "id": "bcab71e04e30acc563b9a5f9060a1b7c9b1c8b5bb4f2d47aa5934994deb584fa",
+          "pins": [
+            {
+              "number": "15",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA14-Pad37)",
+          "id": "bfbe1b95f7db29ef4093ac8747c12b71423c8e83ea2e0ff1a060fa5e3466c506",
+          "pins": [
+            {
+              "number": "37",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA8-Pad29)",
+          "id": "cd552cd9353f300e4ef4febcef4c453774c010cb39e1c344103ce012a0720350",
+          "pins": [
+            {
+              "number": "29",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VSSA-Pad8)",
+          "id": "cd61e1268f6e609b65733991e360a85b1b9c9e229ed982af256a16faa246bf9f",
+          "pins": [
+            {
+              "number": "8",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB9-Pad46)",
+          "id": "d12dd73194efd682f35fc8e97ea3fd3aace983ebc3a7470a0f3f29479fbe6df0",
+          "pins": [
+            {
+              "number": "46",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "Net-(U1-VSS-Pad23)",
+          "id": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+          "pins": [
+            {
+              "number": "23",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            },
+            {
+              "number": "35",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            },
+            {
+              "number": "47",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB3-Pad39)",
+          "id": "de98eeb1b6b7ed1df86874fbe34011c51a61f55ee9c3558391f853ac20abf258",
+          "pins": [
+            {
+              "number": "39",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB7-Pad43)",
+          "id": "deceb130eee5bb650a771d7445981752356bc520c123481364950534bda2d87b",
+          "pins": [
+            {
+              "number": "43",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-BOOT0-Pad44)",
+          "id": "f6256f770e5ccaf37097702aad278374f6c9e6a488011da44092fcf6d424067f",
+          "pins": [
+            {
+              "number": "44",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA0-Pad10)",
+          "id": "fd01449582fdc473872934340774a6fc7958c73de5ffd40714b5420c0d69ac54",
+          "pins": [
+            {
+              "number": "10",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA2-Pad12)",
+          "id": "feca9cf5a90d4ecc610b1cf115d55e469edd66c05fde5b4a699116a5c6872cc3",
+          "pins": [
+            {
+              "number": "12",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        }
+      ],
+      "not_covered": [
+        "wire/label-only nets and drawing geometry",
+        "all non-winning net aliases",
+        "power-symbol objects as standalone components",
+        "persistent design binding, atomic write guards and event history"
+      ],
+      "path": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-e2e-20261004\\stm32-minimum.kicad_sch",
+      "pins": [
+        {
+          "id": {
+            "number": "1",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "74b175963a2d7e20a318a681c5b53a4eaf090003f4ebaff6d8e43d1bf9e838ad",
+          "source_pin_uuid": "0cafa5ae-2249-49ba-8a18-f21f31cecb37",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "10",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "fd01449582fdc473872934340774a6fc7958c73de5ffd40714b5420c0d69ac54",
+          "source_pin_uuid": "9a7e8104-dc87-4734-9392-38565ad8662e",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "11",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "92c6590406d6459ef29120c53141d5397a49b81d9c4ecbed6d71913bd34d89a4",
+          "source_pin_uuid": "d9442a45-e2a0-463e-b6a2-dca9b3e6182a",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "12",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "feca9cf5a90d4ecc610b1cf115d55e469edd66c05fde5b4a699116a5c6872cc3",
+          "source_pin_uuid": "ed99e1ba-266a-4eba-8bb2-25d686300124",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "13",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "633257a22ff07b65d5974f6153f8ce49ad41e6deb2bba3a351bce92e72ffa53e",
+          "source_pin_uuid": "642d1073-ef7c-44c7-827f-4a608a7c5e47",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "14",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "a26e64b04f9be178fece8689c1bdcd2386cbc376e65955fffa166534c1f199ed",
+          "source_pin_uuid": "4dd56855-dd6e-4bfc-b32c-3f146c348a2d",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "15",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "bcab71e04e30acc563b9a5f9060a1b7c9b1c8b5bb4f2d47aa5934994deb584fa",
+          "source_pin_uuid": "cef43254-9eab-48e5-8a50-333a7825dd0c",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "16",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "308616ec26ae976d9192cc71ebb14b1110ad81a34097520ad27ca6034deac098",
+          "source_pin_uuid": "e991bf36-15d4-4bd5-8709-154c95e9d43b",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "17",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "40eeb0d957850dcc22af2ab7b87b7e5510e0844ab9d06f1016e8603002e4c21a",
+          "source_pin_uuid": "491b448e-23a9-48e0-8ffb-03104d4aff89",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "18",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "27f5b475ad30ff0b9b3d9ace99d23eb39cd800338cdf54507bef23a5d0dd47a9",
+          "source_pin_uuid": "0449ee89-0237-4cb0-949b-9265fc4b1fc3",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "19",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "9c65bbb2f585b646eda3ae40eefbe5348dd072343ae15cc503cbecff19f37d57",
+          "source_pin_uuid": "85851562-c314-4413-8ffb-fb88177208df",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "2",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "02c354e3ef123f8af6c37ab12f3e446ff67572f6d091bc48f4fff679a3241216",
+          "source_pin_uuid": "06b9157c-7cd6-4016-a67d-5a0b0ebf4d81",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "20",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "0d8d72d75ea9bcaca91d4e5cd6b5606b4b0485b60e0ba514c59fe711310d9528",
+          "source_pin_uuid": "dc04ee42-2696-4532-ae19-e7da10347983",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "21",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "1cb645d7f72ed47ef6b8521bf239f0bbdcdf6475b99ece8a731537e7b192c4c9",
+          "source_pin_uuid": "0d5104de-0f9b-4d61-8a64-4ce407335983",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "22",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "1377be397e3fe4ebe014997949e65aefbb075a70c644b7ce914c4fabd9d9649a",
+          "source_pin_uuid": "cf2717a0-0026-4105-89c1-4e8db4167881",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "23",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+          "source_pin_uuid": "e6f0757b-ee27-4fa8-a62e-08c3e904c8d8",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "24",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "7e9a27ceb2eecb1a64a36b8ce192f36990717b04d687e9fe2d8b8b6a8ae6ab42",
+          "source_pin_uuid": "6cdd4b69-e970-484f-a2a3-613253db4fe1",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "25",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "4626a43ad42a1955f98ba1dd26b3e8c626e7864b63b9897f70825993df2c0410",
+          "source_pin_uuid": "058f2e5c-d789-44d9-9983-74cb17cf9e15",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "26",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "06d3ac53614edd94bc59567ce16b30ef6c69a48be04dfaec476d234af6c9b805",
+          "source_pin_uuid": "cfab3557-3f26-4b30-98ba-4c90600cf027",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "27",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "4304fb4bd557477b150a83b2d1dab1097f2c761a5110cbc5c372ad15386e827e",
+          "source_pin_uuid": "7c8bb8e5-9df1-40b5-99f4-e5865e44258d",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "28",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "3a29ff273dc06e0210704bef74206356f25acf831d88f022e25797196de32b26",
+          "source_pin_uuid": "d4bab72d-d76d-401d-8be9-9d5a36406ace",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "29",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "cd552cd9353f300e4ef4febcef4c453774c010cb39e1c344103ce012a0720350",
+          "source_pin_uuid": "336186ea-61f5-497e-a10d-72682e0fc6bb",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "3",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "8e743f4a76a8eae07b7635c1ac7d65bd975e08a4bc57dbf1822eae4c5b5e0f6b",
+          "source_pin_uuid": "c0e05bb4-9289-429a-a199-c28f67addb4d",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "30",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "012db653f59a9bbb2a9d535e58fe8eb7de50964ec1a3404e6c469cabe82ad1a2",
+          "source_pin_uuid": "d78f80d8-1538-4a5f-84b0-771631ca1e38",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "31",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "b5c279d91f5412dcef41d300cd75b8f2bbd84fddde4bfdedfd9a16a45aab724d",
+          "source_pin_uuid": "d37b924b-d5c7-4235-8d79-bcd422c166fb",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "32",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "62c18ccb8c4946e1a1c0225462b44bd5dbc2be10741994ec902aaa1a27d12967",
+          "source_pin_uuid": "49cee9b2-5342-4823-9804-25345cf9fa3d",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "33",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "8d6e65311b1d9a82af859669b2821cfb3d84afbb031d86e6c233c730e294f755",
+          "source_pin_uuid": "bed41c7c-f456-46a3-bb33-caf58501272c",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "34",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "9a2edbaba4c1476366a776ea3ea25e341449279088d553d75afd703036cdb750",
+          "source_pin_uuid": "73c12c99-d0e7-44e1-9a65-640cffe610c0",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "35",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+          "source_pin_uuid": "9c65ee09-df60-41f6-b473-cffbaddca6f0",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "36",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "b4bb560eb82aebb0552e22a9321d00d6cf0821a64c22bc2f7d3f7d1df954d2f9",
+          "source_pin_uuid": "5bda32f4-ae02-462f-b68b-6431c850e0e1",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "37",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "bfbe1b95f7db29ef4093ac8747c12b71423c8e83ea2e0ff1a060fa5e3466c506",
+          "source_pin_uuid": "0040492a-aeb2-4d10-9dd3-5a76d863ed2f",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "38",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "654a4b317d4b59bedd810d3511a3434e5269e0911fc0e46f5fefcdfa71058ecb",
+          "source_pin_uuid": "2a4e1e7b-2f1e-46e1-8290-e1017dda5797",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "39",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "de98eeb1b6b7ed1df86874fbe34011c51a61f55ee9c3558391f853ac20abf258",
+          "source_pin_uuid": "da174066-1362-4da6-ae11-94cda11915c9",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "4",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "a61fab4c82fca386a195e44d9daa6816a52e6099280c4711038d53edf1d89fca",
+          "source_pin_uuid": "88439126-34a5-47ab-ae7b-a126add6c5a6",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "40",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "67f84a869546c20d60bdd0d42f77e6b1fd0bee704d7b62a342ba1bdfee6307e0",
+          "source_pin_uuid": "271a79fb-5c8c-436c-b142-3dcf33b71fc7",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "41",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "064a5cd066dfb4779b0c38bed9089cdfa470aed13fd50a66b83735c3ac2def19",
+          "source_pin_uuid": "1298eb04-67d1-4b9f-a5b5-ffc03b4007ae",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "42",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "22654e92fe4faf60f58cb801bc2d0522d6018282331332d48610109d88c6b633",
+          "source_pin_uuid": "63bb1bed-87e9-4ec8-a66c-b83d85209f67",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "43",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "deceb130eee5bb650a771d7445981752356bc520c123481364950534bda2d87b",
+          "source_pin_uuid": "13538b09-4a65-43b7-aef0-1f4b48d476b3",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "44",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "f6256f770e5ccaf37097702aad278374f6c9e6a488011da44092fcf6d424067f",
+          "source_pin_uuid": "22608014-28a9-4fea-b13f-a44f70db270a",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "45",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "39511a16521dd5deed6a8c4f7f3603e1c7ee4b6181c6b734d0c8d995efa470dd",
+          "source_pin_uuid": "d9531800-5f5f-422f-971d-1dfbbfd5901e",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "46",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "d12dd73194efd682f35fc8e97ea3fd3aace983ebc3a7470a0f3f29479fbe6df0",
+          "source_pin_uuid": "aba3f0e1-23a6-42bd-b7b6-f920423e7a1e",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "47",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+          "source_pin_uuid": "ab9def53-1e95-4c50-8ebb-ad78fb4faacf",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "48",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "0f1b534cb343bff55391a06501af4f6715ba794bdc438eb8271b91b4e80a5079",
+          "source_pin_uuid": "09893e58-04f7-4fe4-afa3-c85f7dc41ec5",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "5",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "995908d62e5ef4217c5050a39f4c31dae2f31fd1b227d8c27972514432764609",
+          "source_pin_uuid": "a97322fa-cbc4-40dd-b1df-5e1e19e53188",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "6",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "4a1082fde1f825397f8011df035334ed0c933bdcbbe75a0cbc3aff18239e900f",
+          "source_pin_uuid": "cfe4786b-845a-469a-9d9b-c41a7d48138b",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "7",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "936da49e27f07535f08918299a035646d90a75c320e044473417137336974148",
+          "source_pin_uuid": "41faa8c0-c73d-4e46-9f91-79166b0f4dcb",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "8",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "cd61e1268f6e609b65733991e360a85b1b9c9e229ed982af256a16faa246bf9f",
+          "source_pin_uuid": "501e2cf4-556a-41a1-8f44-5281f63d1431",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "9",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "478e009db3f19332c519408c5cf3b2251ad80fa7a4ef04be2f8532e30cce2ea9",
+          "source_pin_uuid": "4f7566a5-8161-41e3-858b-54b2638a7ca8",
+          "state": "unconnected"
+        }
+      ],
+      "power_symbols": [],
+      "schema_version": 1,
+      "schematic_uuid": "16041965-b772-40db-b46a-f719dad0d566",
+      "scope": "single_root_sheet_pin_networks",
+      "snapshot_id": "a4e65fb11cf7ccd852e46cf07f35ca6c79559719820126ef207b1885d6bfc98d",
+      "source_fingerprint": "4bcd655501222eda5d5f7c4881c16333ce5138f4557fcbed7dfef0a4bbe3afcd",
+      "source_mode": "live",
+      "topology_revision": "b4a47c6ea79e356b00aa917a56c476975a3b1573645594822a81b0cbc043bc74"
+    },
+    "dispatch_completed": true,
+    "operation_id": "9165e7d1-d325-818e-b80e-70f91f3311be",
+    "reason": "placed symbol connected to existing circuitry; reconcile before further writes",
+    "replayed_receipt": false,
+    "requires_reconciliation": true,
+    "status": "needs_reconciliation",
+    "write_attempted": true
+  },
+  "observation": {
+    "annotations": {
+      "dormant_count": 0,
+      "index": [],
+      "review_count": 0,
+      "revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "schema_version": 1,
+      "selected_count": 0,
+      "selected_ids": [],
+      "semantics": "matched is dependency match only; conditions and source claims are not runtime-validated",
+      "total": 0,
+      "truncated": false
+    },
+    "context_token": "706260f5-0c14-46ac-80c1-414d7b39b707",
+    "design_id": "d6ece6d0-e101-429b-94ca-4bb4c8c7f232",
+    "selection": {
+      "adjacent_net_ids": [],
+      "consistency": "equal_selection_reads_bracket_equal_source_samples; not atomic; ABA remains possible",
+      "expanded_for_explanation_only": true,
+      "limitations": [
+        "network expansion is explanation context, never authorization to edit all network objects",
+        "wire-only nets, graphical lines, power-symbol objects and ambiguous membership may remain unmapped",
+        "selection contains no design reasons; consult projected annotations when available; unrecorded original intent remains unknown"
+      ],
+      "observed_at_unix_ms": 1791122185648,
+      "raw_object_count": 0,
+      "raw_objects_omitted": true,
+      "schema_version": 2,
+      "schematic_uuid": "16041965-b772-40db-b46a-f719dad0d566",
+      "selected_component_ids": [],
+      "selected_net_ids": [],
+      "selection_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sheet_instance_path": [
+        "16041965-b772-40db-b46a-f719dad0d566"
+      ],
+      "snapshot_id": "a4e65fb11cf7ccd852e46cf07f35ca6c79559719820126ef207b1885d6bfc98d",
+      "status": "empty",
+      "unmapped_object_count": 0
+    },
+    "semantics": "observation token is process-local and not a lock; writes recheck live state",
+    "view": {
+      "complete": true,
+      "components": [
+        {
+          "footprint": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+          "lib_id": "MCU_ST_STM32F1:STM32F103C8Tx",
+          "reference": "U1",
+          "unit": 1,
+          "uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+          "value": "STM32F103C8Tx"
+        }
+      ],
+      "consistency": "two_equal_complete_observations; not atomic; ABA/interleaving remains possible",
+      "limitations": [],
+      "metadata_revision": "d444250b9d3912898e69960398bffd6dfdc3ed0d3bd2f96cc37e849fff51cb77",
+      "nets": [
+        {
+          "display_name": "unconnected-(U1-PA9-Pad30)",
+          "id": "012db653f59a9bbb2a9d535e58fe8eb7de50964ec1a3404e6c469cabe82ad1a2",
+          "pins": [
+            {
+              "number": "30",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PC13-Pad2)",
+          "id": "02c354e3ef123f8af6c37ab12f3e446ff67572f6d091bc48f4fff679a3241216",
+          "pins": [
+            {
+              "number": "2",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB5-Pad41)",
+          "id": "064a5cd066dfb4779b0c38bed9089cdfa470aed13fd50a66b83735c3ac2def19",
+          "pins": [
+            {
+              "number": "41",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB13-Pad26)",
+          "id": "06d3ac53614edd94bc59567ce16b30ef6c69a48be04dfaec476d234af6c9b805",
+          "pins": [
+            {
+              "number": "26",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB2-Pad20)",
+          "id": "0d8d72d75ea9bcaca91d4e5cd6b5606b4b0485b60e0ba514c59fe711310d9528",
+          "pins": [
+            {
+              "number": "20",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VDD-Pad48)",
+          "id": "0f1b534cb343bff55391a06501af4f6715ba794bdc438eb8271b91b4e80a5079",
+          "pins": [
+            {
+              "number": "48",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB11-Pad22)",
+          "id": "1377be397e3fe4ebe014997949e65aefbb075a70c644b7ce914c4fabd9d9649a",
+          "pins": [
+            {
+              "number": "22",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB10-Pad21)",
+          "id": "1cb645d7f72ed47ef6b8521bf239f0bbdcdf6475b99ece8a731537e7b192c4c9",
+          "pins": [
+            {
+              "number": "21",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB6-Pad42)",
+          "id": "22654e92fe4faf60f58cb801bc2d0522d6018282331332d48610109d88c6b633",
+          "pins": [
+            {
+              "number": "42",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB0-Pad18)",
+          "id": "27f5b475ad30ff0b9b3d9ace99d23eb39cd800338cdf54507bef23a5d0dd47a9",
+          "pins": [
+            {
+              "number": "18",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA6-Pad16)",
+          "id": "308616ec26ae976d9192cc71ebb14b1110ad81a34097520ad27ca6034deac098",
+          "pins": [
+            {
+              "number": "16",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB8-Pad45)",
+          "id": "39511a16521dd5deed6a8c4f7f3603e1c7ee4b6181c6b734d0c8d995efa470dd",
+          "pins": [
+            {
+              "number": "45",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB15-Pad28)",
+          "id": "3a29ff273dc06e0210704bef74206356f25acf831d88f022e25797196de32b26",
+          "pins": [
+            {
+              "number": "28",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA7-Pad17)",
+          "id": "40eeb0d957850dcc22af2ab7b87b7e5510e0844ab9d06f1016e8603002e4c21a",
+          "pins": [
+            {
+              "number": "17",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB14-Pad27)",
+          "id": "4304fb4bd557477b150a83b2d1dab1097f2c761a5110cbc5c372ad15386e827e",
+          "pins": [
+            {
+              "number": "27",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB12-Pad25)",
+          "id": "4626a43ad42a1955f98ba1dd26b3e8c626e7864b63b9897f70825993df2c0410",
+          "pins": [
+            {
+              "number": "25",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VDDA-Pad9)",
+          "id": "478e009db3f19332c519408c5cf3b2251ad80fa7a4ef04be2f8532e30cce2ea9",
+          "pins": [
+            {
+              "number": "9",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PD1-Pad6)",
+          "id": "4a1082fde1f825397f8011df035334ed0c933bdcbbe75a0cbc3aff18239e900f",
+          "pins": [
+            {
+              "number": "6",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA11-Pad32)",
+          "id": "62c18ccb8c4946e1a1c0225462b44bd5dbc2be10741994ec902aaa1a27d12967",
+          "pins": [
+            {
+              "number": "32",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA3-Pad13)",
+          "id": "633257a22ff07b65d5974f6153f8ce49ad41e6deb2bba3a351bce92e72ffa53e",
+          "pins": [
+            {
+              "number": "13",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA15-Pad38)",
+          "id": "654a4b317d4b59bedd810d3511a3434e5269e0911fc0e46f5fefcdfa71058ecb",
+          "pins": [
+            {
+              "number": "38",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB4-Pad40)",
+          "id": "67f84a869546c20d60bdd0d42f77e6b1fd0bee704d7b62a342ba1bdfee6307e0",
+          "pins": [
+            {
+              "number": "40",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VBAT-Pad1)",
+          "id": "74b175963a2d7e20a318a681c5b53a4eaf090003f4ebaff6d8e43d1bf9e838ad",
+          "pins": [
+            {
+              "number": "1",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VDD-Pad24)",
+          "id": "7e9a27ceb2eecb1a64a36b8ce192f36990717b04d687e9fe2d8b8b6a8ae6ab42",
+          "pins": [
+            {
+              "number": "24",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA12-Pad33)",
+          "id": "8d6e65311b1d9a82af859669b2821cfb3d84afbb031d86e6c233c730e294f755",
+          "pins": [
+            {
+              "number": "33",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PC14-Pad3)",
+          "id": "8e743f4a76a8eae07b7635c1ac7d65bd975e08a4bc57dbf1822eae4c5b5e0f6b",
+          "pins": [
+            {
+              "number": "3",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA1-Pad11)",
+          "id": "92c6590406d6459ef29120c53141d5397a49b81d9c4ecbed6d71913bd34d89a4",
+          "pins": [
+            {
+              "number": "11",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-NRST-Pad7)",
+          "id": "936da49e27f07535f08918299a035646d90a75c320e044473417137336974148",
+          "pins": [
+            {
+              "number": "7",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PD0-Pad5)",
+          "id": "995908d62e5ef4217c5050a39f4c31dae2f31fd1b227d8c27972514432764609",
+          "pins": [
+            {
+              "number": "5",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA13-Pad34)",
+          "id": "9a2edbaba4c1476366a776ea3ea25e341449279088d553d75afd703036cdb750",
+          "pins": [
+            {
+              "number": "34",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB1-Pad19)",
+          "id": "9c65bbb2f585b646eda3ae40eefbe5348dd072343ae15cc503cbecff19f37d57",
+          "pins": [
+            {
+              "number": "19",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA4-Pad14)",
+          "id": "a26e64b04f9be178fece8689c1bdcd2386cbc376e65955fffa166534c1f199ed",
+          "pins": [
+            {
+              "number": "14",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PC15-Pad4)",
+          "id": "a61fab4c82fca386a195e44d9daa6816a52e6099280c4711038d53edf1d89fca",
+          "pins": [
+            {
+              "number": "4",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VDD-Pad36)",
+          "id": "b4bb560eb82aebb0552e22a9321d00d6cf0821a64c22bc2f7d3f7d1df954d2f9",
+          "pins": [
+            {
+              "number": "36",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA10-Pad31)",
+          "id": "b5c279d91f5412dcef41d300cd75b8f2bbd84fddde4bfdedfd9a16a45aab724d",
+          "pins": [
+            {
+              "number": "31",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA5-Pad15)",
+          "id": "bcab71e04e30acc563b9a5f9060a1b7c9b1c8b5bb4f2d47aa5934994deb584fa",
+          "pins": [
+            {
+              "number": "15",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA14-Pad37)",
+          "id": "bfbe1b95f7db29ef4093ac8747c12b71423c8e83ea2e0ff1a060fa5e3466c506",
+          "pins": [
+            {
+              "number": "37",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA8-Pad29)",
+          "id": "cd552cd9353f300e4ef4febcef4c453774c010cb39e1c344103ce012a0720350",
+          "pins": [
+            {
+              "number": "29",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-VSSA-Pad8)",
+          "id": "cd61e1268f6e609b65733991e360a85b1b9c9e229ed982af256a16faa246bf9f",
+          "pins": [
+            {
+              "number": "8",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB9-Pad46)",
+          "id": "d12dd73194efd682f35fc8e97ea3fd3aace983ebc3a7470a0f3f29479fbe6df0",
+          "pins": [
+            {
+              "number": "46",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "Net-(U1-VSS-Pad23)",
+          "id": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+          "pins": [
+            {
+              "number": "23",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            },
+            {
+              "number": "35",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            },
+            {
+              "number": "47",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB3-Pad39)",
+          "id": "de98eeb1b6b7ed1df86874fbe34011c51a61f55ee9c3558391f853ac20abf258",
+          "pins": [
+            {
+              "number": "39",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PB7-Pad43)",
+          "id": "deceb130eee5bb650a771d7445981752356bc520c123481364950534bda2d87b",
+          "pins": [
+            {
+              "number": "43",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-BOOT0-Pad44)",
+          "id": "f6256f770e5ccaf37097702aad278374f6c9e6a488011da44092fcf6d424067f",
+          "pins": [
+            {
+              "number": "44",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA0-Pad10)",
+          "id": "fd01449582fdc473872934340774a6fc7958c73de5ffd40714b5420c0d69ac54",
+          "pins": [
+            {
+              "number": "10",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(U1-PA2-Pad12)",
+          "id": "feca9cf5a90d4ecc610b1cf115d55e469edd66c05fde5b4a699116a5c6872cc3",
+          "pins": [
+            {
+              "number": "12",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        }
+      ],
+      "not_covered": [
+        "wire/label-only nets and drawing geometry",
+        "all non-winning net aliases",
+        "power-symbol objects as standalone components",
+        "persistent design binding, atomic write guards and event history"
+      ],
+      "path": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-e2e-20261004\\stm32-minimum.kicad_sch",
+      "pins": [
+        {
+          "id": {
+            "number": "1",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "74b175963a2d7e20a318a681c5b53a4eaf090003f4ebaff6d8e43d1bf9e838ad",
+          "source_pin_uuid": "0cafa5ae-2249-49ba-8a18-f21f31cecb37",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "10",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "fd01449582fdc473872934340774a6fc7958c73de5ffd40714b5420c0d69ac54",
+          "source_pin_uuid": "9a7e8104-dc87-4734-9392-38565ad8662e",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "11",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "92c6590406d6459ef29120c53141d5397a49b81d9c4ecbed6d71913bd34d89a4",
+          "source_pin_uuid": "d9442a45-e2a0-463e-b6a2-dca9b3e6182a",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "12",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "feca9cf5a90d4ecc610b1cf115d55e469edd66c05fde5b4a699116a5c6872cc3",
+          "source_pin_uuid": "ed99e1ba-266a-4eba-8bb2-25d686300124",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "13",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "633257a22ff07b65d5974f6153f8ce49ad41e6deb2bba3a351bce92e72ffa53e",
+          "source_pin_uuid": "642d1073-ef7c-44c7-827f-4a608a7c5e47",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "14",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "a26e64b04f9be178fece8689c1bdcd2386cbc376e65955fffa166534c1f199ed",
+          "source_pin_uuid": "4dd56855-dd6e-4bfc-b32c-3f146c348a2d",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "15",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "bcab71e04e30acc563b9a5f9060a1b7c9b1c8b5bb4f2d47aa5934994deb584fa",
+          "source_pin_uuid": "cef43254-9eab-48e5-8a50-333a7825dd0c",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "16",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "308616ec26ae976d9192cc71ebb14b1110ad81a34097520ad27ca6034deac098",
+          "source_pin_uuid": "e991bf36-15d4-4bd5-8709-154c95e9d43b",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "17",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "40eeb0d957850dcc22af2ab7b87b7e5510e0844ab9d06f1016e8603002e4c21a",
+          "source_pin_uuid": "491b448e-23a9-48e0-8ffb-03104d4aff89",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "18",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "27f5b475ad30ff0b9b3d9ace99d23eb39cd800338cdf54507bef23a5d0dd47a9",
+          "source_pin_uuid": "0449ee89-0237-4cb0-949b-9265fc4b1fc3",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "19",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "9c65bbb2f585b646eda3ae40eefbe5348dd072343ae15cc503cbecff19f37d57",
+          "source_pin_uuid": "85851562-c314-4413-8ffb-fb88177208df",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "2",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "02c354e3ef123f8af6c37ab12f3e446ff67572f6d091bc48f4fff679a3241216",
+          "source_pin_uuid": "06b9157c-7cd6-4016-a67d-5a0b0ebf4d81",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "20",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "0d8d72d75ea9bcaca91d4e5cd6b5606b4b0485b60e0ba514c59fe711310d9528",
+          "source_pin_uuid": "dc04ee42-2696-4532-ae19-e7da10347983",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "21",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "1cb645d7f72ed47ef6b8521bf239f0bbdcdf6475b99ece8a731537e7b192c4c9",
+          "source_pin_uuid": "0d5104de-0f9b-4d61-8a64-4ce407335983",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "22",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "1377be397e3fe4ebe014997949e65aefbb075a70c644b7ce914c4fabd9d9649a",
+          "source_pin_uuid": "cf2717a0-0026-4105-89c1-4e8db4167881",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "23",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+          "source_pin_uuid": "e6f0757b-ee27-4fa8-a62e-08c3e904c8d8",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "24",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "7e9a27ceb2eecb1a64a36b8ce192f36990717b04d687e9fe2d8b8b6a8ae6ab42",
+          "source_pin_uuid": "6cdd4b69-e970-484f-a2a3-613253db4fe1",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "25",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "4626a43ad42a1955f98ba1dd26b3e8c626e7864b63b9897f70825993df2c0410",
+          "source_pin_uuid": "058f2e5c-d789-44d9-9983-74cb17cf9e15",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "26",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "06d3ac53614edd94bc59567ce16b30ef6c69a48be04dfaec476d234af6c9b805",
+          "source_pin_uuid": "cfab3557-3f26-4b30-98ba-4c90600cf027",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "27",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "4304fb4bd557477b150a83b2d1dab1097f2c761a5110cbc5c372ad15386e827e",
+          "source_pin_uuid": "7c8bb8e5-9df1-40b5-99f4-e5865e44258d",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "28",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "3a29ff273dc06e0210704bef74206356f25acf831d88f022e25797196de32b26",
+          "source_pin_uuid": "d4bab72d-d76d-401d-8be9-9d5a36406ace",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "29",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "cd552cd9353f300e4ef4febcef4c453774c010cb39e1c344103ce012a0720350",
+          "source_pin_uuid": "336186ea-61f5-497e-a10d-72682e0fc6bb",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "3",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "8e743f4a76a8eae07b7635c1ac7d65bd975e08a4bc57dbf1822eae4c5b5e0f6b",
+          "source_pin_uuid": "c0e05bb4-9289-429a-a199-c28f67addb4d",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "30",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "012db653f59a9bbb2a9d535e58fe8eb7de50964ec1a3404e6c469cabe82ad1a2",
+          "source_pin_uuid": "d78f80d8-1538-4a5f-84b0-771631ca1e38",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "31",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "b5c279d91f5412dcef41d300cd75b8f2bbd84fddde4bfdedfd9a16a45aab724d",
+          "source_pin_uuid": "d37b924b-d5c7-4235-8d79-bcd422c166fb",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "32",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "62c18ccb8c4946e1a1c0225462b44bd5dbc2be10741994ec902aaa1a27d12967",
+          "source_pin_uuid": "49cee9b2-5342-4823-9804-25345cf9fa3d",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "33",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "8d6e65311b1d9a82af859669b2821cfb3d84afbb031d86e6c233c730e294f755",
+          "source_pin_uuid": "bed41c7c-f456-46a3-bb33-caf58501272c",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "34",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "9a2edbaba4c1476366a776ea3ea25e341449279088d553d75afd703036cdb750",
+          "source_pin_uuid": "73c12c99-d0e7-44e1-9a65-640cffe610c0",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "35",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+          "source_pin_uuid": "9c65ee09-df60-41f6-b473-cffbaddca6f0",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "36",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "b4bb560eb82aebb0552e22a9321d00d6cf0821a64c22bc2f7d3f7d1df954d2f9",
+          "source_pin_uuid": "5bda32f4-ae02-462f-b68b-6431c850e0e1",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "37",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "bfbe1b95f7db29ef4093ac8747c12b71423c8e83ea2e0ff1a060fa5e3466c506",
+          "source_pin_uuid": "0040492a-aeb2-4d10-9dd3-5a76d863ed2f",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "38",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "654a4b317d4b59bedd810d3511a3434e5269e0911fc0e46f5fefcdfa71058ecb",
+          "source_pin_uuid": "2a4e1e7b-2f1e-46e1-8290-e1017dda5797",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "39",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "de98eeb1b6b7ed1df86874fbe34011c51a61f55ee9c3558391f853ac20abf258",
+          "source_pin_uuid": "da174066-1362-4da6-ae11-94cda11915c9",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "4",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "a61fab4c82fca386a195e44d9daa6816a52e6099280c4711038d53edf1d89fca",
+          "source_pin_uuid": "88439126-34a5-47ab-ae7b-a126add6c5a6",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "40",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "67f84a869546c20d60bdd0d42f77e6b1fd0bee704d7b62a342ba1bdfee6307e0",
+          "source_pin_uuid": "271a79fb-5c8c-436c-b142-3dcf33b71fc7",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "41",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "064a5cd066dfb4779b0c38bed9089cdfa470aed13fd50a66b83735c3ac2def19",
+          "source_pin_uuid": "1298eb04-67d1-4b9f-a5b5-ffc03b4007ae",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "42",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "22654e92fe4faf60f58cb801bc2d0522d6018282331332d48610109d88c6b633",
+          "source_pin_uuid": "63bb1bed-87e9-4ec8-a66c-b83d85209f67",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "43",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "deceb130eee5bb650a771d7445981752356bc520c123481364950534bda2d87b",
+          "source_pin_uuid": "13538b09-4a65-43b7-aef0-1f4b48d476b3",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "44",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "f6256f770e5ccaf37097702aad278374f6c9e6a488011da44092fcf6d424067f",
+          "source_pin_uuid": "22608014-28a9-4fea-b13f-a44f70db270a",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "45",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "39511a16521dd5deed6a8c4f7f3603e1c7ee4b6181c6b734d0c8d995efa470dd",
+          "source_pin_uuid": "d9531800-5f5f-422f-971d-1dfbbfd5901e",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "46",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "d12dd73194efd682f35fc8e97ea3fd3aace983ebc3a7470a0f3f29479fbe6df0",
+          "source_pin_uuid": "aba3f0e1-23a6-42bd-b7b6-f920423e7a1e",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "47",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+          "source_pin_uuid": "ab9def53-1e95-4c50-8ebb-ad78fb4faacf",
+          "state": "connected"
+        },
+        {
+          "id": {
+            "number": "48",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "0f1b534cb343bff55391a06501af4f6715ba794bdc438eb8271b91b4e80a5079",
+          "source_pin_uuid": "09893e58-04f7-4fe4-afa3-c85f7dc41ec5",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "5",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "995908d62e5ef4217c5050a39f4c31dae2f31fd1b227d8c27972514432764609",
+          "source_pin_uuid": "a97322fa-cbc4-40dd-b1df-5e1e19e53188",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "6",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "4a1082fde1f825397f8011df035334ed0c933bdcbbe75a0cbc3aff18239e900f",
+          "source_pin_uuid": "cfe4786b-845a-469a-9d9b-c41a7d48138b",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "7",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "936da49e27f07535f08918299a035646d90a75c320e044473417137336974148",
+          "source_pin_uuid": "41faa8c0-c73d-4e46-9f91-79166b0f4dcb",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "8",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "cd61e1268f6e609b65733991e360a85b1b9c9e229ed982af256a16faa246bf9f",
+          "source_pin_uuid": "501e2cf4-556a-41a1-8f44-5281f63d1431",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "9",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "net": "478e009db3f19332c519408c5cf3b2251ad80fa7a4ef04be2f8532e30cce2ea9",
+          "source_pin_uuid": "4f7566a5-8161-41e3-858b-54b2638a7ca8",
+          "state": "unconnected"
+        }
+      ],
+      "power_symbols": [],
+      "schema_version": 1,
+      "schematic_uuid": "16041965-b772-40db-b46a-f719dad0d566",
+      "scope": "single_root_sheet_pin_networks",
+      "snapshot_id": "a4e65fb11cf7ccd852e46cf07f35ca6c79559719820126ef207b1885d6bfc98d",
+      "source_fingerprint": "4bcd655501222eda5d5f7c4881c16333ce5138f4557fcbed7dfef0a4bbe3afcd",
+      "source_mode": "live",
+      "topology_revision": "b4a47c6ea79e356b00aa917a56c476975a3b1573645594822a81b0cbc043bc74"
+    },
+    "workspace": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-e2e-20261004",
+    "write_gate": {
+      "blocked_operation_ids": [
+        "9165e7d1-d325-818e-b80e-70f91f3311be"
+      ],
+      "invalid_id_in_sample": false,
+      "semantics": "read-only hint, not write authorization; every write rechecks the receipt gate",
+      "state": "blocked",
+      "truncated": false
+    }
+  },
+  "receipt": {
+    "design_id": "d6ece6d0-e101-429b-94ca-4bb4c8c7f232",
+    "operation_id": "9165e7d1-d325-818e-b80e-70f91f3311be",
+    "receipt": {
+      "blocked": true,
+      "can_accept_current_state": true,
+      "operation_id": "9165e7d1-d325-818e-b80e-70f91f3311be",
+      "receipt_revision": "721aa80d40e14f2f9468247ceb8d3b6bc13a460eba0b06935030471a02d088d4",
+      "reconciliation": null,
+      "recovery_blocker": null,
+      "result": {
+        "after_view": {
+          "complete": true,
+          "components": [
+            {
+              "footprint": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+              "lib_id": "MCU_ST_STM32F1:STM32F103C8Tx",
+              "reference": "U1",
+              "unit": 1,
+              "uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "value": "STM32F103C8Tx"
+            }
+          ],
+          "consistency": "two_equal_complete_observations; not atomic; ABA/interleaving remains possible",
+          "limitations": [],
+          "metadata_revision": "d444250b9d3912898e69960398bffd6dfdc3ed0d3bd2f96cc37e849fff51cb77",
+          "nets": [
+            {
+              "display_name": "unconnected-(U1-PA9-Pad30)",
+              "id": "012db653f59a9bbb2a9d535e58fe8eb7de50964ec1a3404e6c469cabe82ad1a2",
+              "pins": [
+                {
+                  "number": "30",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PC13-Pad2)",
+              "id": "02c354e3ef123f8af6c37ab12f3e446ff67572f6d091bc48f4fff679a3241216",
+              "pins": [
+                {
+                  "number": "2",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB5-Pad41)",
+              "id": "064a5cd066dfb4779b0c38bed9089cdfa470aed13fd50a66b83735c3ac2def19",
+              "pins": [
+                {
+                  "number": "41",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB13-Pad26)",
+              "id": "06d3ac53614edd94bc59567ce16b30ef6c69a48be04dfaec476d234af6c9b805",
+              "pins": [
+                {
+                  "number": "26",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB2-Pad20)",
+              "id": "0d8d72d75ea9bcaca91d4e5cd6b5606b4b0485b60e0ba514c59fe711310d9528",
+              "pins": [
+                {
+                  "number": "20",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-VDD-Pad48)",
+              "id": "0f1b534cb343bff55391a06501af4f6715ba794bdc438eb8271b91b4e80a5079",
+              "pins": [
+                {
+                  "number": "48",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB11-Pad22)",
+              "id": "1377be397e3fe4ebe014997949e65aefbb075a70c644b7ce914c4fabd9d9649a",
+              "pins": [
+                {
+                  "number": "22",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB10-Pad21)",
+              "id": "1cb645d7f72ed47ef6b8521bf239f0bbdcdf6475b99ece8a731537e7b192c4c9",
+              "pins": [
+                {
+                  "number": "21",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB6-Pad42)",
+              "id": "22654e92fe4faf60f58cb801bc2d0522d6018282331332d48610109d88c6b633",
+              "pins": [
+                {
+                  "number": "42",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB0-Pad18)",
+              "id": "27f5b475ad30ff0b9b3d9ace99d23eb39cd800338cdf54507bef23a5d0dd47a9",
+              "pins": [
+                {
+                  "number": "18",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA6-Pad16)",
+              "id": "308616ec26ae976d9192cc71ebb14b1110ad81a34097520ad27ca6034deac098",
+              "pins": [
+                {
+                  "number": "16",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB8-Pad45)",
+              "id": "39511a16521dd5deed6a8c4f7f3603e1c7ee4b6181c6b734d0c8d995efa470dd",
+              "pins": [
+                {
+                  "number": "45",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB15-Pad28)",
+              "id": "3a29ff273dc06e0210704bef74206356f25acf831d88f022e25797196de32b26",
+              "pins": [
+                {
+                  "number": "28",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA7-Pad17)",
+              "id": "40eeb0d957850dcc22af2ab7b87b7e5510e0844ab9d06f1016e8603002e4c21a",
+              "pins": [
+                {
+                  "number": "17",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB14-Pad27)",
+              "id": "4304fb4bd557477b150a83b2d1dab1097f2c761a5110cbc5c372ad15386e827e",
+              "pins": [
+                {
+                  "number": "27",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB12-Pad25)",
+              "id": "4626a43ad42a1955f98ba1dd26b3e8c626e7864b63b9897f70825993df2c0410",
+              "pins": [
+                {
+                  "number": "25",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-VDDA-Pad9)",
+              "id": "478e009db3f19332c519408c5cf3b2251ad80fa7a4ef04be2f8532e30cce2ea9",
+              "pins": [
+                {
+                  "number": "9",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PD1-Pad6)",
+              "id": "4a1082fde1f825397f8011df035334ed0c933bdcbbe75a0cbc3aff18239e900f",
+              "pins": [
+                {
+                  "number": "6",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA11-Pad32)",
+              "id": "62c18ccb8c4946e1a1c0225462b44bd5dbc2be10741994ec902aaa1a27d12967",
+              "pins": [
+                {
+                  "number": "32",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA3-Pad13)",
+              "id": "633257a22ff07b65d5974f6153f8ce49ad41e6deb2bba3a351bce92e72ffa53e",
+              "pins": [
+                {
+                  "number": "13",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA15-Pad38)",
+              "id": "654a4b317d4b59bedd810d3511a3434e5269e0911fc0e46f5fefcdfa71058ecb",
+              "pins": [
+                {
+                  "number": "38",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB4-Pad40)",
+              "id": "67f84a869546c20d60bdd0d42f77e6b1fd0bee704d7b62a342ba1bdfee6307e0",
+              "pins": [
+                {
+                  "number": "40",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-VBAT-Pad1)",
+              "id": "74b175963a2d7e20a318a681c5b53a4eaf090003f4ebaff6d8e43d1bf9e838ad",
+              "pins": [
+                {
+                  "number": "1",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-VDD-Pad24)",
+              "id": "7e9a27ceb2eecb1a64a36b8ce192f36990717b04d687e9fe2d8b8b6a8ae6ab42",
+              "pins": [
+                {
+                  "number": "24",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA12-Pad33)",
+              "id": "8d6e65311b1d9a82af859669b2821cfb3d84afbb031d86e6c233c730e294f755",
+              "pins": [
+                {
+                  "number": "33",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PC14-Pad3)",
+              "id": "8e743f4a76a8eae07b7635c1ac7d65bd975e08a4bc57dbf1822eae4c5b5e0f6b",
+              "pins": [
+                {
+                  "number": "3",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA1-Pad11)",
+              "id": "92c6590406d6459ef29120c53141d5397a49b81d9c4ecbed6d71913bd34d89a4",
+              "pins": [
+                {
+                  "number": "11",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-NRST-Pad7)",
+              "id": "936da49e27f07535f08918299a035646d90a75c320e044473417137336974148",
+              "pins": [
+                {
+                  "number": "7",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PD0-Pad5)",
+              "id": "995908d62e5ef4217c5050a39f4c31dae2f31fd1b227d8c27972514432764609",
+              "pins": [
+                {
+                  "number": "5",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA13-Pad34)",
+              "id": "9a2edbaba4c1476366a776ea3ea25e341449279088d553d75afd703036cdb750",
+              "pins": [
+                {
+                  "number": "34",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB1-Pad19)",
+              "id": "9c65bbb2f585b646eda3ae40eefbe5348dd072343ae15cc503cbecff19f37d57",
+              "pins": [
+                {
+                  "number": "19",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA4-Pad14)",
+              "id": "a26e64b04f9be178fece8689c1bdcd2386cbc376e65955fffa166534c1f199ed",
+              "pins": [
+                {
+                  "number": "14",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PC15-Pad4)",
+              "id": "a61fab4c82fca386a195e44d9daa6816a52e6099280c4711038d53edf1d89fca",
+              "pins": [
+                {
+                  "number": "4",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-VDD-Pad36)",
+              "id": "b4bb560eb82aebb0552e22a9321d00d6cf0821a64c22bc2f7d3f7d1df954d2f9",
+              "pins": [
+                {
+                  "number": "36",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA10-Pad31)",
+              "id": "b5c279d91f5412dcef41d300cd75b8f2bbd84fddde4bfdedfd9a16a45aab724d",
+              "pins": [
+                {
+                  "number": "31",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA5-Pad15)",
+              "id": "bcab71e04e30acc563b9a5f9060a1b7c9b1c8b5bb4f2d47aa5934994deb584fa",
+              "pins": [
+                {
+                  "number": "15",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA14-Pad37)",
+              "id": "bfbe1b95f7db29ef4093ac8747c12b71423c8e83ea2e0ff1a060fa5e3466c506",
+              "pins": [
+                {
+                  "number": "37",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA8-Pad29)",
+              "id": "cd552cd9353f300e4ef4febcef4c453774c010cb39e1c344103ce012a0720350",
+              "pins": [
+                {
+                  "number": "29",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-VSSA-Pad8)",
+              "id": "cd61e1268f6e609b65733991e360a85b1b9c9e229ed982af256a16faa246bf9f",
+              "pins": [
+                {
+                  "number": "8",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB9-Pad46)",
+              "id": "d12dd73194efd682f35fc8e97ea3fd3aace983ebc3a7470a0f3f29479fbe6df0",
+              "pins": [
+                {
+                  "number": "46",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "Net-(U1-VSS-Pad23)",
+              "id": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+              "pins": [
+                {
+                  "number": "23",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                },
+                {
+                  "number": "35",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                },
+                {
+                  "number": "47",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB3-Pad39)",
+              "id": "de98eeb1b6b7ed1df86874fbe34011c51a61f55ee9c3558391f853ac20abf258",
+              "pins": [
+                {
+                  "number": "39",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PB7-Pad43)",
+              "id": "deceb130eee5bb650a771d7445981752356bc520c123481364950534bda2d87b",
+              "pins": [
+                {
+                  "number": "43",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-BOOT0-Pad44)",
+              "id": "f6256f770e5ccaf37097702aad278374f6c9e6a488011da44092fcf6d424067f",
+              "pins": [
+                {
+                  "number": "44",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA0-Pad10)",
+              "id": "fd01449582fdc473872934340774a6fc7958c73de5ffd40714b5420c0d69ac54",
+              "pins": [
+                {
+                  "number": "10",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            },
+            {
+              "display_name": "unconnected-(U1-PA2-Pad12)",
+              "id": "feca9cf5a90d4ecc610b1cf115d55e469edd66c05fde5b4a699116a5c6872cc3",
+              "pins": [
+                {
+                  "number": "12",
+                  "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                  "unit": 1
+                }
+              ],
+              "signal_name": null
+            }
+          ],
+          "not_covered": [
+            "wire/label-only nets and drawing geometry",
+            "all non-winning net aliases",
+            "power-symbol objects as standalone components",
+            "persistent design binding, atomic write guards and event history"
+          ],
+          "path": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\stm32-e2e-20261004\\stm32-minimum.kicad_sch",
+          "pins": [
+            {
+              "id": {
+                "number": "1",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "74b175963a2d7e20a318a681c5b53a4eaf090003f4ebaff6d8e43d1bf9e838ad",
+              "source_pin_uuid": "0cafa5ae-2249-49ba-8a18-f21f31cecb37",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "10",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "fd01449582fdc473872934340774a6fc7958c73de5ffd40714b5420c0d69ac54",
+              "source_pin_uuid": "9a7e8104-dc87-4734-9392-38565ad8662e",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "11",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "92c6590406d6459ef29120c53141d5397a49b81d9c4ecbed6d71913bd34d89a4",
+              "source_pin_uuid": "d9442a45-e2a0-463e-b6a2-dca9b3e6182a",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "12",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "feca9cf5a90d4ecc610b1cf115d55e469edd66c05fde5b4a699116a5c6872cc3",
+              "source_pin_uuid": "ed99e1ba-266a-4eba-8bb2-25d686300124",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "13",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "633257a22ff07b65d5974f6153f8ce49ad41e6deb2bba3a351bce92e72ffa53e",
+              "source_pin_uuid": "642d1073-ef7c-44c7-827f-4a608a7c5e47",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "14",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "a26e64b04f9be178fece8689c1bdcd2386cbc376e65955fffa166534c1f199ed",
+              "source_pin_uuid": "4dd56855-dd6e-4bfc-b32c-3f146c348a2d",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "15",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "bcab71e04e30acc563b9a5f9060a1b7c9b1c8b5bb4f2d47aa5934994deb584fa",
+              "source_pin_uuid": "cef43254-9eab-48e5-8a50-333a7825dd0c",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "16",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "308616ec26ae976d9192cc71ebb14b1110ad81a34097520ad27ca6034deac098",
+              "source_pin_uuid": "e991bf36-15d4-4bd5-8709-154c95e9d43b",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "17",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "40eeb0d957850dcc22af2ab7b87b7e5510e0844ab9d06f1016e8603002e4c21a",
+              "source_pin_uuid": "491b448e-23a9-48e0-8ffb-03104d4aff89",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "18",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "27f5b475ad30ff0b9b3d9ace99d23eb39cd800338cdf54507bef23a5d0dd47a9",
+              "source_pin_uuid": "0449ee89-0237-4cb0-949b-9265fc4b1fc3",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "19",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "9c65bbb2f585b646eda3ae40eefbe5348dd072343ae15cc503cbecff19f37d57",
+              "source_pin_uuid": "85851562-c314-4413-8ffb-fb88177208df",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "2",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "02c354e3ef123f8af6c37ab12f3e446ff67572f6d091bc48f4fff679a3241216",
+              "source_pin_uuid": "06b9157c-7cd6-4016-a67d-5a0b0ebf4d81",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "20",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "0d8d72d75ea9bcaca91d4e5cd6b5606b4b0485b60e0ba514c59fe711310d9528",
+              "source_pin_uuid": "dc04ee42-2696-4532-ae19-e7da10347983",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "21",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "1cb645d7f72ed47ef6b8521bf239f0bbdcdf6475b99ece8a731537e7b192c4c9",
+              "source_pin_uuid": "0d5104de-0f9b-4d61-8a64-4ce407335983",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "22",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "1377be397e3fe4ebe014997949e65aefbb075a70c644b7ce914c4fabd9d9649a",
+              "source_pin_uuid": "cf2717a0-0026-4105-89c1-4e8db4167881",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "23",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+              "source_pin_uuid": "e6f0757b-ee27-4fa8-a62e-08c3e904c8d8",
+              "state": "connected"
+            },
+            {
+              "id": {
+                "number": "24",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "7e9a27ceb2eecb1a64a36b8ce192f36990717b04d687e9fe2d8b8b6a8ae6ab42",
+              "source_pin_uuid": "6cdd4b69-e970-484f-a2a3-613253db4fe1",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "25",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "4626a43ad42a1955f98ba1dd26b3e8c626e7864b63b9897f70825993df2c0410",
+              "source_pin_uuid": "058f2e5c-d789-44d9-9983-74cb17cf9e15",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "26",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "06d3ac53614edd94bc59567ce16b30ef6c69a48be04dfaec476d234af6c9b805",
+              "source_pin_uuid": "cfab3557-3f26-4b30-98ba-4c90600cf027",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "27",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "4304fb4bd557477b150a83b2d1dab1097f2c761a5110cbc5c372ad15386e827e",
+              "source_pin_uuid": "7c8bb8e5-9df1-40b5-99f4-e5865e44258d",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "28",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "3a29ff273dc06e0210704bef74206356f25acf831d88f022e25797196de32b26",
+              "source_pin_uuid": "d4bab72d-d76d-401d-8be9-9d5a36406ace",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "29",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "cd552cd9353f300e4ef4febcef4c453774c010cb39e1c344103ce012a0720350",
+              "source_pin_uuid": "336186ea-61f5-497e-a10d-72682e0fc6bb",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "3",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "8e743f4a76a8eae07b7635c1ac7d65bd975e08a4bc57dbf1822eae4c5b5e0f6b",
+              "source_pin_uuid": "c0e05bb4-9289-429a-a199-c28f67addb4d",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "30",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "012db653f59a9bbb2a9d535e58fe8eb7de50964ec1a3404e6c469cabe82ad1a2",
+              "source_pin_uuid": "d78f80d8-1538-4a5f-84b0-771631ca1e38",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "31",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "b5c279d91f5412dcef41d300cd75b8f2bbd84fddde4bfdedfd9a16a45aab724d",
+              "source_pin_uuid": "d37b924b-d5c7-4235-8d79-bcd422c166fb",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "32",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "62c18ccb8c4946e1a1c0225462b44bd5dbc2be10741994ec902aaa1a27d12967",
+              "source_pin_uuid": "49cee9b2-5342-4823-9804-25345cf9fa3d",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "33",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "8d6e65311b1d9a82af859669b2821cfb3d84afbb031d86e6c233c730e294f755",
+              "source_pin_uuid": "bed41c7c-f456-46a3-bb33-caf58501272c",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "34",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "9a2edbaba4c1476366a776ea3ea25e341449279088d553d75afd703036cdb750",
+              "source_pin_uuid": "73c12c99-d0e7-44e1-9a65-640cffe610c0",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "35",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+              "source_pin_uuid": "9c65ee09-df60-41f6-b473-cffbaddca6f0",
+              "state": "connected"
+            },
+            {
+              "id": {
+                "number": "36",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "b4bb560eb82aebb0552e22a9321d00d6cf0821a64c22bc2f7d3f7d1df954d2f9",
+              "source_pin_uuid": "5bda32f4-ae02-462f-b68b-6431c850e0e1",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "37",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "bfbe1b95f7db29ef4093ac8747c12b71423c8e83ea2e0ff1a060fa5e3466c506",
+              "source_pin_uuid": "0040492a-aeb2-4d10-9dd3-5a76d863ed2f",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "38",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "654a4b317d4b59bedd810d3511a3434e5269e0911fc0e46f5fefcdfa71058ecb",
+              "source_pin_uuid": "2a4e1e7b-2f1e-46e1-8290-e1017dda5797",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "39",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "de98eeb1b6b7ed1df86874fbe34011c51a61f55ee9c3558391f853ac20abf258",
+              "source_pin_uuid": "da174066-1362-4da6-ae11-94cda11915c9",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "4",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "a61fab4c82fca386a195e44d9daa6816a52e6099280c4711038d53edf1d89fca",
+              "source_pin_uuid": "88439126-34a5-47ab-ae7b-a126add6c5a6",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "40",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "67f84a869546c20d60bdd0d42f77e6b1fd0bee704d7b62a342ba1bdfee6307e0",
+              "source_pin_uuid": "271a79fb-5c8c-436c-b142-3dcf33b71fc7",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "41",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "064a5cd066dfb4779b0c38bed9089cdfa470aed13fd50a66b83735c3ac2def19",
+              "source_pin_uuid": "1298eb04-67d1-4b9f-a5b5-ffc03b4007ae",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "42",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "22654e92fe4faf60f58cb801bc2d0522d6018282331332d48610109d88c6b633",
+              "source_pin_uuid": "63bb1bed-87e9-4ec8-a66c-b83d85209f67",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "43",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "deceb130eee5bb650a771d7445981752356bc520c123481364950534bda2d87b",
+              "source_pin_uuid": "13538b09-4a65-43b7-aef0-1f4b48d476b3",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "44",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "f6256f770e5ccaf37097702aad278374f6c9e6a488011da44092fcf6d424067f",
+              "source_pin_uuid": "22608014-28a9-4fea-b13f-a44f70db270a",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "45",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "39511a16521dd5deed6a8c4f7f3603e1c7ee4b6181c6b734d0c8d995efa470dd",
+              "source_pin_uuid": "d9531800-5f5f-422f-971d-1dfbbfd5901e",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "46",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "d12dd73194efd682f35fc8e97ea3fd3aace983ebc3a7470a0f3f29479fbe6df0",
+              "source_pin_uuid": "aba3f0e1-23a6-42bd-b7b6-f920423e7a1e",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "47",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "d3398806903c2bdce2eea65af9e299a9d357163b0bc035542c7ddf395fb02f5c",
+              "source_pin_uuid": "ab9def53-1e95-4c50-8ebb-ad78fb4faacf",
+              "state": "connected"
+            },
+            {
+              "id": {
+                "number": "48",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "0f1b534cb343bff55391a06501af4f6715ba794bdc438eb8271b91b4e80a5079",
+              "source_pin_uuid": "09893e58-04f7-4fe4-afa3-c85f7dc41ec5",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "5",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "995908d62e5ef4217c5050a39f4c31dae2f31fd1b227d8c27972514432764609",
+              "source_pin_uuid": "a97322fa-cbc4-40dd-b1df-5e1e19e53188",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "6",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "4a1082fde1f825397f8011df035334ed0c933bdcbbe75a0cbc3aff18239e900f",
+              "source_pin_uuid": "cfe4786b-845a-469a-9d9b-c41a7d48138b",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "7",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "936da49e27f07535f08918299a035646d90a75c320e044473417137336974148",
+              "source_pin_uuid": "41faa8c0-c73d-4e46-9f91-79166b0f4dcb",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "8",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "cd61e1268f6e609b65733991e360a85b1b9c9e229ed982af256a16faa246bf9f",
+              "source_pin_uuid": "501e2cf4-556a-41a1-8f44-5281f63d1431",
+              "state": "unconnected"
+            },
+            {
+              "id": {
+                "number": "9",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              },
+              "net": "478e009db3f19332c519408c5cf3b2251ad80fa7a4ef04be2f8532e30cce2ea9",
+              "source_pin_uuid": "4f7566a5-8161-41e3-858b-54b2638a7ca8",
+              "state": "unconnected"
+            }
+          ],
+          "power_symbols": [],
+          "schema_version": 1,
+          "schematic_uuid": "16041965-b772-40db-b46a-f719dad0d566",
+          "scope": "single_root_sheet_pin_networks",
+          "snapshot_id": "a4e65fb11cf7ccd852e46cf07f35ca6c79559719820126ef207b1885d6bfc98d",
+          "source_fingerprint": "4bcd655501222eda5d5f7c4881c16333ce5138f4557fcbed7dfef0a4bbe3afcd",
+          "source_mode": "live",
+          "topology_revision": "b4a47c6ea79e356b00aa917a56c476975a3b1573645594822a81b0cbc043bc74"
+        },
+        "dispatch_completed": true,
+        "operation_id": "9165e7d1-d325-818e-b80e-70f91f3311be",
+        "reason": "placed symbol connected to existing circuitry; reconcile before further writes",
+        "replayed_receipt": false,
+        "requires_reconciliation": true,
+        "status": "needs_reconciliation",
+        "write_attempted": true
+      },
+      "semantics": "receipt is execution history, not current schematic truth"
+    },
+    "receipt_is_current_state": false,
+    "schematic_modified": false,
+    "semantics": "historical receipt only; read current editor before any further write"
+  },
+  "diagnosis": {
+    "file": "community/Konnect/crates/konnect-core/src/tools/sch_topology/write.rs",
+    "line": 274,
+    "condition": "every placed pin must be unconnected in singleton net",
+    "actual": "new symbol VSS 23/35/47 are internally coincident and joined; no other components existed",
+    "status": "write gate blocked; user review required; no bypass/retry/code fix"
+  }
+}

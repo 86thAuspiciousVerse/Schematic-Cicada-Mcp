@@ -1,0 +1,24 @@
+{
+  "stage": "library-search-config-discovery-fix",
+  "query": "AMS1117",
+  "old_running_server_count": 0,
+  "root_cause": "Global library table discovery probed only 10.0/9.0/8.0 while this machine has only 10.99. Exact symbol reads also use installed-library candidates and therefore succeeded.",
+  "new_stdio_server_count": 20,
+  "result_limit": 20,
+  "confirmed_result": "Regulator_Linear:AMS1117-3.3",
+  "tests": {
+    "config_discovery_windows": "2 passed",
+    "existing_symbol_name_matcher": "1 passed",
+    "explicit_config_stdio_fixture": "passed",
+    "unset_and_empty_override_installed_library": "passed",
+    "missing_override_hides_known_installed_symbol": "passed",
+    "directory_symlink_unix": "test added; not executed on Windows"
+  },
+  "independent_review": "Initial symlink regression and inadequate no-fallback assertion corrected; final read-only review reports no remaining material issue in scope.",
+  "binary": "tooling/konnect-build-v12/debug/konnect.exe",
+  "binary_sha256": "EE30E10D19FEC1FE6EB10AEEB47A2F9D0B72E20DCA6F74BDE4A370A3F08B0621",
+  "project_config_updated": true,
+  "current_codex_connection_reloaded": false,
+  "schematic_modified": false,
+  "full_suite_run": false
+}

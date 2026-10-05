@@ -1,0 +1,427 @@
+{
+  "passed": false,
+  "errors": [
+    "adjustable-output-load-regulation/facts: entry expands group applicability",
+    "adjustable-output-load-regulation/facts: entry expands group applicability",
+    "adjustable-output-load-regulation/facts: entry expands group applicability",
+    "adjustable-output-load-regulation/facts: entry expands group applicability",
+    "regulator-overview: unknown applicable variant",
+    "ripple-rejection-application: unknown applicable variant",
+    "typical-performance-curves: unknown applicable variant"
+  ],
+  "group_count": 9,
+  "variant_count": 21,
+  "input_sha256": {
+    "device.json": "8a359a4e0c949b68f176b378e5c3c27e016348175d5b50980e8692e3e40d399e",
+    "groups\\adjustable-output-load-regulation.json": "e39f9e50151e9a7588f437c29d91c3f613c1fdcf28d110c81322e1928b39f649",
+    "groups\\capacitor-stability-protection.json": "02d7193ca7e1e5ffe11cc435fd81de2b43c5537028072b27d265c7acdf031352",
+    "groups\\electrical-characteristics.json": "afefe8f249c0142824d472954325de5c4f3962263bc8f65d0863b151f971cef8",
+    "groups\\package-mechanical-dimensions.json": "3067bee8305ba5294be690f02c22a196094e6f4d7b4ef3691a45076de49ec545",
+    "groups\\package-pinout.json": "041ac93957e162aff529a3d9a26e7384c410f8b4e2d77c6084357f0d9d3b24b6",
+    "groups\\ratings-and-thermal-limits.json": "38e8ee7c882254a79fbec9f4402105bbe24c56f7da5d64bc83492b85a3a50e5f",
+    "groups\\regulator-overview.json": "61386b9227cbd1f44c90b35a1b8ccce2e8a2892827e83f1cd892a67e67f668eb",
+    "groups\\ripple-rejection-application.json": "9925207656149badaca96c880a26f527b258dbb02be172f75f0821b9d4c38663",
+    "groups\\typical-performance-curves.json": "12e7b58afc465524e60466cd3b01ce3123099bfa08ea356d82d021359e1e76ab"
+  },
+  "index_preview": {
+    "device_id": "ams1117",
+    "manufacturer": "Advanced Monolithic Systems, Inc.",
+    "family": "AMS1117 series adjustable and fixed voltage regulators",
+    "aliases": [
+      "AMS1117"
+    ],
+    "variants": [
+      {
+        "variant_id": "AMS1117CD",
+        "part_number": "AMS1117CD",
+        "packages": [
+          "TO-252"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CD-1.5",
+        "part_number": "AMS1117CD-1.5",
+        "packages": [
+          "TO-252"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CD-1.8",
+        "part_number": "AMS1117CD-1.8",
+        "packages": [
+          "TO-252"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CD-2.5",
+        "part_number": "AMS1117CD-2.5",
+        "packages": [
+          "TO-252"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CD-2.85",
+        "part_number": "AMS1117CD-2.85",
+        "packages": [
+          "TO-252"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CD-3.3",
+        "part_number": "AMS1117CD-3.3",
+        "packages": [
+          "TO-252"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CD-5.0",
+        "part_number": "AMS1117CD-5.0",
+        "packages": [
+          "TO-252"
+        ]
+      },
+      {
+        "variant_id": "AMS1117",
+        "part_number": "AMS1117",
+        "packages": [
+          "SOT-223"
+        ]
+      },
+      {
+        "variant_id": "AMS1117-1.5",
+        "part_number": "AMS1117-1.5",
+        "packages": [
+          "SOT-223"
+        ]
+      },
+      {
+        "variant_id": "AMS1117-1.8",
+        "part_number": "AMS1117-1.8",
+        "packages": [
+          "SOT-223"
+        ]
+      },
+      {
+        "variant_id": "AMS1117-2.5",
+        "part_number": "AMS1117-2.5",
+        "packages": [
+          "SOT-223"
+        ]
+      },
+      {
+        "variant_id": "AMS1117-2.85",
+        "part_number": "AMS1117-2.85",
+        "packages": [
+          "SOT-223"
+        ]
+      },
+      {
+        "variant_id": "AMS1117-3.3",
+        "part_number": "AMS1117-3.3",
+        "packages": [
+          "SOT-223"
+        ]
+      },
+      {
+        "variant_id": "AMS1117-5.0",
+        "part_number": "AMS1117-5.0",
+        "packages": [
+          "SOT-223"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CS",
+        "part_number": "AMS1117CS",
+        "packages": [
+          "8L SOIC"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CS-1.5",
+        "part_number": "AMS1117CS-1.5",
+        "packages": [
+          "8L SOIC"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CS-1.8",
+        "part_number": "AMS1117CS-1.8",
+        "packages": [
+          "8L SOIC"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CS-2.5",
+        "part_number": "AMS1117CS-2.5",
+        "packages": [
+          "8L SOIC"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CS-2.85",
+        "part_number": "AMS1117CS-2.85",
+        "packages": [
+          "8L SOIC"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CS-3.3",
+        "part_number": "AMS1117CS-3.3",
+        "packages": [
+          "8L SOIC"
+        ]
+      },
+      {
+        "variant_id": "AMS1117CS-5.0",
+        "part_number": "AMS1117CS-5.0",
+        "packages": [
+          "8L SOIC"
+        ]
+      }
+    ],
+    "coverage": {
+      "scope": "The eight-page registered datasheet was reviewed for identity, ordering variants, packages and pins, ratings, electrical characteristics, application guidance, thermal design, typical curves, and package outlines.",
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "gaps": [
+        "The source states that additional fixed output voltages may be available by contacting the factory but does not enumerate them; only the listed 1.5 V, 1.8 V, 2.5 V, 2.85 V, 3.3 V, and 5.0 V options are recorded.",
+        "No revision identifier or date was found in the eight-page registered PDF; source revision is therefore null.",
+        "The electrical-characteristics tables omit the CD/CS package suffixes, so their values are not assigned to those package-coded order variants.",
+        "The PDF has no separate Recommended Operating Conditions table; operating ranges and test conditions appear in the general description, ratings table, and per-parameter electrical-characteristics rows."
+      ]
+    },
+    "groups": [
+      {
+        "group_id": "adjustable-output-load-regulation",
+        "title": "可调输出与负载调节",
+        "summary": "记录可调输出电阻网络、图示关系，以及三端器件的负载感测限制和布线建议。",
+        "applies_to": [
+          "AMS1117CD",
+          "AMS1117CD-1.5",
+          "AMS1117CD-1.8",
+          "AMS1117CD-2.5",
+          "AMS1117CD-2.85",
+          "AMS1117CD-3.3",
+          "AMS1117CD-5.0",
+          "AMS1117",
+          "AMS1117-1.5",
+          "AMS1117-1.8",
+          "AMS1117-2.5",
+          "AMS1117-2.85",
+          "AMS1117-3.3",
+          "AMS1117-5.0",
+          "AMS1117CS",
+          "AMS1117CS-1.5",
+          "AMS1117CS-1.8",
+          "AMS1117CS-2.5",
+          "AMS1117CS-2.85",
+          "AMS1117CS-3.3",
+          "AMS1117CS-5.0"
+        ],
+        "gaps": [
+          "应用提示未按 CD/SOT-223/CS 封装分别说明可调输出连接是否有差异；本组仅保留系列级可调电路描述。",
+          "第 3 页 Note 3 将 Load Regulation 测点写为距封装约 1/8 英寸的输出引脚；第 4 页文字称在封装底部测量。两处测点表述不完全一致，原文图文无法据此消除差异。",
+          "第 4 页可调电路文字称分压网络电流通常为 10 mA 最小负载电流；第 3 页 Minimum Load Current 表另列 Typ 5 mA、Max 10 mA，Note 5 保证输出电流大于 10 mA 时稳压。资料未说明两处措辞的关系。",
+          "Figure 2 标注 IADJ=50 μA，而电气表的 Adjust Pin Current Typ 为 55 μA；图示未解释该差异，50 μA 仅按示例记录。"
+        ],
+        "path": "groups/adjustable-output-load-regulation.json"
+      },
+      {
+        "group_id": "capacitor-stability-protection",
+        "title": "输出电容与保护二极管",
+        "summary": "记录稳定性所需输出电容、调整端旁路影响，以及保护二极管的一般规则和例外。",
+        "applies_to": [
+          "AMS1117CD",
+          "AMS1117CD-1.5",
+          "AMS1117CD-1.8",
+          "AMS1117CD-2.5",
+          "AMS1117CD-2.85",
+          "AMS1117CD-3.3",
+          "AMS1117CD-5.0",
+          "AMS1117",
+          "AMS1117-1.5",
+          "AMS1117-1.8",
+          "AMS1117-2.5",
+          "AMS1117-2.85",
+          "AMS1117-3.3",
+          "AMS1117-5.0",
+          "AMS1117CS",
+          "AMS1117CS-1.5",
+          "AMS1117CS-1.8",
+          "AMS1117CS-2.5",
+          "AMS1117CS-2.85",
+          "AMS1117CS-3.3",
+          "AMS1117CS-5.0"
+        ],
+        "gaps": [
+          "资料未给出不旁路 ADJ 时所说的 smaller output capacitors 的具体最小容量或介质条件。"
+        ],
+        "path": "groups/capacitor-stability-protection.json"
+      },
+      {
+        "group_id": "electrical-characteristics",
+        "title": "电气特性",
+        "summary": "记录第 2–3 页电气特性表的型号、数值、条件和跨温度粗体值规则。",
+        "applies_to": [
+          "AMS1117",
+          "AMS1117-1.5",
+          "AMS1117-1.8",
+          "AMS1117-2.5",
+          "AMS1117-2.85",
+          "AMS1117-3.3",
+          "AMS1117-5.0"
+        ],
+        "gaps": [
+          "电气特性表使用 AMS1117 与 AMS1117-<电压> 名称，没有列出订购表中的 CD 或 CS 后缀型号；本组数值未扩展到 AMS1117CD/AMS1117CS 变体。",
+          "Thermal Regulation 行的单位在原页渲染为 `%W`，斜线是否存在无法可靠辨认；已记录可辨认数值但不标准化单位。",
+          "Temperature Stability、Long Term Stability、RMS Output Noise 等表格行未填写 Device 单元格；资料没有逐项说明这些行的封装/订购型号适用范围。"
+        ],
+        "path": "groups/electrical-characteristics.json"
+      },
+      {
+        "group_id": "package-mechanical-dimensions",
+        "title": "封装外形尺寸",
+        "summary": "从第 7–8 页机械图记录各订购封装的主要外形尺寸和图面注释。",
+        "applies_to": [
+          "AMS1117CD",
+          "AMS1117CD-1.5",
+          "AMS1117CD-1.8",
+          "AMS1117CD-2.5",
+          "AMS1117CD-2.85",
+          "AMS1117CD-3.3",
+          "AMS1117CD-5.0",
+          "AMS1117",
+          "AMS1117-1.5",
+          "AMS1117-1.8",
+          "AMS1117-2.5",
+          "AMS1117-2.85",
+          "AMS1117-3.3",
+          "AMS1117-5.0",
+          "AMS1117CS",
+          "AMS1117CS-1.5",
+          "AMS1117CS-1.8",
+          "AMS1117CS-2.5",
+          "AMS1117CS-2.85",
+          "AMS1117CS-3.3",
+          "AMS1117CS-5.0"
+        ],
+        "gaps": [
+          "资料给出器件机械外形图，没有给出推荐 PCB land pattern；本组不从封装轮廓推导焊盘尺寸。"
+        ],
+        "path": "groups/package-mechanical-dimensions.json"
+      },
+      {
+        "group_id": "package-pinout",
+        "title": "封装与引脚映射",
+        "summary": "按资料中的封装视角记录三引脚版本及 8 引脚 SOIC 的引脚功能。",
+        "applies_to": [
+          "AMS1117CD",
+          "AMS1117CD-1.5",
+          "AMS1117CD-1.8",
+          "AMS1117CD-2.5",
+          "AMS1117CD-2.85",
+          "AMS1117CD-3.3",
+          "AMS1117CD-5.0",
+          "AMS1117",
+          "AMS1117-1.5",
+          "AMS1117-1.8",
+          "AMS1117-2.5",
+          "AMS1117-2.85",
+          "AMS1117-3.3",
+          "AMS1117-5.0",
+          "AMS1117CS",
+          "AMS1117CS-1.5",
+          "AMS1117CS-1.8",
+          "AMS1117CS-2.5",
+          "AMS1117CS-2.85",
+          "AMS1117CS-3.3",
+          "AMS1117CS-5.0"
+        ],
+        "gaps": [
+          "SOT-223 图显示金属散热片，但图中未明确标注该散热片的电气连接，因此没有推定其引脚功能。"
+        ],
+        "path": "groups/package-pinout.json"
+      },
+      {
+        "group_id": "ratings-and-thermal-limits",
+        "title": "额定限制与热条件",
+        "summary": "区分绝对最大额定值、工作结温描述和封装热阻，并保留热设计脚注条件。",
+        "applies_to": [
+          "AMS1117CD",
+          "AMS1117CD-1.5",
+          "AMS1117CD-1.8",
+          "AMS1117CD-2.5",
+          "AMS1117CD-2.85",
+          "AMS1117CD-3.3",
+          "AMS1117CD-5.0",
+          "AMS1117",
+          "AMS1117-1.5",
+          "AMS1117-1.8",
+          "AMS1117-2.5",
+          "AMS1117-2.85",
+          "AMS1117-3.3",
+          "AMS1117-5.0",
+          "AMS1117CS",
+          "AMS1117CS-1.5",
+          "AMS1117CS-1.8",
+          "AMS1117CS-2.5",
+          "AMS1117CS-2.85",
+          "AMS1117CS-3.3",
+          "AMS1117CS-5.0"
+        ],
+        "gaps": [
+          "绝对最大额定值表列有封装热阻，但板级热阻会受铜面积、安装方式和散热层影响；需要结合应用实际热设计。",
+          "第 5 页 Table 1 未重新指明封装；其板级热阻组合未作为任一订购变体的保证值。"
+        ],
+        "path": "groups/ratings-and-thermal-limits.json"
+      },
+      {
+        "group_id": "regulator-overview",
+        "title": "稳压器系列概述",
+        "summary": "记录原文对 AMS1117 可调与固定稳压器系列的整体功能和系列级额定描述。",
+        "applies_to": [
+          "AMS1117 series covered by this datasheet"
+        ],
+        "gaps": [
+          "本组中的输出电流、压差和 FEATURES 调节率是系列级概述；未给出各变体的测试条件。",
+          "原文称片上修调将参考电压调整至 1.5%，但没有解释 1.5% 的准确含义；未将其解释为精度或容差。"
+        ],
+        "path": "groups/regulator-overview.json"
+      },
+      {
+        "group_id": "ripple-rejection-application",
+        "title": "纹波抑制应用条件",
+        "summary": "记录达到资料所列表格纹波抑制表现时的 Adjust 端旁路条件及未旁路时的输出纹波关系。",
+        "applies_to": [
+          "AMS1117 series; specific package suffix applicability is not stated in the application hint"
+        ],
+        "gaps": [
+          "输入纹波频率以外，资料没有给出 Adjust 旁路电容的完整选值曲线或容差设计规则。"
+        ],
+        "path": "groups/ripple-rejection-application.json"
+      },
+      {
+        "group_id": "typical-performance-curves",
+        "title": "典型性能曲线",
+        "summary": "记录第 6 页六张典型曲线的坐标、明示条件和图中覆盖范围；未从曲线估读保证参数。",
+        "applies_to": [
+          "AMS1117 datasheet typical plots; package-coded variant applicability is not fully stated"
+        ],
+        "gaps": [
+          "除 Minimum Operating Current 曲线标注 Adjustable Device 外，其他图未清楚标出订购型号或封装。",
+          "多数曲线未给出离散数据表；本组保留坐标、标注条件和关系，不把从曲线估读的点值当作保证参数。"
+        ],
+        "path": "groups/typical-performance-curves.json"
+      }
+    ]
+  },
+  "limitations": "Structural/source-address checks only, not electrical correctness or evidence entailment."
+}

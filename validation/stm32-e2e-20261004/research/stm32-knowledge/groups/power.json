@@ -1,0 +1,123 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "stm32f103c8t6",
+  "group_id": "power",
+  "title": "主电源、模拟电源、备份域与去耦",
+  "summary": "区分正常工作范围与绝对最大额定值，保留所有电源连接要求、VDDA关系和供电图的去耦端点。",
+  "related_groups": ["identity-pins", "reset-boot-debug"],
+  "gaps": [
+    "无独立备份电源时VBAT规定接法及其去耦值未确认。",
+    "Figure 14标注5×100 nF为系列示意；LQFP48的3×100 nF是结合实际三对数字电源的设计推导，不是原图直接标注。",
+    "ADC完整使用条件需进一步读取Table 46。"
+  ],
+  "facts": [
+    {
+      "id": "vdd-operation",
+      "statement": "VDD正常工作电压为2.0至3.6 V。",
+      "conditions": "Table 9标准工作条件；不是绝对最大额定值。",
+      "parameter": "VDD",
+      "quantity": {"unit": "V", "min": 2.0, "max": 3.6},
+      "classification": "recommended_operation",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [15, 38], "locator": "2.3.9；Table 9 VDD行", "block_ids": ["p15b13", "p38b2"]}]
+    },
+    {
+      "id": "vdda-without-adc",
+      "statement": "不使用ADC时VDDA正常工作电压为2.0至3.6 V。",
+      "conditions": "VDDA与VDD电位关系另见vdda-connection。",
+      "parameter": "VDDA",
+      "quantity": {"unit": "V", "min": 2.0, "max": 3.6},
+      "classification": "recommended_operation",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [38], "locator": "Table 9 ADC not used行", "block_ids": ["p38b2"]}]
+    },
+    {
+      "id": "vdda-with-adc",
+      "statement": "使用ADC时VDDA正常工作电压为2.4至3.6 V。",
+      "conditions": "ADC使用还须满足Table 46，当前未完成其抽取。",
+      "parameter": "VDDA",
+      "quantity": {"unit": "V", "min": 2.4, "max": 3.6},
+      "classification": "recommended_operation",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [15, 38], "locator": "2.3.9；Table 9 ADC used行及注1", "block_ids": ["p15b15", "p38b2"]}]
+    },
+    {
+      "id": "vbat-operation",
+      "statement": "VBAT备份工作电压为1.8至3.6 V。",
+      "conditions": "备份域供电；不能据此推断未使用时的规定接法。",
+      "parameter": "VBAT",
+      "quantity": {"unit": "V", "min": 1.8, "max": 3.6},
+      "classification": "recommended_operation",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [15, 38], "locator": "2.3.9；Table 9 VBAT行", "block_ids": ["p15b16", "p38b2"]}]
+    },
+    {
+      "id": "backup-switch",
+      "statement": "RTC和备份寄存器通过内部开关由存在的VDD供电，或由VBAT引脚供电；VBAT用于VDD不存在时的备份域。",
+      "conditions": "备份域功能描述。",
+      "classification": "descriptive",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [15, 17, 36], "locator": "2.3.9、2.3.14及Figure 14内部开关", "block_ids": ["p15b16", "p17b5", "p36b1"]}]
+    },
+    {
+      "id": "main-supply-absolute",
+      "statement": "主电源VDD-VSS，包括VDDA和VDD，绝对最大范围为-0.3至4.0 V；不能作为正常工作范围。",
+      "conditions": "Table 6绝对最大额定值。",
+      "quantity": {"unit": "V", "min": -0.3, "max": 4.0},
+      "classification": "absolute_maximum",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [37], "locator": "Table 6主电源行", "block_ids": ["p37b2"]}]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "all-power-connected",
+      "statement": "所有VDD、VDDA和VSS、VSSA引脚必须始终连接到允许范围内的外部电源及地。",
+      "conditions": "包括全部三对数字电源及模拟电源；引脚见identity-pins。",
+      "strength": "mandatory",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [37], "locator": "Table 6注1", "block_ids": ["p37b2"]}]
+    },
+    {
+      "id": "vdda-connection",
+      "statement": "VDDA、VSSA必须分别连接VDD、VSS；VDDA为ADC、复位模块、RC振荡器和PLL供电，因此不使用ADC也不能省略模拟供电。",
+      "conditions": "2.3.9连接要求；Table 9要求VDDA与VDD同电位，注2建议同源供电，上电和运行时最多容忍300 mV差值。",
+      "strength": "mandatory",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [15, 38], "locator": "2.3.9；Table 9 VDDA条件及注2", "block_ids": ["p15b15", "p38b2"]}]
+    },
+    {
+      "id": "bulk-vdd3",
+      "statement": "Figure 14中的4.7 µF电容必须连接VDD_3；对LQFP48该端点是48脚，电容另一端接VSS。",
+      "conditions": "Figure 14明确Caution及图中电源到地端点；脚号由Table 5核对。",
+      "strength": "mandatory",
+      "quantity": {"unit": "µF", "value": 4.7},
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [
+        {"source_id": "ds5319-rev18", "pages": [36], "locator": "Figure 14及Caution，图和原页已读", "block_ids": ["p36b1"]},
+        {"source_id": "ds5319-rev18", "pages": [33], "locator": "Table 5 VDD_3行", "block_ids": ["p28b0"]}
+      ]
+    },
+    {
+      "id": "analog-decoupling",
+      "statement": "VDDA与VSSA之间按供电/参考去耦图并联1 µF和10 nF；10 nF应为优质陶瓷电容并尽量靠近芯片。",
+      "conditions": "Figure 14、Figure 40及PCB设计指导；LQFP48使用VDDA/VSSA端点，无独立VREF引脚。",
+      "strength": "mandatory",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [{"source_id": "ds5319-rev18", "pages": [36, 77, 78], "locator": "Figure 14；General PCB design guidelines；Figure 40", "block_ids": ["p36b1", "p77b5", "p78b0"]}]
+    }
+  ],
+  "application_notes": [
+    {
+      "id": "digital-decoupling-derived",
+      "statement": "本次LQFP48设计可在VDD_1/VSS_1、VDD_2/VSS_2、VDD_3/VSS_3各配置100 nF，并在VDD_3配置4.7 µF。三只100 nF是由系列供电示意与本封装三对电源映射推导的设计候选。",
+      "conditions": "Figure 14原图标注5×100 nF+1×4.7 µF及VDD/VSS 1/2/3/4/5；不把原图5只误写成本封装有5对电源。具体布局仍由main决定。",
+      "classification": "typical_application",
+      "applicability": {"scope": "variants", "variant_ids": ["STM32F103C8T6"]},
+      "evidence": [
+        {"source_id": "ds5319-rev18", "pages": [36], "locator": "Figure 14，实际读图", "block_ids": ["p36b1"]},
+        {"source_id": "ds5319-rev18", "pages": [26, 30, 31, 33], "locator": "Figure 8及Table 5三对电源引脚", "block_ids": ["p26b0", "p28b0"]}
+      ]
+    }
+  ]
+}

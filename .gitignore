@@ -1,0 +1,80 @@
+# Local credentials (never commit real tokens).
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/api_token.md
+**/api_token.txt
+**/mineru-token.*
+**/secrets.json
+/local-data/
+# Presigned download URLs / cloud job state are local, not public artifacts.
+**/download.json
+**/full.zip.part
+
+# Python environments and caches.
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Compiled outputs and downloaded development dependencies.
+target/
+node_modules/
+dist/
+/tooling/konnect-build*/
+/tooling/protoc-*/
+/tooling/skill-validation-deps/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Downloaded source documents / MinerU packages; keep test code and reports.
+/MinerU返回包/
+/validation/mineru-precise-*/
+/refer-agent-pipeline/datasheet-example/
+*.zip
+*.7z
+*.tar.gz
+
+# Machine-specific runtime state. Keep hooks, skills and spec sources tracked.
+/.codex/config.toml
+/.codex/konnect.toml
+/.codex/datasheets.json
+/.codex/cicada-sync.json
+/.codex/knowledge.json
+/.specalign/
+.konnect/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+/tmp/
+
+# KiCad local history, locks, backups and user preferences.
+.history/
+*-backups/
+*.lck
+*.kicad_prl
+*.bak
+*.tmp
+_autosave-*
+*.kicad_sch-bak
+*.kicad_pcb-bak
+.konnect-transaction-*.json
+
+# Obsolete upstream experiment; preserve on disk, outside this repository.
+/community/kicad-agentic-mcp/
+
+# OS/editor debris.
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo

@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1-test",
+  "device_id": "ams1117",
+  "group_id": "package-pinout",
+  "title": "封装与引脚映射",
+  "summary": "按资料中的封装视角记录三引脚版本及 8 引脚 SOIC 的引脚功能。",
+  "applies_to": [
+    "AMS1117CD", "AMS1117CD-1.5", "AMS1117CD-1.8", "AMS1117CD-2.5", "AMS1117CD-2.85", "AMS1117CD-3.3", "AMS1117CD-5.0",
+    "AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0",
+    "AMS1117CS", "AMS1117CS-1.5", "AMS1117CS-1.8", "AMS1117CS-2.5", "AMS1117CS-2.85", "AMS1117CS-3.3", "AMS1117CS-5.0"
+  ],
+  "related_groups": ["regulator-overview", "package-mechanical-dimensions"],
+  "gaps": [
+    "SOT-223 图显示金属散热片，但图中未明确标注该散热片的电气连接，因此没有推定其引脚功能。"
+  ],
+  "pin_mappings": [
+    {
+      "package": "SOT-223",
+      "view": "Top view, as labeled in the datasheet",
+      "applies_to": ["AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "pins": [
+        {"number":"1","name":"Ground/Adjust","function":"Ground for fixed version / adjust for adjustable version"},
+        {"number":"2","name":"VOUT","function":"Output voltage"},
+        {"number":"3","name":"VIN","function":"Input voltage"}
+      ],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[1],"locator":"PIN CONNECTIONS: 3 PIN FIXED/ADJUSTABLE VERSION and SOT-223 Top View","block_ids":["p1b26","p1b32"]}]
+    },
+    {
+      "package": "TO-252",
+      "view": "Front view, as labeled in the datasheet",
+      "applies_to": ["AMS1117CD", "AMS1117CD-1.5", "AMS1117CD-1.8", "AMS1117CD-2.5", "AMS1117CD-2.85", "AMS1117CD-3.3", "AMS1117CD-5.0"],
+      "pins": [
+        {"number":"1","name":"Ground/Adjust","function":"Ground for fixed version / adjust for adjustable version"},
+        {"number":"2","name":"VOUT","function":"Output voltage"},
+        {"number":"3","name":"VIN","function":"Input voltage"},
+        {"number":"tab","name":"TAB","function":"Output voltage"}
+      ],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[1],"locator":"PIN CONNECTIONS: 3 PIN FIXED/ADJUSTABLE VERSION and TO-252 FRONT VIEW; tab labeled OUTPUT","block_ids":["p1b26","p1b33"]}]
+    },
+    {
+      "package": "8L SOIC",
+      "view": "Top view, as labeled in the datasheet",
+      "applies_to": ["AMS1117CS", "AMS1117CS-1.5", "AMS1117CS-1.8", "AMS1117CS-2.5", "AMS1117CS-2.85", "AMS1117CS-3.3", "AMS1117CS-5.0"],
+      "pins": [
+        {"number":"1","name":"GND/ADJ","function":"Ground for fixed version / adjust for adjustable version"},
+        {"number":"2","name":"VOUT","function":"Output voltage"},
+        {"number":"3","name":"VOUT","function":"Output voltage"},
+        {"number":"4","name":"VIN","function":"Input voltage"},
+        {"number":"5","name":"N/C","function":"N/C, as marked in the figure"},
+        {"number":"6","name":"VOUT","function":"Output voltage"},
+        {"number":"7","name":"VOUT","function":"Output voltage"},
+        {"number":"8","name":"N/C","function":"N/C, as marked in the figure"}
+      ],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[1],"locator":"8L SOIC Top View pin diagram","block_ids":["p1b24"]}]
+    }
+  ]
+}

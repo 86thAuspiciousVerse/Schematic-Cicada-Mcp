@@ -1,0 +1,152 @@
+{
+  "device_id": "st-stm32f103-ds5319-rev18",
+  "facts": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "逐表脚注优先；典型ADC为样本95%误差范围",
+      "evidence": [
+        {
+          "locator": "§5.1.1–3",
+          "pages": [
+            35
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "test-basis",
+      "statement": "默认电压对VSS；min/max通常在最坏温度/电压/频率并量产测试，表脚注注明表征/设计/仿真例外；typ通常25°C、3.3 V，只作设计指导且不测试。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "absolute_maximum",
+      "conditions": "绝对最大应力，不保证功能；输入电压与注入电流限制同时满足",
+      "evidence": [
+        {
+          "block_ids": [
+            "p37b2"
+          ],
+          "locator": "Table 6",
+          "pages": [
+            37
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "stress-voltage",
+      "statement": "主电源绝对最大-0.3..4.0 V；FT输入VSS-0.3..VDD+4.0 V，其余脚VSS-0.3..4.0 V；各VDD间及各地间最大差50 mV。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "absolute_maximum",
+      "conditions": "不构成工作驱动保证；负注入扰动模拟，FT不存在正注入不能作为过压许可",
+      "evidence": [
+        {
+          "block_ids": [
+            "p37b3"
+          ],
+          "locator": "Table 7 notes 1–5",
+          "pages": [
+            37
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "stress-current",
+      "statement": "总VDD/VDDA输入及总VSS输出绝对最大各150 mA；任一I/O/control灌/拉各25 mA；FT注入-5/+0 mA，其余±5 mA；全片注入绝对值之和最多25 mA。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "absolute_maximum",
+      "conditions": "不同于工作结温限值",
+      "evidence": [
+        {
+          "block_ids": [
+            "p37b4"
+          ],
+          "locator": "Table 8",
+          "pages": [
+            37
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "stress-thermal",
+      "statement": "存储-65..150°C；绝对最大结温150°C。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "recommended_operation",
+      "conditions": "超过VDD+0.3 V必须关闭内部上下拉；FT逐脚标注，模拟用途还需ADC条件",
+      "evidence": [
+        {
+          "block_ids": [
+            "p38b2"
+          ],
+          "locator": "Table 9 note 3",
+          "pages": [
+            38
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "input-operation",
+      "statement": "标准I/O工作输入-0.3..VDD+0.3 V；FT在2<VDD≤3.6 V时至5.5 V，VDD=2 V时至5.2 V；BOOT0为0..5.5 V。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "recommended_operation",
+      "conditions": "低耗散扩展是条件范围，不把6后缀等同7；布局热条件见§6.9",
+      "evidence": [
+        {
+          "block_ids": [
+            "p38b2"
+          ],
+          "locator": "Table 9 notes 4,5",
+          "pages": [
+            38
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "thermal-6",
+      "statement": "C8T6后缀6正常TA=-40..85°C、TJ=-40..105°C；LQFP48在TA=85°C的PD上限363 mW。低耗散TA可到105°C但TJ不得超过105°C。"
+    }
+  ],
+  "gaps": [],
+  "group_id": "electrical-limits",
+  "related_groups": [],
+  "schema_version": "0.2-draft",
+  "summary": "绝对最大与推荐条件分开；温度、电流、注入和量值保证条件。",
+  "title": "额定值、工作条件与测试边界"
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1-test",
+  "device_id": "ams1117",
+  "group_id": "capacitor-stability-protection",
+  "title": "输出电容与保护二极管",
+  "summary": "记录稳定性所需输出电容、调整端旁路影响，以及保护二极管的一般规则和例外。",
+  "applies_to": ["AMS1117CD", "AMS1117CD-1.5", "AMS1117CD-1.8", "AMS1117CD-2.5", "AMS1117CD-2.85", "AMS1117CD-3.3", "AMS1117CD-5.0", "AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0", "AMS1117CS", "AMS1117CS-1.5", "AMS1117CS-1.8", "AMS1117CS-2.5", "AMS1117CS-2.85", "AMS1117CS-3.3", "AMS1117CS-5.0"],
+  "related_groups": ["electrical-characteristics", "ratings-and-thermal-limits"],
+  "gaps": [
+    "资料未给出不旁路 ADJ 时所说的 smaller output capacitors 的具体最小容量或介质条件。"
+  ],
+  "requirements": [
+    {
+      "id": "output-capacitor-required-for-compensation",
+      "statement": "AMS1117 系列电路设计要求使用输出电容，作为器件频率补偿的一部分。",
+      "conditions": "Stability application hint；适用于本系列，原文未按封装或输出电压分别限定。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"APPLICATION HINTS, Stability","block_ids":["p4b4"]}],
+      "classification": "typical_application",
+      "strength": "mandatory"
+    }
+  ],
+  "application_notes": [
+    {
+      "id": "output-capacitor-22uf-stability",
+      "statement": "输出端使用 22 μF 固体钽电容可确保所有工作条件下的稳定性。",
+      "conditions": "Stability application hint；原文将该值表述为可确保稳定性的方案。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"APPLICATION HINTS, Stability","block_ids":["p4b4"]}],
+      "quantity": {"value":22,"unit":"μF"},
+      "classification": "typical_application",
+      "strength": "recommended"
+    },
+    {
+      "id": "adjust-bypass-capacitor-output-capacitance",
+      "statement": "用电容旁路 Adjust 端以改善纹波抑制时，输出电容要求会增加；22 μF 钽电容覆盖所有 Adjust 旁路情形。未旁路 Adjust 端时，原文称较小输出电容也可获得同样好的结果，但未给出更小容量值。",
+      "conditions": "原文未给出不旁路时的小电容数值。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"Stability, paragraph on adjustment-terminal bypassing","block_ids":["p4b5"]}],
+      "classification": "typical_application",
+      "strength": "conditional"
+    },
+    {
+      "id": "larger-output-capacitor-response",
+      "statement": "原文称可使用更大容量的输出电容，以进一步改善稳定性和瞬态响应。",
+      "conditions": "未给出最大容量或定量改善值。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"Stability, paragraph on larger output capacitors","block_ids":["p4b6"]}],
+      "classification": "typical_application",
+      "strength": "recommended"
+    },
+    {
+      "id": "protection-diode-general-guidance",
+      "statement": "通常不需要在 Adjust 与 Output 之间或 Output 与 Input 之间加保护二极管。原文称 Adjust 端内部电阻限制内部电流路径，因此即使 Adjust 端接有电容，短路条件下通常也不需要保护二极管；Input 与 Output 之间的内部二极管可承受微秒级 50–100 A 浪涌，而正常情况下即使使用大输出电容也难以达到该浪涌电流。",
+      "conditions": "Protection Diodes application hint；下一个条目记录高输出电容与输入 crowbar 的例外。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"APPLICATION HINTS, Protection Diodes","block_ids":["p4b8","p4b9"]}],
+      "classification": "typical_application",
+      "strength": "conditional"
+    },
+    {
+      "id": "output-to-input-diode-crowbar-exception",
+      "statement": "如果使用 1000–5000 μF 等大输出电容且 Input 引脚被瞬间短接到地，器件可能损坏；在 AMS1117 输入端使用 crowbar 电路时，原文建议加一只从 Output 接到 Input 的二极管。Figure 1 显示该二极管从输出节点回接输入节点。",
+      "conditions": "仅在原文描述的大输出电容/输入 crowbar 相关情形下提出；Figure 1 另画有 COUT=22 μF、CADJ=10 μF。",
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[4],"locator":"Protection Diodes text and Figure 1 diode orientation","block_ids":["p4b9","p4b10"]}],
+      "classification": "typical_application",
+      "strength": "conditional"
+    }
+  ]
+}

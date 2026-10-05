@@ -1,0 +1,243 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "advanced-monolithic-systems-ams1117-3-3",
+  "group_id": "thermal-design",
+  "title": "SOT-223热条件与原文估算公式",
+  "summary": "连续正常负载结温不应超过125°C；热阻依赖铜面积、板材和安装条件，保留原文功耗及结温估算公式，不预设使用方工作点。",
+  "related_groups": [
+    "identity-pins",
+    "regulation-load"
+  ],
+  "gaps": [
+    "实际最高环境温度、PCB尺寸、铜厚、铜面积、层叠、气流与邻近热源未提供，不能确认最终结温。",
+    "SOT-223 tab电气网络尚未直接确认，不能据热说明把tab焊盘接地。",
+    "原文简化功耗公式未加入静态电流输入功耗；使用方需按适用的电气参数计算，不能把表中静态电流条件扩展到其他工作点。"
+  ],
+  "requirements": [
+    {
+      "id": "continuous-junction-limit",
+      "statement": "连续正常负载下最高结温不应超过125°C；内部热保护不能替代正常工作热设计。",
+      "conditions": "连续正常工作；即使器件有内部功率与热限制也必须满足。",
+      "parameter": "continuous_junction_temperature_limit",
+      "quantity": {
+        "unit": "°C",
+        "max": 125
+      },
+      "classification": "recommended_operation",
+      "strength": "mandatory",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            5
+          ],
+          "locator": "Thermal Considerations, continuous load limit and junction temperature formula",
+          "block_ids": [
+            "p5b5",
+            "p5b14"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "document",
+        "source_id": "ams1117-original",
+        "note": "系列共通连续工作限制。"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "sot223-thermal-resistance-mounting",
+      "statement": "绝对最大额定表附带的SOT-223结到环境热阻列值为90°C/W；脚注说明随安装方式和铜面积可从46°C/W变化到大于90°C/W，因此90°C/W不是任意PCB的保证最大值。",
+      "conditions": "封装焊到铜区，并有背面地平面或内部电源平面等安装条件；值依赖实际安装。",
+      "classification": "descriptive",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            2
+          ],
+          "locator": "ABSOLUTE MAXIMUM RATINGS, SOT-223 thermal resistance and footnote",
+          "block_ids": [
+            "p2b0"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "thermal-board-guidance",
+      "statement": "Thermal Considerations说明结到tab热阻为15°C/W、tab到环境可低至30°C/W，总结到环境可低至45°C/W；这些低值需要PCB铜层扩散热量。Table 1使用1/16英寸FR-4、1oz铜，tab接顶层铜，只可作为粗略热阻估计指导。",
+      "conditions": "SOT-223热设计讨论；需考虑邻近器件热相互作用，实际热阻需实验确认。45°C/W为正文可能达到的值，46°C/W为第2页脚注端值，两者分别保留。",
+      "classification": "descriptive",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            5
+          ],
+          "locator": "Thermal Considerations, board construction and Table 1 footnote",
+          "block_ids": [
+            "p5b6",
+            "p5b7",
+            "p5b8",
+            "p5b9",
+            "p5b10"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "table1-example-80",
+      "statement": "Table 1中顶层铜100mm²、背面铜2500mm²、板面积2500mm²的示例结到环境热阻为80°C/W。",
+      "conditions": "1/16英寸FR-4、1oz铜；tab连接顶层铜；为粗略指导，不是任意布局的保证值。",
+      "parameter": "junction_to_ambient_resistance_example",
+      "quantity": {
+        "unit": "°C/W",
+        "value": 80
+      },
+      "classification": "descriptive",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            5
+          ],
+          "locator": "Table 1, 100/2500/2500 mm² row and board-condition paragraph; page checked",
+          "block_ids": [
+            "p5b7",
+            "p5b9"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "table1-example-65",
+      "statement": "Table 1中顶层铜1000mm²、背面铜0、板面积1000mm²的示例结到环境热阻为65°C/W。",
+      "conditions": "1/16英寸FR-4、1oz铜；tab连接顶层铜；为粗略指导，不是任意布局的保证值。",
+      "parameter": "junction_to_ambient_resistance_example",
+      "quantity": {
+        "unit": "°C/W",
+        "value": 65
+      },
+      "classification": "descriptive",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            5
+          ],
+          "locator": "Table 1, 1000/0/1000 mm² row and board-condition paragraph",
+          "block_ids": [
+            "p5b7",
+            "p5b9"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "regulation-power-test-limit",
+      "statement": "Note 2说明SOT-223的线性和负载调整率保证适用至1.2W功耗，并说明该功耗不能在全部输入输出范围内获得；1.2W不是脱离环境及安装条件的连续散热能力保证。",
+      "conditions": "电气特性Notes 2和3；调整率测试为低占空比脉冲、恒定结温，实际连续工作仍需检查125°C结温限制。",
+      "parameter": "regulation_specification_power_limit",
+      "quantity": {
+        "unit": "W",
+        "max": 1.2
+      },
+      "classification": "electrical_characteristic",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            3
+          ],
+          "locator": "Electrical Characteristics, Notes 2 and 3",
+          "block_ids": [
+            "p3b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "thermal-shutdown",
+      "statement": "应用说明指出温度检测点结温超过165°C时热保护关闭稳压器。",
+      "conditions": "保护行为说明，不是推荐运行结温，也不是完整温度容差或恢复阈值保证。",
+      "parameter": "thermal_shutdown_description",
+      "quantity": {
+        "unit": "°C",
+        "value": 165
+      },
+      "classification": "descriptive",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            4
+          ],
+          "locator": "APPLICATION HINTS, thermal protection paragraph",
+          "block_ids": [
+            "p4b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "document",
+        "source_id": "ams1117-original"
+      }
+    }
+  ],
+  "application_notes": [
+    {
+      "id": "source-thermal-formulas",
+      "statement": "原文热估算公式为PD=(VIN-VOUT)×IOUT，以及TJ=TA(MAX)+PD×θJA。原文该PD公式没有加入静态电流功耗项。",
+      "conditions": "作为原文简化热估算；θJA必须对应实际板级安装条件。",
+      "classification": "typical_application",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            5
+          ],
+          "locator": "Thermal Considerations, power and junction-temperature formulas; original page checked",
+          "block_ids": [
+            "p5b12",
+            "p5b14"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "document",
+        "source_id": "ams1117-original"
+      }
+    }
+  ]
+}

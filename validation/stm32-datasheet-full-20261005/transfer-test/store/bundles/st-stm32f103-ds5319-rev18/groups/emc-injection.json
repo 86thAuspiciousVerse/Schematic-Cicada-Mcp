@@ -1,0 +1,125 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "st-stm32f103-ds5319-rev18",
+  "group_id": "emc-injection",
+  "title": "EMC、ESD与注入敏感性",
+  "summary": "器件级表征边界、异常恢复和特定引脚零注入限制。",
+  "related_groups": [],
+  "gaps": [
+    "Table31 EMI只测LQFP100，不能赋给C8T6 LQFP48。AN1709/AN1015未读；无成品认证承诺。"
+  ],
+  "facts": [
+    {
+      "id": "ems",
+      "statement": "简单双LED程序器件级EMS测试：3.3V/25°C/72MHz，ESD功能扰动等级2B，100pF耦合VDD/VSS的fast burst等级4A。",
+      "conditions": "样本表征、AN1709等级定义未读；不能承诺成品EMC",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            57,
+            58
+          ],
+          "locator": "Table30; §5.3.10"
+        }
+      ]
+    },
+    {
+      "id": "software",
+      "statement": "软件建议处理PC损坏、意外reset和关键控制数据损坏，并按目标EMC做优化和预资格测试。",
+      "conditions": "典型应用软件影响大；AN1015未读",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            58
+          ],
+          "locator": "Designing hardened software; Software recommendations"
+        }
+      ]
+    },
+    {
+      "id": "esd",
+      "statement": "HBM 2000V（class2，JESD22-A114）、CDM500V（classII，ANSI/ESD STM5.3.1），均25°C表征测试保证。",
+      "conditions": "电气敏感性绝对最大试验不是IEC整机端口防护承诺",
+      "classification": "absolute_maximum",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            59
+          ],
+          "locator": "Table32",
+          "block_ids": [
+            "p59b4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "latchup",
+      "statement": "静态latch-up为II level A，105°C，JESD78A条件。",
+      "conditions": "样本器件级试验不扩展C8T6运行温度",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            59
+          ],
+          "locator": "Table33"
+        }
+      ]
+    },
+    {
+      "id": "injection-zero",
+      "statement": "OSC32_IN/OSC32_OUT、PA4、PA5、PC13功能注入敏感性为负0/正0mA；FT为-5/+0mA，其余-5/+5mA。",
+      "conditions": "一般应避免正常工作注入；floating input逐脚异常注入试验失效含ADC TUE>5LSB/邻脚泄漏/复位/频偏；应与绝对最大值同时满足",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            60
+          ],
+          "locator": "Table34; §5.3.12",
+          "block_ids": [
+            "p60b6"
+          ]
+        }
+      ]
+    }
+  ]
+}

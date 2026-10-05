@@ -1,0 +1,153 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "advanced-monolithic-systems-ams1117-3-3",
+  "group_id": "fixed-application-stability",
+  "title": "固定接法与电容稳定性",
+  "summary": "固定型基本接法可由引脚和正文推导；输出电容属于频率补偿，原文给出22µF固体钽作为全工作条件稳定方案。输入电容规格和输出ESR窗口未给出。",
+  "related_groups": ["identity-pins", "regulation-load", "thermal-design"],
+  "gaps": [
+    "本文Figures 1至3均为可调型示意，没有独立固定型典型应用图；固定接法为有来源的综合推导。",
+    "输入电容容量、材料类型、ESR、耐压及是否存在特定条件下的强制要求未确认。",
+    "输出电容ESR最小值和最大值、容差、耐压及温度或偏压下有效容量要求未确认。",
+    "未获得陶瓷、铝电解等类型可直接替代22µF固体钽且保持稳定的依据。",
+    "原文允许未旁路ADJ时使用较小电容，但未给出本固定型的可保证最小容量。"
+  ],
+  "requirements": [
+    {
+      "id": "output-cap-required",
+      "statement": "AMS1117系列需要输出电容作为器件频率补偿的一部分。",
+      "conditions": "原文对AMS1117系列的稳定性说明，覆盖本来源中登记的固定型AMS1117-3.3。",
+      "classification": "recommended_operation",
+      "strength": "mandatory",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [4],
+          "locator": "APPLICATION HINTS, Stability, first paragraph",
+          "block_ids": ["p4b4"]
+        }
+      ],
+      "applicability": {
+        "scope": "document",
+        "source_id": "ams1117-original",
+        "note": "正文明确写AMS1117 series；本包仅登记AMS1117-3.3。"
+      }
+    },
+    {
+      "id": "solid-tantalum-22uf",
+      "statement": "原文明确指出，在输出端加入22µF固体钽电容可确保所有工作条件下的稳定性；这是原文提供的稳定方案，不是已确认的最低容量。",
+      "conditions": "在器件适用工作条件内；原文未同时给出数值ESR窗口、容量容差或具体电容料号。",
+      "parameter": "output_capacitance_source_solution",
+      "quantity": {
+        "unit": "µF",
+        "value": 22
+      },
+      "classification": "recommended_operation",
+      "strength": "recommended",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [4],
+          "locator": "Stability, 22µF solid tantalum statement",
+          "block_ids": ["p4b4"]
+        }
+      ],
+      "applicability": {
+        "scope": "document",
+        "source_id": "ams1117-original",
+        "note": "系列共通稳定性说明；不可据此宣称任意类型22µF电容等效。"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "capacitance-qualification",
+      "statement": "原文说明：旁路ADJ以改善纹波抑制时会提高输出电容要求，22µF钽电容覆盖这些旁路情形；没有ADJ旁路时可使用更小电容，也可用更大输出电容改善稳定性和瞬态响应。",
+      "conditions": "保留原文ADJ条件；本固定型1脚为GND，不能将可调型ADJ旁路电路直接套用。此段没有量化较小电容下限。",
+      "classification": "descriptive",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [4],
+          "locator": "Stability, subsequent paragraphs",
+          "block_ids": ["p4b5", "p4b6"]
+        }
+      ],
+      "applicability": {
+        "scope": "document",
+        "source_id": "ams1117-original",
+        "note": "系列说明，适用时必须同时核对条目内的ADJ条件；不为本固定型补造ADJ引脚。"
+      }
+    }
+  ],
+  "application_notes": [
+    {
+      "id": "fixed-basic-connection-derived",
+      "statement": "综合推导的固定型基本连接：3脚VIN接输入电源，2脚VOUT接负载正端，1脚GND接负载回流参考地；输出电容接在2脚VOUT与GND之间。采用有极性的钽电容时正端接VOUT、负端接GND。固定型不需要照搬Figures 1至3的外接ADJ分压网络。",
+      "conditions": "推导依据为固定型引脚定义、固定型内部Kelvin反馈说明及输出补偿要求；不是原文独立固定型典型应用图。main可把输入设为5V、目标输出设为3.3V，但这些连接不确认tab或输入电容参数。",
+      "classification": "typical_application",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [1],
+          "locator": "PIN CONNECTIONS, fixed three-pin definition and SOT-223 Top View",
+          "block_ids": ["p1b27", "p1b32"]
+        },
+        {
+          "source_id": "ams1117-original",
+          "pages": [4],
+          "locator": "Stability and Figure 1 output capacitor endpoints and positive polarity; image checked",
+          "block_ids": ["p4b4", "p4b10"]
+        },
+        {
+          "source_id": "ams1117-original",
+          "pages": [5],
+          "locator": "Fixed voltage devices, internal Kelvin connection and ground pin sensing",
+          "block_ids": ["p5b3"]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": ["AMS1117-3.3"],
+        "note": "固定型接法的来源综合推导；不冒充原文固定型图。"
+      }
+    },
+    {
+      "id": "input-cap-evidence",
+      "statement": "Figure 2可调型基本电路画出VIN到GND的输入电容，但图中没有容量或类型标注；它仅能证明该图的端点关系，不能确定AMS1117-3.3输入电容规格。",
+      "conditions": "Figure 2明确标为Basic Adjustable Regulator；不将此图自动推广为固定型的输入电容要求。",
+      "classification": "typical_application",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [4],
+          "locator": "Figure 2. Basic Adjustable Regulator, input capacitor; crop and page checked",
+          "block_ids": ["p4b13"]
+        }
+      ],
+      "applicability": {
+        "scope": "unspecified",
+        "note": "图对应可调型；本固定型输入电容容量、类型和强制适用条件尚未确认。"
+      }
+    },
+    {
+      "id": "conditional-protection-diode",
+      "statement": "原文说明通常不需要输入输出间保护二极管；当使用1000µF至5000µF等大输出电容且输入被瞬间短路到地时可能损坏，并在输入使用crowbar电路时推荐输出到输入的保护二极管。Figure 1中二极管阳极接VOUT、阴极接VIN。",
+      "conditions": "仅针对原文的大输出电容、输入瞬时短路或crowbar情形；不是普通22µF输出方案的无条件必需元件。",
+      "classification": "typical_application",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [4],
+          "locator": "Protection Diodes and Figure 1, diode polarity; image checked",
+          "block_ids": ["p4b9", "p4b10"]
+        }
+      ],
+      "applicability": {
+        "scope": "document",
+        "source_id": "ams1117-original",
+        "note": "系列保护说明；保留触发条件。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1-test",
+  "device_id": "ams1117",
+  "group_id": "package-mechanical-dimensions",
+  "title": "封装外形尺寸",
+  "summary": "从第 7–8 页机械图记录各订购封装的主要外形尺寸和图面注释。",
+  "applies_to": ["AMS1117CD", "AMS1117CD-1.5", "AMS1117CD-1.8", "AMS1117CD-2.5", "AMS1117CD-2.85", "AMS1117CD-3.3", "AMS1117CD-5.0", "AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0", "AMS1117CS", "AMS1117CS-1.5", "AMS1117CS-1.8", "AMS1117CS-2.5", "AMS1117CS-2.85", "AMS1117CS-3.3", "AMS1117CS-5.0"],
+  "related_groups": ["package-pinout"],
+  "gaps": [
+    "资料给出器件机械外形图，没有给出推荐 PCB land pattern；本组不从封装轮廓推导焊盘尺寸。"
+  ],
+  "facts": [
+    {
+      "id": "to252-outline-dimensions",
+      "statement": "TO-252 Plastic Package (D) 图中主要外形标注包括：0.255–0.265 in (6.48–6.73 mm)、0.206–0.214 in (5.23–5.44 mm)、0.235–0.245 in (5.969–6.223 mm)、0.380–0.410 in (9.65–10.41 mm)；另标有引脚跨距 0.156–0.204 in (3.96–5.18 mm) 与引脚宽 0.030 in (0.762 mm) typ。侧视图还给出厚度、弯脚和角度尺寸。",
+      "conditions": "尺寸以英寸为主，括号内为毫米，除非另有注明；以上尺寸按图面数字记录，不用于代替封装 land pattern。",
+      "applies_to": ["AMS1117CD", "AMS1117CD-1.5", "AMS1117CD-1.8", "AMS1117CD-2.5", "AMS1117CD-2.85", "AMS1117CD-3.3", "AMS1117CD-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[7],"locator":"PACKAGE DIMENSIONS, TO-252 PLASTIC PACKAGE (D), top and side views","block_ids":["p7b1","p7b2"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "sot223-outline-dimensions",
+      "statement": "3 Lead SOT-223 Plastic Package 图中主要标注包括：外形宽 0.248–0.264 in (6.30–6.71 mm)，顶部焊片宽 0.116–0.124 in (2.95–3.15 mm)，总高 0.264–0.287 in (6.71–7.29 mm)，本体高 0.130–0.146 in (3.30–3.71 mm)，引脚距 0.090 in (2.29 mm) nominal，引脚宽 0.033–0.041 in (0.84–1.04 mm)。图还标有 0.071 in (1.80 mm) max 厚度及其他侧视尺寸。",
+      "conditions": "尺寸以英寸为主，括号内为毫米，除非另有注明；以上为机械图标注。",
+      "applies_to": ["AMS1117", "AMS1117-1.5", "AMS1117-1.8", "AMS1117-2.5", "AMS1117-2.85", "AMS1117-3.3", "AMS1117-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[7],"locator":"PACKAGE DIMENSIONS, 3 LEAD SOT-223 PLASTIC PACKAGE, plan and side views","block_ids":["p7b3"]}],
+      "classification": "descriptive"
+    },
+    {
+      "id": "soic-outline-dimensions",
+      "statement": "8 Lead SOIC Plastic Package (S) 图中顶视外形标注 0.189–0.197 in (4.801–5.004 mm) 与 0.228–0.244 in (5.791–6.197 mm)，并标出另一尺寸 0.150–0.157 in (3.810–3.988 mm)；侧视图标出 0.053–0.069 in (1.346–1.752 mm) 与 0.050 in (1.270 mm) typ 引脚距。图中还标有引脚/端子厚宽与倒角尺寸。",
+      "conditions": "尺寸以英寸为主，括号内为毫米，除非另有注明。* 标注尺寸不含 mold flash，mold flash 每侧不得超过 0.006 in (0.152 mm)；** 标注尺寸不含 interlead flash，interlead flash 每侧不得超过 0.010 in (0.254 mm)。",
+      "applies_to": ["AMS1117CS", "AMS1117CS-1.5", "AMS1117CS-1.8", "AMS1117CS-2.5", "AMS1117CS-2.85", "AMS1117CS-3.3", "AMS1117CS-5.0"],
+      "evidence": [{"source_id":"ams1117-datasheet","pages":[8],"locator":"PACKAGE DIMENSIONS (Continued), 8 LEAD SOIC PLASTIC PACKAGE (S), top/side views and starred notes","block_ids":["p8b1","p8b2","p8b3"]}],
+      "classification": "descriptive"
+    }
+  ]
+}

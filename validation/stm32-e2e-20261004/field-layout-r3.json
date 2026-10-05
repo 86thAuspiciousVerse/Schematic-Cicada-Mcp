@@ -1,0 +1,22 @@
+{
+  "result": {
+    "after_snapshot_id": "322fbd1660f3c68394840c045355e4ddc0cfecd134faa8b774708bba07622126",
+    "change": {
+      "added_components_count": 0,
+      "changed_nets_count": 0,
+      "changed_pins_count": 0,
+      "metadata_changed": false,
+      "metadata_changes_count": 0,
+      "removed_components_count": 0,
+      "topology_changed": false,
+      "updated_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11"
+    },
+    "next_context_token": "99d6f157-46b0-4fba-a94a-d6aedc5739cc",
+    "operation_id": "59ed4192-10da-8a26-a6e0-eef07e6372b9",
+    "replayed_receipt": false,
+    "requires_reconciliation": false,
+    "schema_version": 1,
+    "status": "applied_verified"
+  },
+  "saved_file_unchanged": true
+}

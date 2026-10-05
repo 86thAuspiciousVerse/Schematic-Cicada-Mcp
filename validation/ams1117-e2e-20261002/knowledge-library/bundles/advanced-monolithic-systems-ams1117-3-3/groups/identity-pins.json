@@ -1,0 +1,116 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "advanced-monolithic-systems-ams1117-3-3",
+  "group_id": "identity-pins",
+  "title": "订购身份与SOT-223引脚",
+  "summary": "订购表确认AMS1117-3.3为SOT-223料号；顶视图中tab朝上、三引脚朝下，左至右为1 GND、2 VOUT、3 VIN。tab电气功能仍缺直接证据。",
+  "related_groups": ["fixed-application-stability", "thermal-design"],
+  "gaps": [
+    "未确认SOT-223 tab电气功能及其是否具有独立数字引脚号；不生成猜测tab映射。",
+    "未确认订购表以外的卷带、包装或其他采购后缀。"
+  ],
+  "facts": [
+    {
+      "id": "ordering-identity",
+      "statement": "本来源的订购表在SOT-223列明确列出AMS1117-3.3；同一3.3V行的TO-252型号为AMS1117CD-3.3，8L SOIC型号为AMS1117CS-3.3。因此AMS1117-3.3既可作为正文的固定3.3V版本名称，也是在本表中已确认的SOT-223订购料号。",
+      "conditions": "仅限Advanced Monolithic Systems本来源中的订购表；其他封装型号仅用于辨别，不登记为本包variant。不从KiCad符号名推断封装。",
+      "classification": "descriptive",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [1],
+          "locator": "ORDERING INFORMATION, 3.3V row; original page and table images checked",
+          "block_ids": ["p1b23"]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": ["AMS1117-3.3"]
+      }
+    },
+    {
+      "id": "ordering-junction-range",
+      "statement": "订购表为AMS1117-3.3列出工作结温范围-40°C至125°C；这不是环境温度范围。",
+      "conditions": "AMS1117-3.3，SOT-223；结温范围。",
+      "parameter": "operating_junction_temperature",
+      "quantity": {
+        "unit": "°C",
+        "min": -40,
+        "max": 125
+      },
+      "classification": "recommended_operation",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [1],
+          "locator": "ORDERING INFORMATION, operating junction temperature column",
+          "block_ids": ["p1b23"]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": ["AMS1117-3.3"]
+      }
+    },
+    {
+      "id": "tab-evidence-boundary",
+      "statement": "第1页SOT-223顶视图显示tab但没有标注其电气功能；同页TAB IS OUTPUT标注位于TO-252前视图。第5页热说明确认tab用于散热，但没有直接给出SOT-223 tab与某引脚的电气连接。",
+      "conditions": "本条记录证据边界，不建立SOT-223 tab连接事实。",
+      "classification": "descriptive",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [1],
+          "locator": "PIN CONNECTIONS, SOT-223 Top View and adjacent TO-252 FRONT VIEW; original page image checked",
+          "block_ids": ["p1b32", "p1b33"]
+        },
+        {
+          "source_id": "ams1117-original",
+          "pages": [5],
+          "locator": "Thermal Considerations, junction-to-tab discussion",
+          "block_ids": ["p5b6"]
+        }
+      ],
+      "applicability": {
+        "scope": "unspecified",
+        "note": "SOT-223 tab电气映射尚未获得直接来源确认；不得将相邻TO-252图的标注移植为已确认映射。"
+      }
+    }
+  ],
+  "pin_mappings": [
+    {
+      "package": "SOT-223",
+      "view": "Top View；按原图tab朝上、三根引脚朝下，左至右为1、2、3；不是底视图。",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": ["AMS1117-3.3"],
+        "note": "订购表确认SOT-223对应；3 PIN FIXED/ADJUSTABLE VERSION说明中固定型的1脚为Ground。"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "function": "固定型地端；原文共用标签为Ground/Adjust，本variant采用Ground功能。"
+        },
+        {
+          "number": "2",
+          "name": "VOUT",
+          "function": "稳压输出端。"
+        },
+        {
+          "number": "3",
+          "name": "VIN",
+          "function": "输入电源端。"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [1],
+          "locator": "ORDERING INFORMATION and PIN CONNECTIONS, 3 PIN FIXED/ADJUSTABLE VERSION, SOT-223 Top View; original page and crop checked",
+          "block_ids": ["p1b23", "p1b27", "p1b32"]
+        }
+      ]
+    }
+  ]
+}

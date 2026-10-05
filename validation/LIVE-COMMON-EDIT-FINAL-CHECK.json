@@ -1,0 +1,76 @@
+{
+  "created": {
+    "after_snapshot_id": "a7a698daecea9a0362a170948f61ddcf52518a069d9065935592c8aaf80f4472",
+    "change": {
+      "action": "add_text",
+      "added_components_count": 0,
+      "changed_nets_count": 0,
+      "changed_pins_count": 0,
+      "created_uuid": "9ca5c56f-033e-4079-99be-46853206f7ae",
+      "deleted_uuid": null,
+      "metadata_changed": false,
+      "metadata_changes_count": 0,
+      "removed_components_count": 0,
+      "topology_changed": false
+    },
+    "next_context_token": "fd0e52da-c5b0-4342-b3a5-15baa3af1a36",
+    "operation_id": "fe6a5f73-4926-8de4-94b4-33bd99f10ed1",
+    "replayed_receipt": false,
+    "requires_reconciliation": false,
+    "schema_version": 1,
+    "status": "applied_verified"
+  },
+  "deleted": {
+    "after_snapshot_id": "fe89751ff8ed0d669730af31b42fdf6fde29f41a15bcbcc05858e4ccb5f761c2",
+    "change": {
+      "action": "delete_text",
+      "added_components_count": 0,
+      "changed_nets_count": 0,
+      "changed_pins_count": 0,
+      "created_uuid": null,
+      "deleted_uuid": "9ca5c56f-033e-4079-99be-46853206f7ae",
+      "metadata_changed": false,
+      "metadata_changes_count": 0,
+      "removed_components_count": 0,
+      "topology_changed": false
+    },
+    "next_context_token": "a02fb788-b26f-4e44-b149-f7d3c9f7a921",
+    "operation_id": "7d4750ea-d9a6-86f5-8f79-a792a52e3d45",
+    "replayed_receipt": false,
+    "requires_reconciliation": false,
+    "schema_version": 1,
+    "status": "applied_verified"
+  },
+  "stale": {
+    "content": [
+      {
+        "text": "{\"operation_id\":\"6f559c45-7771-87b3-a784-5079445e47f3\",\"reason\":\"target/completeness/snapshot mismatch\",\"replayed_receipt\":false,\"requires_reconciliation\":false,\"status\":\"refused\",\"write_attempted\":false}",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  },
+  "historical_replay": {
+    "after_snapshot_id": "a7a698daecea9a0362a170948f61ddcf52518a069d9065935592c8aaf80f4472",
+    "change": {
+      "action": "add_text",
+      "added_components_count": 0,
+      "changed_nets_count": 0,
+      "changed_pins_count": 0,
+      "created_uuid": "9ca5c56f-033e-4079-99be-46853206f7ae",
+      "deleted_uuid": null,
+      "metadata_changed": false,
+      "metadata_changes_count": 0,
+      "removed_components_count": 0,
+      "topology_changed": false
+    },
+    "next_action": "observe_live",
+    "operation_id": "fe6a5f73-4926-8de4-94b4-33bd99f10ed1",
+    "replayed_receipt": true,
+    "requires_reconciliation": false,
+    "schema_version": 1,
+    "status": "applied_verified"
+  },
+  "final_snapshot": "fe89751ff8ed0d669730af31b42fdf6fde29f41a15bcbcc05858e4ccb5f761c2",
+  "disk_hash": "64313ad7e08523c213a14eabd5f4536c27035e709daa8bf9f48b627be563ab10"
+}

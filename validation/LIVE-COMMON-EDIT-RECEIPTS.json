@@ -1,0 +1,202 @@
+{
+  "operations": [
+    {
+      "tool": "cicada_delete_wire",
+      "receipt": {
+        "after_snapshot_id": "900613f8326cf1b7fdba6c629e7b34b7d25314d11705d350f1759b04ee474b7d",
+        "change": {
+          "action": "delete_wire",
+          "added_components_count": 0,
+          "changed_nets_count": 3,
+          "changed_pins_count": 2,
+          "created_uuid": null,
+          "deleted_uuid": "5e441390-572a-46db-9a3f-71f5f06d2ed6",
+          "metadata_changed": false,
+          "metadata_changes_count": 0,
+          "removed_components_count": 0,
+          "topology_changed": true
+        },
+        "next_context_token": "fe653b4d-7ba4-44ba-b290-d5d26132c6a6",
+        "operation_id": "79dfdf82-1eb5-8ac9-99d6-579818330dd8",
+        "replayed_receipt": false,
+        "requires_reconciliation": false,
+        "schema_version": 1,
+        "status": "applied_verified"
+      }
+    },
+    {
+      "tool": "cicada_connect_pins",
+      "receipt": {
+        "after_snapshot_id": "e7e68a7244e881f9662041cfc56165865966664998b67984ab2274b195e7fb8c",
+        "change": {
+          "added_components_count": 0,
+          "changed_nets_count": 3,
+          "changed_pins_count": 2,
+          "connected_pins": [
+            {
+              "pin": "1",
+              "reference": "R1"
+            },
+            {
+              "pin": "1",
+              "reference": "R2"
+            }
+          ],
+          "created_uuids": [
+            "9eee65ae-3a77-45bb-8d34-21c95fffb136"
+          ],
+          "metadata_changed": false,
+          "metadata_changes_count": 0,
+          "removed_components_count": 0,
+          "topology_changed": true
+        },
+        "next_context_token": "6001b632-f10b-4256-a15f-67a394da838f",
+        "operation_id": "348483c1-98ec-834c-87e3-985dc9c31ac4",
+        "replayed_receipt": false,
+        "requires_reconciliation": false,
+        "schema_version": 1,
+        "status": "applied_verified"
+      }
+    },
+    {
+      "tool": "cicada_delete_component",
+      "receipt": {
+        "after_snapshot_id": "fe89751ff8ed0d669730af31b42fdf6fde29f41a15bcbcc05858e4ccb5f761c2",
+        "change": {
+          "action": "delete_component",
+          "added_components_count": 0,
+          "changed_nets_count": 3,
+          "changed_pins_count": 3,
+          "created_uuid": null,
+          "deleted_uuid": "abce0625-ffae-46ce-834c-ad67d15065de",
+          "metadata_changed": true,
+          "metadata_changes_count": 0,
+          "removed_components_count": 1,
+          "topology_changed": true
+        },
+        "next_context_token": "f1bed157-cb8c-43f0-8191-281e811982ab",
+        "operation_id": "7d81aa96-388b-8d2e-b5df-951406f240bc",
+        "replayed_receipt": false,
+        "requires_reconciliation": false,
+        "schema_version": 1,
+        "status": "applied_verified"
+      }
+    }
+  ],
+  "stale_refused": null,
+  "final": {
+    "context_token": "ff3542f0-037f-4231-9aff-a1ba203381fd",
+    "selection": {
+      "adjacent_net_ids": [],
+      "consistency": "equal_selection_reads_bracket_equal_source_samples; not atomic; ABA remains possible",
+      "expanded_for_explanation_only": true,
+      "limitations": [
+        "network expansion is explanation context, never authorization to edit all network objects",
+        "wire-only nets, graphical lines, power-symbol objects and ambiguous membership may remain unmapped",
+        "no historical decision ledger; functional explanations are inference, not original intent"
+      ],
+      "observed_at_unix_ms": 1790737933708,
+      "raw_object_count": 0,
+      "raw_objects_omitted": true,
+      "schema_version": 2,
+      "schematic_uuid": "7d864466-1bad-4ebf-aa05-24c31efedfff",
+      "selected_component_ids": [],
+      "selected_net_ids": [],
+      "selection_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sheet_instance_path": [
+        "7d864466-1bad-4ebf-aa05-24c31efedfff"
+      ],
+      "snapshot_id": "fe89751ff8ed0d669730af31b42fdf6fde29f41a15bcbcc05858e4ccb5f761c2",
+      "status": "empty",
+      "unmapped_object_count": 0
+    },
+    "semantics": "observation token is process-local and not a lock; writes recheck live state",
+    "view": {
+      "complete": true,
+      "components": [
+        {
+          "footprint": "",
+          "lib_id": "Device:R",
+          "reference": "R2",
+          "unit": 1,
+          "uuid": "d1683efa-87c5-4f56-8788-1835122d4769",
+          "value": "R"
+        }
+      ],
+      "consistency": "two_equal_complete_observations; not atomic; ABA/interleaving remains possible",
+      "limitations": [],
+      "metadata_revision": "87243000ff75cb0cb95c66dea02dc73ce50c56de3c28ba3ec8efa9e312dfe728",
+      "nets": [
+        {
+          "display_name": "unconnected-(R2-Pad2)",
+          "id": "74ca44c96e4a56ddf9312d9159a9b8b9f7d39a89e010915c68f833c1694f3cad",
+          "pins": [
+            {
+              "number": "2",
+              "symbol_uuid": "d1683efa-87c5-4f56-8788-1835122d4769",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        },
+        {
+          "display_name": "unconnected-(R2-Pad1)",
+          "id": "ddd80fdec482338c20ef4a4287b28b580c68cca27c90d329a76eb7acdd414e0d",
+          "pins": [
+            {
+              "number": "1",
+              "symbol_uuid": "d1683efa-87c5-4f56-8788-1835122d4769",
+              "unit": 1
+            }
+          ],
+          "signal_name": null
+        }
+      ],
+      "not_covered": [
+        "wire/label-only nets and drawing geometry",
+        "all non-winning net aliases",
+        "power-symbol objects as standalone components",
+        "persistent design binding, atomic write guards and event history"
+      ],
+      "path": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\live-common-edit-smoke\\live-common-edit-smoke.kicad_sch",
+      "pins": [
+        {
+          "id": {
+            "number": "1",
+            "symbol_uuid": "d1683efa-87c5-4f56-8788-1835122d4769",
+            "unit": 1
+          },
+          "net": "ddd80fdec482338c20ef4a4287b28b580c68cca27c90d329a76eb7acdd414e0d",
+          "source_pin_uuid": "290b1700-4229-4c53-b923-bff892698e2d",
+          "state": "unconnected"
+        },
+        {
+          "id": {
+            "number": "2",
+            "symbol_uuid": "d1683efa-87c5-4f56-8788-1835122d4769",
+            "unit": 1
+          },
+          "net": "74ca44c96e4a56ddf9312d9159a9b8b9f7d39a89e010915c68f833c1694f3cad",
+          "source_pin_uuid": "26bc9cab-7301-4ac0-b76f-dc9cc227de15",
+          "state": "unconnected"
+        }
+      ],
+      "schema_version": 1,
+      "schematic_uuid": "7d864466-1bad-4ebf-aa05-24c31efedfff",
+      "scope": "single_root_sheet_pin_networks",
+      "snapshot_id": "fe89751ff8ed0d669730af31b42fdf6fde29f41a15bcbcc05858e4ccb5f761c2",
+      "source_fingerprint": "13aad4af96678a715f88d611f612e0437905a2ea6b836e642c77054584258eda",
+      "source_mode": "live",
+      "topology_revision": "b4ddb9531932243ae2cdcac3fcadef4a3eb685c2c5d11e72e5b809082caf8fd2"
+    },
+    "workspace": "\\\\?\\C:\\CodeX\\Schematic-Cicada-With-Mcp\\validation\\live-common-edit-smoke",
+    "write_gate": {
+      "blocked_operation_ids": [],
+      "invalid_id_in_sample": false,
+      "semantics": "read-only hint, not write authorization; every write rechecks the receipt gate",
+      "state": "no_known_blocker",
+      "truncated": false
+    }
+  },
+  "disk_hash": "64313ad7e08523c213a14eabd5f4536c27035e709daa8bf9f48b627be563ab10"
+}

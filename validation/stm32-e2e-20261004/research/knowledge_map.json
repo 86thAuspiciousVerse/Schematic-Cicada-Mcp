@@ -1,0 +1,663 @@
+{
+  "schema_version": "0.1-draft",
+  "task_id": "stm32-e2e-20261004",
+  "request_summary": "STM32F103C8T6 LQFP48最小系统：5V输入板上转3.3V，包含供电去耦、复位按键、启动配置、SWD和外部高速晶振；不加USB、低速晶振、LED或GPIO排针。具体电源IC、晶体和连接器由main依据资料选定。",
+  "requirements": [
+    {
+      "id": "req_mcu",
+      "statement": "采用STM32F103C8T6，LQFP48封装。",
+      "basis": "user_required",
+      "conditions": "本次最小系统。",
+      "source_ids": ["src_user"]
+    },
+    {
+      "id": "req_power",
+      "statement": "5V输入，板上转换为3.3V，并包含供电去耦。",
+      "basis": "user_required",
+      "conditions": "输入容差、瞬态、负载和环境温度未指定。",
+      "source_ids": ["src_user"]
+    },
+    {
+      "id": "req_reset",
+      "statement": "包含复位按键。",
+      "basis": "user_required",
+      "conditions": "本次最小系统。",
+      "source_ids": ["src_user"]
+    },
+    {
+      "id": "req_boot",
+      "statement": "包含确定的启动配置。",
+      "basis": "user_required",
+      "conditions": "具体配置方式由main选定。",
+      "source_ids": ["src_user"]
+    },
+    {
+      "id": "req_debug",
+      "statement": "包含SWD编程和调试接口。",
+      "basis": "user_required",
+      "conditions": "调试器和连接器未指定。",
+      "source_ids": ["src_user"]
+    },
+    {
+      "id": "req_hse",
+      "statement": "包含外部高速晶振。",
+      "basis": "user_required",
+      "conditions": "具体频率、料号和封装由main选定。",
+      "source_ids": ["src_user"]
+    },
+    {
+      "id": "req_exclusions",
+      "statement": "不增加USB、低速晶振、LED或GPIO排针。",
+      "basis": "user_required",
+      "conditions": "本次最小系统。",
+      "source_ids": ["src_user"]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "blk_power",
+      "name": "输入电源与稳压",
+      "purpose": "将外部5V转换为稳定3.3V，提供共同参考。",
+      "state": "included",
+      "requirement_ids": ["req_power"],
+      "part_ids": ["part_regulator"],
+      "ports": [
+        {
+          "id": "input",
+          "name": "外部5V及返回",
+          "role": "电源输入"
+        },
+        {
+          "id": "supply",
+          "name": "3.3V及共同参考",
+          "role": "供电分配与返回"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_regulator_candidate",
+          "statement": "建议评估LDL1117S33R；资料建议1µF输入与4.7µF输出电容，输出有效容量及ESR须满足稳定条件。",
+          "basis": "recommendation",
+          "conditions": "main采用此候选且核对实际输入、负载、温度及电容时。",
+          "source_ids": ["src_ldl"]
+        },
+        {
+          "id": "rule_power_budget",
+          "statement": "定型前核对输入裕量、峰值负载、启动和散热；线性稳压耗散按压差乘负载电流并计入静态功耗估算。",
+          "basis": "recommendation",
+          "conditions": "采用线性稳压方案；负载预算尚未知。",
+          "source_ids": ["src_ldl", "src_power_inference"]
+        },
+        {
+          "id": "rule_input_assumption",
+          "statement": "研究暂按受控5V直流输入考虑。",
+          "basis": "assumption",
+          "conditions": "若存在长线、热插拔或反接风险，main重新评估输入保护和瞬态。",
+          "source_ids": ["src_power_inference"]
+        }
+      ]
+    },
+    {
+      "id": "blk_mcu",
+      "name": "主控与电源完整性",
+      "purpose": "提供主控运行所需供电、去耦和控制接口。",
+      "state": "included",
+      "requirement_ids": ["req_mcu", "req_power"],
+      "part_ids": ["part_mcu"],
+      "ports": [
+        {
+          "id": "supply",
+          "name": "主控电源域及共同参考",
+          "role": "供电接收与返回"
+        },
+        {
+          "id": "reset",
+          "name": "系统复位",
+          "role": "复位控制"
+        },
+        {
+          "id": "boot",
+          "name": "启动选择",
+          "role": "启动配置"
+        },
+        {
+          "id": "debug",
+          "name": "串行调试",
+          "role": "编程与调试"
+        },
+        {
+          "id": "oscillator",
+          "name": "高速晶体振荡回路",
+          "role": "时钟振荡接口"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_supply_limits",
+          "statement": "3.3V须满足2.0至3.6V工作范围；全部主电源和地必须接入，未使用ADC也须供应模拟电源域。",
+          "basis": "recommendation",
+          "conditions": "ADC启用时模拟供电下限为2.4V；建议同源供电。",
+          "source_ids": ["src_ds"]
+        },
+        {
+          "id": "rule_decoupling",
+          "statement": "每个数字供电入口配置100nF陶瓷去耦，另设至少4.7µF、典型10µF集中储能；模拟供电配置100nF与1µF。",
+          "basis": "recommendation",
+          "conditions": "数量按目标封装核对，电容靠近供电入口且返回低阻抗。",
+          "source_ids": ["src_an2586"]
+        },
+        {
+          "id": "rule_backup",
+          "statement": "建议备份供电使用主3.3V并配100nF去耦，不增加独立电池。",
+          "basis": "recommendation",
+          "conditions": "无断电保持RTC或备份寄存器要求；如采用独立备份源须另行研究。",
+          "source_ids": ["src_an2586"]
+        },
+        {
+          "id": "rule_package_scope",
+          "statement": "参考设计外围数量不可直接套用；LQFP48的ADC参考内部关联模拟供电域。",
+          "basis": "recommendation",
+          "conditions": "目标为STM32F103C8T6 LQFP48。",
+          "source_ids": ["src_an2586", "src_ds"]
+        },
+        {
+          "id": "rule_unused",
+          "statement": "关闭未使用功能，并由固件配置未使用普通I/O的确定状态。",
+          "basis": "recommendation",
+          "conditions": "保留启动与调试功能，不增加GPIO排针。",
+          "source_ids": ["src_an2586", "src_user"]
+        }
+      ]
+    },
+    {
+      "id": "blk_reset",
+      "name": "手动与调试复位",
+      "purpose": "提供手动复位和调试器复位访问。",
+      "state": "included",
+      "requirement_ids": ["req_reset", "req_debug"],
+      "part_ids": [],
+      "ports": [
+        {
+          "id": "reference",
+          "name": "共同参考",
+          "role": "复位电流返回"
+        },
+        {
+          "id": "control",
+          "name": "复位控制",
+          "role": "低有效复位请求"
+        },
+        {
+          "id": "debug_reset",
+          "name": "调试器复位请求",
+          "role": "外部复位控制"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_reset_network",
+          "statement": "建议常开按键触发低有效复位，配100nF抗干扰电容；器件已有内部上拉，外部上拉非必需。",
+          "basis": "recommendation",
+          "conditions": "核对调试驱动和电容充放电；复位低电平须满足器件阈值。",
+          "source_ids": ["src_an2586", "src_ds"]
+        }
+      ]
+    },
+    {
+      "id": "blk_boot",
+      "name": "启动配置",
+      "purpose": "保证复位后进入预期启动存储区。",
+      "state": "included",
+      "requirement_ids": ["req_boot"],
+      "part_ids": [],
+      "ports": [
+        {
+          "id": "reference",
+          "name": "共同参考",
+          "role": "启动逻辑参考"
+        },
+        {
+          "id": "selection",
+          "name": "启动模式配置",
+          "role": "启动选择控制"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_boot_default",
+          "statement": "建议默认用户Flash启动：BOOT0保持低，BOOT1可下拉；10kΩ作为偏置初选值。",
+          "basis": "recommendation",
+          "conditions": "BOOT0低时BOOT1不决定Flash选择；偏置仍须核对。",
+          "source_ids": ["src_an2586"]
+        },
+        {
+          "id": "rule_boot_options",
+          "statement": "固定偏置可满足范围；需要其他启动区时main才采用可切换入口。",
+          "basis": "recommendation",
+          "conditions": "固定与可切换方案择一；其他启动区不等于已有编程接口。",
+          "source_ids": ["src_an2586", "src_scope_inference"]
+        }
+      ]
+    },
+    {
+      "id": "blk_debug",
+      "name": "SWD访问",
+      "purpose": "提供烧录、调试和复位恢复访问。",
+      "state": "included",
+      "requirement_ids": ["req_debug"],
+      "part_ids": ["part_debug_connector"],
+      "ports": [
+        {
+          "id": "target_reference",
+          "name": "目标电压参考与共同地",
+          "role": "调试电平基准及返回"
+        },
+        {
+          "id": "serial",
+          "name": "SWD时钟与数据",
+          "role": "双线调试接口"
+        },
+        {
+          "id": "reset",
+          "name": "目标复位控制",
+          "role": "调试复位输出"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_swd_scope",
+          "statement": "建议提供SWD双线、目标电压参考、共同地和复位访问；固件保持SWD可用。",
+          "basis": "recommendation",
+          "conditions": "匹配实际调试器；不要求完整JTAG或跟踪接口。",
+          "source_ids": ["src_an2586", "src_scope_inference"]
+        },
+        {
+          "id": "rule_debug_power",
+          "statement": "目标电压参考默认用于电平检测，不作为板上供电输入。",
+          "basis": "assumption",
+          "conditions": "若调试器提供供电输出，main另行确认方向及反向灌电。",
+          "source_ids": ["src_scope_inference"]
+        }
+      ]
+    },
+    {
+      "id": "blk_hse",
+      "name": "外部高速晶体时钟",
+      "purpose": "提供外部高速晶体振荡源。",
+      "state": "included",
+      "requirement_ids": ["req_hse"],
+      "part_ids": ["part_crystal"],
+      "ports": [
+        {
+          "id": "reference",
+          "name": "时钟回路共同参考",
+          "role": "负载电容返回"
+        },
+        {
+          "id": "oscillator",
+          "name": "高速晶体振荡回路",
+          "role": "晶体反馈回路"
+        }
+      ],
+      "design_rules": [
+        {
+          "id": "rule_hse_frequency",
+          "statement": "建议评估8MHz基频晶体；目标器件晶体模式范围4至16MHz。",
+          "basis": "recommendation",
+          "conditions": "由main选定；晶体模式与外部时钟旁路范围须区分。",
+          "source_ids": ["src_ds", "src_an2586"]
+        },
+        {
+          "id": "rule_crystal_load",
+          "statement": "按CL=Ca×Cb/(Ca+Cb)+寄生电容选负载电容；相等时Ca=Cb=2×(CL−寄生电容)。",
+          "basis": "recommendation",
+          "conditions": "采用晶体规定CL和实际寄生估计，不直接照搬参考值。",
+          "source_ids": ["src_an2867"]
+        },
+        {
+          "id": "rule_crystal_margin",
+          "statement": "核对ESR、静态电容、驱动等级与启动裕量；适用跨导方法要求增益裕量大于5，串联电阻按驱动与启动共同决定。",
+          "basis": "recommendation",
+          "conditions": "具体晶体确定后；启动典型时间非最大保证。",
+          "source_ids": ["src_an2867", "src_ds"]
+        }
+      ]
+    },
+    {
+      "id": "blk_excluded",
+      "name": "范围外扩展",
+      "purpose": "记录本次排除功能。",
+      "state": "excluded",
+      "requirement_ids": ["req_exclusions"],
+      "part_ids": [],
+      "ports": [],
+      "design_rules": [
+        {
+          "id": "rule_excluded",
+          "statement": "不纳入USB、低速晶振、LED或GPIO排针。",
+          "basis": "user_required",
+          "conditions": "仅限制本次范围，不代表器件缺少相关能力。",
+          "source_ids": ["src_user"]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel_power_mcu",
+      "from": {"block_id": "blk_power", "port_id": "supply"},
+      "to": {"block_id": "blk_mcu", "port_id": "supply"},
+      "kind": "供电与共同参考",
+      "direction": "from_to",
+      "statement": "稳压输出供应主控电源域并提供共同返回。",
+      "basis": "recommendation",
+      "conditions": "同源3.3V方案，独立备份源另行评估。",
+      "source_ids": ["src_an2586", "src_ds"]
+    },
+    {
+      "id": "rel_reset_reference",
+      "from": {"block_id": "blk_power", "port_id": "supply"},
+      "to": {"block_id": "blk_reset", "port_id": "reference"},
+      "kind": "共同参考",
+      "direction": "unspecified",
+      "statement": "复位回路与主控共享返回参考。",
+      "basis": "recommendation",
+      "conditions": "本次最小系统。",
+      "source_ids": ["src_scope_inference"]
+    },
+    {
+      "id": "rel_reset_mcu",
+      "from": {"block_id": "blk_reset", "port_id": "control"},
+      "to": {"block_id": "blk_mcu", "port_id": "reset"},
+      "kind": "复位控制",
+      "direction": "from_to",
+      "statement": "按键及保护回路作用于主控复位接口。",
+      "basis": "recommendation",
+      "conditions": "低有效复位方案。",
+      "source_ids": ["src_ds", "src_an2586"]
+    },
+    {
+      "id": "rel_boot_reference",
+      "from": {"block_id": "blk_power", "port_id": "supply"},
+      "to": {"block_id": "blk_boot", "port_id": "reference"},
+      "kind": "共同参考",
+      "direction": "unspecified",
+      "statement": "启动偏置使用主控共同参考。",
+      "basis": "recommendation",
+      "conditions": "默认Flash启动方案。",
+      "source_ids": ["src_scope_inference"]
+    },
+    {
+      "id": "rel_boot_mcu",
+      "from": {"block_id": "blk_boot", "port_id": "selection"},
+      "to": {"block_id": "blk_mcu", "port_id": "boot"},
+      "kind": "启动控制",
+      "direction": "from_to",
+      "statement": "启动配置提供复位采样时的确定状态。",
+      "basis": "recommendation",
+      "conditions": "main采用固定或可切换配置之一。",
+      "source_ids": ["src_an2586"]
+    },
+    {
+      "id": "rel_debug_reference",
+      "from": {"block_id": "blk_power", "port_id": "supply"},
+      "to": {"block_id": "blk_debug", "port_id": "target_reference"},
+      "kind": "电压参考与共同地",
+      "direction": "unspecified",
+      "statement": "调试器获得目标电压参考和共同地。",
+      "basis": "recommendation",
+      "conditions": "板上稳压供电，不默认接受调试器供电。",
+      "source_ids": ["src_an2586", "src_scope_inference"]
+    },
+    {
+      "id": "rel_debug_mcu",
+      "from": {"block_id": "blk_debug", "port_id": "serial"},
+      "to": {"block_id": "blk_mcu", "port_id": "debug"},
+      "kind": "串行调试",
+      "direction": "bidirectional",
+      "statement": "SWD提供编程与调试访问。",
+      "basis": "recommendation",
+      "conditions": "调试电平兼容且固件保留SWD。",
+      "source_ids": ["src_an2586"]
+    },
+    {
+      "id": "rel_debug_reset",
+      "from": {"block_id": "blk_debug", "port_id": "reset"},
+      "to": {"block_id": "blk_reset", "port_id": "debug_reset"},
+      "kind": "调试复位",
+      "direction": "from_to",
+      "statement": "调试器通过共用复位回路请求复位。",
+      "basis": "recommendation",
+      "conditions": "采用带复位访问的接口并核对驱动兼容性。",
+      "source_ids": ["src_an2586", "src_ds"]
+    },
+    {
+      "id": "rel_clock_reference",
+      "from": {"block_id": "blk_power", "port_id": "supply"},
+      "to": {"block_id": "blk_hse", "port_id": "reference"},
+      "kind": "共同参考",
+      "direction": "unspecified",
+      "statement": "晶体负载回路共享主控电气参考。",
+      "basis": "recommendation",
+      "conditions": "无源晶体方案。",
+      "source_ids": ["src_scope_inference", "src_an2867"]
+    },
+    {
+      "id": "rel_hse_mcu",
+      "from": {"block_id": "blk_hse", "port_id": "oscillator"},
+      "to": {"block_id": "blk_mcu", "port_id": "oscillator"},
+      "kind": "振荡反馈",
+      "direction": "bidirectional",
+      "statement": "晶体及负载与内部振荡器构成反馈回路。",
+      "basis": "recommendation",
+      "conditions": "晶体模式，不同时实施旁路外部时钟方案。",
+      "source_ids": ["src_ds", "src_an2867"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "part_mcu",
+      "role": "主控",
+      "manufacturer": "STMicroelectronics",
+      "part_number": "STM32F103C8T6",
+      "package": "LQFP48",
+      "state": "user_specified",
+      "rationale": "用户指定身份，DS5319型号范围和订购信息适用。",
+      "source_ids": ["src_user", "src_ds"]
+    },
+    {
+      "id": "part_regulator",
+      "role": "5V至3.3V稳压器",
+      "manufacturer": "STMicroelectronics",
+      "part_number": "LDL1117S33R",
+      "package": "SOT223",
+      "state": "proposed",
+      "rationale": "官方订购表明确3.3V身份并提供陶瓷电容使用条件；main核对输入、负载和散热后决定采用或替换。",
+      "source_ids": ["src_ldl"]
+    },
+    {
+      "id": "part_crystal",
+      "role": "外部高速晶体；建议评估8MHz基频",
+      "manufacturer": null,
+      "part_number": null,
+      "package": null,
+      "state": "unresolved",
+      "rationale": "频率建议有官方依据，尚无具体晶体，不能预填CL、ESR和驱动等级。",
+      "source_ids": ["src_ds", "src_an2867", "src_an2586"]
+    },
+    {
+      "id": "part_debug_connector",
+      "role": "SWD专用连接器",
+      "manufacturer": null,
+      "part_number": null,
+      "package": null,
+      "state": "unresolved",
+      "rationale": "需匹配实际调试器、线缆、电压参考与复位访问。",
+      "source_ids": ["src_user", "src_an2586"]
+    }
+  ],
+  "research_needs": [
+    {
+      "id": "need_power",
+      "part_id": "part_regulator",
+      "block_ids": ["blk_power", "blk_mcu"],
+      "questions": [
+        "实际输入范围与瞬态是什么，是否需要输入保护？",
+        "运行频率、外设活动、启动和峰值负载预算是多少？",
+        "电容有效容量和ESR是否在容差、直流偏压及温度下满足稳定性？",
+        "散热和结温是否合格，断电及调试供电是否存在反向灌电？"
+      ],
+      "reason": "决定稳压器、电容定型和可保证工作边界。"
+    },
+    {
+      "id": "need_mcu_scope",
+      "part_id": "part_mcu",
+      "block_ids": ["blk_mcu", "blk_reset", "blk_boot", "blk_debug"],
+      "questions": [
+        "精确封装供电入口及特殊电源要求是否全部覆盖，去耦数量是否完整？",
+        "复位保护原图、阈值与调试器驱动是否匹配？",
+        "启动、SWD默认状态和未使用功能处理是否被适用器件知识覆盖？",
+        "实际硅版本勘误是否影响采用的供电、时钟或调试条件？"
+      ],
+      "reason": "将方案证据对接精确器件知识；本草稿不展开物理引脚映射。"
+    },
+    {
+      "id": "need_crystal",
+      "part_id": "part_crystal",
+      "block_ids": ["blk_hse", "blk_mcu"],
+      "questions": [
+        "所选晶体的精确身份、频率、模式、CL、最大ESR、静态电容和驱动等级是什么？",
+        "负载电容是否结合寄生估计满足精度和启动裕量？",
+        "是否需要串联限流电阻，其值是否兼顾驱动与启动？"
+      ],
+      "reason": "阻塞时钟外围定值，其他功能可继续核对。"
+    },
+    {
+      "id": "need_debug",
+      "part_id": "part_debug_connector",
+      "block_ids": ["blk_debug", "blk_reset", "blk_power"],
+      "questions": [
+        "调试器、线缆及连接器采用什么配套定义？",
+        "目标电压参考、复位驱动和供电方向是否明确？"
+      ],
+      "reason": "决定连接器身份和调试供电边界。"
+    },
+    {
+      "id": "need_boot",
+      "part_id": null,
+      "block_ids": ["blk_boot"],
+      "questions": [
+        "main采用固定Flash偏置，还是确有需求的可切换启动配置？"
+      ],
+      "reason": "属于main获授权的方案选择，不默认照搬参考设计开关。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_user",
+      "kind": "user_input",
+      "title": "已确认的最小系统要求",
+      "locator": "本对话只读knowledge研究任务及后续收口要求",
+      "note": "主控、封装、供电、功能及排除项已接受；具体器件由main选定。"
+    },
+    {
+      "id": "src_an2586",
+      "kind": "document",
+      "title": "ST AN2586 Rev 8，December 2022",
+      "locator": "https://www.st.com/resource/en/application_note/an2586-getting-started-with-stm32f10xxx-hardware-development-stmicroelectronics.pdf ; §§2.1–2.3、3.1、4、5.2–5.3、6.4–6.6、7.1–7.2；印刷页7–13、16–24",
+      "note": "实读相关正文、表格文本与图注。参考设计封装不同，不直接复用外围数量；原图视觉核对未完成。"
+    },
+    {
+      "id": "src_ds",
+      "kind": "document",
+      "title": "ST DS5319 Rev 20，July 2025，STM32F103x8/xB",
+      "locator": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf ; §5.2表6–7、§5.3.1表9、§5.3.6表22与图24说明、§5.3.14表39与图31说明、§7",
+      "note": "实读身份、工作条件、HSE和复位相关正文及表格文本，属于局部阅读。PDF页序与部分印刷页标偏移，以章节表号定位；原图视觉核对未完成。"
+    },
+    {
+      "id": "src_an2867",
+      "kind": "document",
+      "title": "ST AN2867 Rev 24，February 2026",
+      "locator": "https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm8afals-stm32-mcus-and-mpus-stmicroelectronics.pdf ; §§2.3、3.3–3.4、3.8、3.9.3；印刷页10、12–13、18–19、22",
+      "note": "实读负载电容、启动裕量和基频适用说明；未完成具体晶体匹配或推荐器件目录完整阅读。"
+    },
+    {
+      "id": "src_ldl",
+      "kind": "document",
+      "title": "ST DS12022 Rev 7，January 2021，LDL1117",
+      "locator": "https://www.st.com/resource/en/datasheet/ldl1117.pdf ; 首页、§§4–6、§9表7；印刷页1、5–7、18",
+      "note": "实读工作条件、电气表、热保护、电容选择和订购信息；稳定性曲线未视觉核对。额定输出电流非本设计持续负载保证。"
+    },
+    {
+      "id": "src_power_inference",
+      "kind": "inference",
+      "title": "电源边界与耗散推导",
+      "locator": null,
+      "note": "由用户供电目标及线性稳压能量平衡提出预算核对；受控输入仅为假设，实际输入、负载和散热未知。"
+    },
+    {
+      "id": "src_scope_inference",
+      "kind": "inference",
+      "title": "最小系统范围适配",
+      "locator": null,
+      "note": "依据用户范围与AN2586推导固定启动、专用SWD和共同参考；完整JTAG、启动开关及独立电池均未升级为用户要求。"
+    },
+    {
+      "id": "src_preview_only",
+      "kind": "search_preview",
+      "title": "其他稳压候选与本地资料目录预览",
+      "locator": "https://www.st.com/en/power-management/ld1117.html ; https://www.st.com/en/power-management/ld1117a.html ; 本地登记资料stm32f103目录",
+      "note": "LD1117及LD1117A仅搜索预览，未据此定型。本地Rev18仅局部目录浏览，本次主依据为官方在线Rev20；社区帖子未作为结论证据。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap_power",
+      "question": "输入边界、负载和环境温度未知，阻塞稳压器、电容定型及热裕量保证；其他功能方案可继续核对。",
+      "blocking": true,
+      "requirement_ids": ["req_power"],
+      "block_ids": ["blk_power", "blk_mcu"],
+      "part_ids": ["part_regulator"]
+    },
+    {
+      "id": "gap_crystal",
+      "question": "晶体身份及寄生估计缺失，阻塞负载电容、串联电阻和启动裕量确认；8MHz仅为建议。",
+      "blocking": true,
+      "requirement_ids": ["req_hse"],
+      "block_ids": ["blk_hse", "blk_mcu"],
+      "part_ids": ["part_crystal"]
+    },
+    {
+      "id": "gap_debug",
+      "question": "调试器与连接器未定，阻塞连接器定型；SWD及复位访问结构可继续评估。",
+      "blocking": true,
+      "requirement_ids": ["req_debug"],
+      "block_ids": ["blk_debug", "blk_reset", "blk_power"],
+      "part_ids": ["part_debug_connector"]
+    },
+    {
+      "id": "gap_boot_choice",
+      "question": "固定或可切换启动尚未由main采用；默认Flash建议足以推进，属于main可自决事项。",
+      "blocking": false,
+      "requirement_ids": ["req_boot"],
+      "block_ids": ["blk_boot"],
+      "part_ids": []
+    },
+    {
+      "id": "gap_visual",
+      "question": "原图视觉核对未完成，供电示意、复位保护、晶体应用和稳压稳定性曲线不能宣称已验证；文本支持的方案结构可继续使用。",
+      "blocking": false,
+      "requirement_ids": ["req_power", "req_reset", "req_hse"],
+      "block_ids": ["blk_power", "blk_mcu", "blk_reset", "blk_hse"],
+      "part_ids": ["part_mcu", "part_regulator", "part_crystal"]
+    },
+    {
+      "id": "gap_errata",
+      "question": "未读实际硅版本勘误，尚不能声明器件级完整覆盖；最终电气保证前按采用条件补查。",
+      "blocking": false,
+      "requirement_ids": ["req_mcu"],
+      "block_ids": ["blk_mcu", "blk_hse", "blk_debug"],
+      "part_ids": ["part_mcu"]
+    }
+  ]
+}

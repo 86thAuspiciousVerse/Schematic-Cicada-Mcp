@@ -1,0 +1,435 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "st-stm32f103-ds5319-rev18",
+  "group_id": "package-pins",
+  "title": "LQFP48引脚、复用与特殊脚限制",
+  "summary": "已核对C8T6全部48脚，保留默认/重映射及备份域限制。",
+  "related_groups": [],
+  "gaps": [
+    "未登记其它精确订购型号；其它封装图不用于C8T6脚位；复用控制寄存器仍需参考手册。"
+  ],
+  "facts": [
+    {
+      "id": "pc-limit",
+      "statement": "PC13/14/15由电源开关供电，开关限流3 mA；输出速度不得超过2 MHz、负载最多30 pF，不得作为电流源（如源流驱动LED）。",
+      "conditions": "PC13–PC15输出用途",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            33
+          ],
+          "locator": "Table 5 note 5",
+          "block_ids": [
+            "p28b0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backup-default",
+      "statement": "PC13–PC15主功能仅首次备份域上电为表列GPIO；之后取决于备份寄存器，即使主复位也不清除。",
+      "conditions": "备份域状态",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            28,
+            33
+          ],
+          "locator": "Table 5 note 6",
+          "block_ids": [
+            "p28b0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-remap",
+      "statement": "5/6脚复位为OSC_IN/OSC_OUT，可软件映射PD0/PD1；作为输出只能使用50 MHz输出模式。",
+      "conditions": "50 MHz是GPIO模式设置限制，不是保证50 MHz翻转",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            28,
+            33
+          ],
+          "locator": "Table 5 note 7",
+          "block_ids": [
+            "p28b0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "af-conflict",
+      "statement": "多个外设共享I/O时，一次只通过RCC相应时钟使能位启用一个冲突外设；remap只能使用封装存在的脚。",
+      "conditions": "Table 5 default/remap不表示同时可用",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            33
+          ],
+          "locator": "Table 5 notes 4,9",
+          "block_ids": [
+            "p28b0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vref-package",
+      "statement": "LQFP48无独立VREF+/VREF-引脚；不得照搬LQFP100或TFBGA64的独立参考连接。",
+      "conditions": "VDDA/VSSA与内部参考关系后文确认",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            26,
+            28
+          ],
+          "locator": "Figure 8; Table 5",
+          "block_ids": [
+            "p26b0",
+            "p28b0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "internal-vref",
+      "statement": "本目标LQFP48 VREF+内部接VDDA、VREF-内部接VSSA，无外部独立参考脚。",
+      "conditions": "Table46 note3结合Table5目标列；不推断LQFP100独立引脚范围",
+      "classification": "descriptive",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            74
+          ],
+          "locator": "Table46 note3; Table5",
+          "block_ids": [
+            "p74b3",
+            "p28b0"
+          ]
+        }
+      ]
+    }
+  ],
+  "pin_mappings": [
+    {
+      "package": "LQFP48",
+      "view": "top view，Figure 8；引脚1标记，按原图逆时针编号",
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "VBAT",
+          "function": "备份电源"
+        },
+        {
+          "number": "2",
+          "name": "PC13-TAMPER-RTC",
+          "function": "GPIO/TAMPER-RTC；非FT，备份域限制"
+        },
+        {
+          "number": "3",
+          "name": "PC14-OSC32_IN",
+          "function": "GPIO/LSE输入；非FT，备份域限制"
+        },
+        {
+          "number": "4",
+          "name": "PC15-OSC32_OUT",
+          "function": "GPIO/LSE输出；非FT，备份域限制"
+        },
+        {
+          "number": "5",
+          "name": "PD0-OSC_IN",
+          "function": "复位OSC_IN；remap PD0，非FT"
+        },
+        {
+          "number": "6",
+          "name": "PD1-OSC_OUT",
+          "function": "复位OSC_OUT；remap PD1，非FT"
+        },
+        {
+          "number": "7",
+          "name": "NRST",
+          "function": "复位I/O"
+        },
+        {
+          "number": "8",
+          "name": "VSSA",
+          "function": "模拟地"
+        },
+        {
+          "number": "9",
+          "name": "VDDA",
+          "function": "模拟电源"
+        },
+        {
+          "number": "10",
+          "name": "PA0-WKUP",
+          "function": "非FT；WKUP/USART2_CTS/ADC12_IN0/TIM2_CH1_ETR"
+        },
+        {
+          "number": "11",
+          "name": "PA1",
+          "function": "非FT；USART2_RTS/ADC12_IN1/TIM2_CH2"
+        },
+        {
+          "number": "12",
+          "name": "PA2",
+          "function": "非FT；USART2_TX/ADC12_IN2/TIM2_CH3"
+        },
+        {
+          "number": "13",
+          "name": "PA3",
+          "function": "非FT；USART2_RX/ADC12_IN3/TIM2_CH4"
+        },
+        {
+          "number": "14",
+          "name": "PA4",
+          "function": "非FT；SPI1_NSS/USART2_CK/ADC12_IN4"
+        },
+        {
+          "number": "15",
+          "name": "PA5",
+          "function": "非FT；SPI1_SCK/ADC12_IN5"
+        },
+        {
+          "number": "16",
+          "name": "PA6",
+          "function": "非FT；SPI1_MISO/ADC12_IN6/TIM3_CH1；remap TIM1_BKIN"
+        },
+        {
+          "number": "17",
+          "name": "PA7",
+          "function": "非FT；SPI1_MOSI/ADC12_IN7/TIM3_CH2；remap TIM1_CH1N"
+        },
+        {
+          "number": "18",
+          "name": "PB0",
+          "function": "非FT；ADC12_IN8/TIM3_CH3；remap TIM1_CH2N"
+        },
+        {
+          "number": "19",
+          "name": "PB1",
+          "function": "非FT；ADC12_IN9/TIM3_CH4；remap TIM1_CH3N"
+        },
+        {
+          "number": "20",
+          "name": "PB2-BOOT1",
+          "function": "FT；PB2/BOOT1"
+        },
+        {
+          "number": "21",
+          "name": "PB10",
+          "function": "FT；I2C2_SCL/USART3_TX；remap TIM2_CH3"
+        },
+        {
+          "number": "22",
+          "name": "PB11",
+          "function": "FT；I2C2_SDA/USART3_RX；remap TIM2_CH4"
+        },
+        {
+          "number": "23",
+          "name": "VSS_1",
+          "function": "数字地"
+        },
+        {
+          "number": "24",
+          "name": "VDD_1",
+          "function": "数字电源"
+        },
+        {
+          "number": "25",
+          "name": "PB12",
+          "function": "FT；SPI2_NSS/I2C2_SMBAI/USART3_CK/TIM1_BKIN"
+        },
+        {
+          "number": "26",
+          "name": "PB13",
+          "function": "FT；SPI2_SCK/USART3_CTS/TIM1_CH1N"
+        },
+        {
+          "number": "27",
+          "name": "PB14",
+          "function": "FT；SPI2_MISO/USART3_RTS/TIM1_CH2N"
+        },
+        {
+          "number": "28",
+          "name": "PB15",
+          "function": "FT；SPI2_MOSI/TIM1_CH3N"
+        },
+        {
+          "number": "29",
+          "name": "PA8",
+          "function": "FT；USART1_CK/TIM1_CH1/MCO"
+        },
+        {
+          "number": "30",
+          "name": "PA9",
+          "function": "FT；USART1_TX/TIM1_CH2"
+        },
+        {
+          "number": "31",
+          "name": "PA10",
+          "function": "FT；USART1_RX/TIM1_CH3"
+        },
+        {
+          "number": "32",
+          "name": "PA11",
+          "function": "FT；USART1_CTS/CANRX/USBDM/TIM1_CH4"
+        },
+        {
+          "number": "33",
+          "name": "PA12",
+          "function": "FT；USART1_RTS/CANTX/USBDP/TIM1_ETR"
+        },
+        {
+          "number": "34",
+          "name": "PA13",
+          "function": "FT；复位JTMS/SWDIO；remap GPIO PA13"
+        },
+        {
+          "number": "35",
+          "name": "VSS_2",
+          "function": "数字地"
+        },
+        {
+          "number": "36",
+          "name": "VDD_2",
+          "function": "数字电源"
+        },
+        {
+          "number": "37",
+          "name": "PA14",
+          "function": "FT；复位JTCK/SWCLK；remap GPIO PA14"
+        },
+        {
+          "number": "38",
+          "name": "PA15",
+          "function": "FT；复位JTDI；remap TIM2_CH1_ETR/PA15/SPI1_NSS"
+        },
+        {
+          "number": "39",
+          "name": "PB3",
+          "function": "FT；复位JTDO；remap TIM2_CH2/PB3/TRACESWO/SPI1_SCK"
+        },
+        {
+          "number": "40",
+          "name": "PB4",
+          "function": "FT；复位JNTRST；remap TIM3_CH1/PB4/SPI1_MISO"
+        },
+        {
+          "number": "41",
+          "name": "PB5",
+          "function": "非FT；I2C1_SMBAI；remap TIM3_CH2/SPI1_MOSI"
+        },
+        {
+          "number": "42",
+          "name": "PB6",
+          "function": "FT；I2C1_SCL/TIM4_CH1；remap USART1_TX"
+        },
+        {
+          "number": "43",
+          "name": "PB7",
+          "function": "FT；I2C1_SDA/TIM4_CH2；remap USART1_RX"
+        },
+        {
+          "number": "44",
+          "name": "BOOT0",
+          "function": "启动输入"
+        },
+        {
+          "number": "45",
+          "name": "PB8",
+          "function": "FT；TIM4_CH3；remap I2C1_SCL/CANRX"
+        },
+        {
+          "number": "46",
+          "name": "PB9",
+          "function": "FT；TIM4_CH4；remap I2C1_SDA/CANTX"
+        },
+        {
+          "number": "47",
+          "name": "VSS_3",
+          "function": "数字地"
+        },
+        {
+          "number": "48",
+          "name": "VDD_3",
+          "function": "数字电源"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "ds5319-rev18",
+          "pages": [
+            26,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "locator": "Figure 8; Table 5各页LQFP48列及notes 1–9",
+          "block_ids": [
+            "p26b0",
+            "p28b0"
+          ]
+        }
+      ]
+    }
+  ]
+}

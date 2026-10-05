@@ -1,0 +1,265 @@
+{
+  "schema_version": "0.2-draft",
+  "device_id": "advanced-monolithic-systems-ams1117-3-3",
+  "group_id": "regulation-load",
+  "title": "压差、固定输出与负载范围",
+  "summary": "固定3.3V版本的压差表给出0.8A时典型1.1V、最大1.3V；固定型负载调整率从0mA测试。可调型的5mA/10mA最小负载行不能直接作为固定型要求。",
+  "related_groups": [
+    "fixed-application-stability",
+    "thermal-design"
+  ],
+  "gaps": [
+    "没有100mA专用的压差保证值；不把0.8A典型值写成100mA参数。",
+    "最小负载电流行标AMS1117可调型；Note 5措辞较泛，不能据此建立固定型无条件10mA要求。",
+    "固定型0mA负载调整率测试范围不等于所有输入、温度和瞬态条件下的独立零负载保证。",
+    "未确认实际输入电压最低值、输出精度预算和实际最低负载。"
+  ],
+  "facts": [
+    {
+      "id": "dropout-typ",
+      "statement": "压差典型值为1.1V。",
+      "conditions": "电气表固定电压版本行包含AMS1117-3.3；IOUT=0.8A，输出或参考电压变化判据为1%；默认TJ=25°C。Note 4说明压差规定至0.8A，更高电流压差更高。",
+      "parameter": "dropout_voltage",
+      "quantity": {
+        "unit": "V",
+        "typ": 1.1
+      },
+      "classification": "electrical_characteristic",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            3
+          ],
+          "locator": "Dropout Voltage row and Note 4; original table image checked",
+          "block_ids": [
+            "p3b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "dropout-max",
+      "statement": "压差最大值为1.3V，表中该最大值以粗体标识。",
+      "conditions": "IOUT=0.8A，输出或参考电压变化判据为1%；粗体参数适用完整工作温度范围；Note 4规定至0.8A。不是100mA专用量测值。",
+      "parameter": "dropout_voltage",
+      "quantity": {
+        "unit": "V",
+        "max": 1.3
+      },
+      "classification": "electrical_characteristic",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            3
+          ],
+          "locator": "Dropout Voltage row, boldface convention and Note 4",
+          "block_ids": [
+            "p3b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "output-voltage-25c",
+      "statement": "输出电压在默认25°C测试条件下为最小3.251V、典型3.300V、最大3.349V。",
+      "conditions": "VIN=4.8V；表头默认IOUT=0mA、TJ=25°C，除非另有说明；Note 2的功耗条件适用。",
+      "parameter": "output_voltage",
+      "quantity": {
+        "unit": "V",
+        "min": 3.251,
+        "typ": 3.3,
+        "max": 3.349
+      },
+      "classification": "electrical_characteristic",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            2,
+            3
+          ],
+          "locator": "Output Voltage, AMS1117-3.3 row, non-bold values; Note 2",
+          "block_ids": [
+            "p2b2",
+            "p3b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "output-voltage-temperature-range",
+      "statement": "完整工作温度范围的粗体输出电压值为最小3.201V、典型3.300V、最大3.399V。",
+      "conditions": "VIN=4.8V；默认IOUT=0mA；粗体约定为完整工作温度范围；Note 2适用。不能直接称为5V、100mA条件下全部误差的保证范围。",
+      "parameter": "output_voltage",
+      "quantity": {
+        "unit": "V",
+        "min": 3.201,
+        "typ": 3.3,
+        "max": 3.399
+      },
+      "classification": "electrical_characteristic",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            2,
+            3
+          ],
+          "locator": "Output Voltage, AMS1117-3.3 bold values and boldface convention",
+          "block_ids": [
+            "p2b2",
+            "p3b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "fixed-load-regulation-25c",
+      "statement": "固定型AMS1117-3.3的负载调整率在25°C时典型3mV、最大15mV，测试负载范围从0至0.8A。",
+      "conditions": "VIN=4.75V；默认TJ=25°C；Notes 2和3适用，低占空比脉冲保持结温恒定，在距封装约1/8英寸的输出引脚处测量。",
+      "parameter": "load_regulation",
+      "quantity": {
+        "unit": "mV",
+        "typ": 3,
+        "max": 15
+      },
+      "classification": "electrical_characteristic",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            3
+          ],
+          "locator": "Load Regulation, AMS1117-3.3 row and Notes 2, 3",
+          "block_ids": [
+            "p3b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "fixed-load-regulation-temperature-range",
+      "statement": "固定型AMS1117-3.3完整工作温度范围的粗体负载调整率为典型7mV、最大25mV。",
+      "conditions": "VIN=4.75V，0≤IOUT≤0.8A；Notes 2和3适用，包含功耗及恒定结温脉冲测试限制。",
+      "parameter": "load_regulation",
+      "quantity": {
+        "unit": "mV",
+        "typ": 7,
+        "max": 25
+      },
+      "classification": "electrical_characteristic",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            3
+          ],
+          "locator": "Load Regulation, AMS1117-3.3 bold values and Notes 2, 3",
+          "block_ids": [
+            "p3b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    },
+    {
+      "id": "minimum-load-scope-boundary",
+      "statement": "Minimum Load Current行的Device列为AMS1117，给出典型5mA、最大10mA，条件为VIN-VOUT=1.5V；第6页相应曲线明确标为Adjustable Device。Note 5定义最小负载并写明在1.5V至12V压差下，输出电流大于10mA时保证稳压。",
+      "conditions": "记录可调型原文与脚注；不将5mA或10mA登记为AMS1117-3.3固定型的最小负载参数。",
+      "classification": "descriptive",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            3
+          ],
+          "locator": "Minimum Load Current row and Note 5",
+          "block_ids": [
+            "p3b1"
+          ]
+        },
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            6
+          ],
+          "locator": "Minimum Operating Current (Adjustable Device), original page image checked",
+          "block_ids": [
+            "p6b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "unspecified",
+        "note": "数值行与曲线指向可调型；Note 5对固定型的扩展范围未明确，不作为固定型10mA要求。"
+      }
+    },
+    {
+      "id": "quiescent-current",
+      "statement": "固定型静态电流典型5mA、最大11mA。",
+      "conditions": "固定电压版本行明确包含AMS1117-3.3；VIN-VOUT=1.5V；默认IOUT=0mA、TJ=25°C。最大值未以粗体标识，不扩展成全温或5V、100mA下的独立保证。",
+      "parameter": "quiescent_current",
+      "quantity": {
+        "unit": "mA",
+        "typ": 5,
+        "max": 11
+      },
+      "classification": "electrical_characteristic",
+      "evidence": [
+        {
+          "source_id": "ams1117-original",
+          "pages": [
+            3
+          ],
+          "locator": "Quiescent Current row and table header; original image checked",
+          "block_ids": [
+            "p3b1"
+          ]
+        }
+      ],
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "AMS1117-3.3"
+        ]
+      }
+    }
+  ]
+}

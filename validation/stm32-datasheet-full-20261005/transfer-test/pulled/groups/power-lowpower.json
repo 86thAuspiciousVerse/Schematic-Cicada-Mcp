@@ -1,0 +1,855 @@
+{
+  "application_notes": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "typical_application",
+      "conditions": "系列图画5组VDD；LQFP48实际3组，不能虚构VDD4/5；后文Figure40确认无独立VREF封装",
+      "evidence": [
+        {
+          "block_ids": [
+            "p36b1"
+          ],
+          "locator": "Figure 14 caution",
+          "pages": [
+            36
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "decoupling",
+      "statement": "Figure 14在每个VDD/VSS电源对画100 nF并联去耦，加1个4.7 µF且必须接VDD3（C8T6 48脚）；VDDA对VSSA画10 nF+1 µF，VDDA取VDD。",
+      "strength": "example"
+    }
+  ],
+  "device_id": "st-stm32f103-ds5319-rev18",
+  "facts": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "无ADC时VDDA为2.0–3.6 V，不能因不采样而不接模拟电源",
+      "evidence": [
+        {
+          "locator": "§2.3.9",
+          "pages": [
+            15
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "rails",
+      "statement": "VDD供I/O和内部稳压器，2.0–3.6 V；VDDA/VSSA供ADC、复位、RC和PLL，必须分别连接VDD/VSS，使用ADC时VDDA至少2.4 V。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "备份域10个16位寄存器共20字节",
+      "evidence": [
+        {
+          "locator": "§2.3.9/14",
+          "pages": [
+            15,
+            17
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "vbat",
+      "statement": "VBAT 1.8–3.6 V在VDD缺失时供RTC、32 kHz外部振荡器和备份寄存器；VDD存在时电源开关取VDD。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "2 V以上正常运行；阈值待Table 11",
+      "evidence": [
+        {
+          "locator": "§2.3.10",
+          "pages": [
+            15,
+            16
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "supervisor",
+      "statement": "POR/PDR持续启用，低于阈值保持复位；PVD由软件使能，可在VDD/VDDA越过阈值时中断。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "软件模式配置",
+      "evidence": [
+        {
+          "locator": "§2.3.11/12",
+          "pages": [
+            16
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "sleep-stop",
+      "statement": "Sleep只停CPU，外设继续；Stop保留SRAM/寄存器但停1.8 V域时钟及PLL/HSI/HSE，可选主或低功耗稳压器，由EXTI外部线/PVD/RTC alarm/USB wakeup唤醒。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "核心稳压器零耗电不是整片零耗电",
+      "evidence": [
+        {
+          "locator": "§2.3.12",
+          "pages": [
+            16
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "standby",
+      "statement": "Standby关闭稳压器和1.8 V域，SRAM/寄存器丢失（备份域和Standby电路除外）；NRST、IWDG reset、WKUP上升沿或RTC alarm退出。RTC/IWDG及其时钟不因Stop/Standby停止。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "日历需软件；备份保持能力取决于时钟",
+      "evidence": [
+        {
+          "locator": "§2.3.14",
+          "pages": [
+            17
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "rtc",
+      "statement": "RTC为32位计数器、20位预分频，默认32.768 kHz产生1 s；可选LSE、典型40 kHz LSI或HSE/128，alarm/周期中断和512 Hz校准输出。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "Table 9 note 2，不是放宽各自工作范围",
+      "evidence": [
+        {
+          "locator": "Table 9",
+          "pages": [
+            38
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "same-source",
+      "statement": "推荐VDD与VDDA同源；启动和运行允许两者最大差300 mV，正常要求同电位。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "recommended_operation",
+      "conditions": "Table 9温度条件；μs/V是每伏耗时，不应误写成V/μs",
+      "evidence": [
+        {
+          "block_ids": [
+            "p39b2"
+          ],
+          "locator": "Table 10",
+          "pages": [
+            39
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "ramp",
+      "statement": "VDD上升速率时间0至无穷 μs/V，下降20至无穷 μs/V。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "下降沿；Table9条件；下限1.8V行为由设计规定",
+      "evidence": [
+        {
+          "block_ids": [
+            "p39b5"
+          ],
+          "locator": "Table 11",
+          "pages": [
+            39
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "por-fall",
+      "quantity": {
+        "max": 1.96,
+        "min": 1.8,
+        "typ": 1.88,
+        "unit": "V"
+      },
+      "statement": "POR/PDR阈值。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "上升沿；Table9条件；下限1.8V行为由设计规定",
+      "evidence": [
+        {
+          "block_ids": [
+            "p39b5"
+          ],
+          "locator": "Table 11",
+          "pages": [
+            39
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "por-rise",
+      "quantity": {
+        "max": 2,
+        "min": 1.84,
+        "typ": 1.92,
+        "unit": "V"
+      },
+      "statement": "POR/PDR阈值。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "按设计规定，非量产测试",
+      "evidence": [
+        {
+          "block_ids": [
+            "p39b5"
+          ],
+          "locator": "Table 11",
+          "pages": [
+            39
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "reset-delay",
+      "quantity": {
+        "max": 4.5,
+        "min": 1,
+        "typ": 2.5,
+        "unit": "ms"
+      },
+      "statement": "内部复位延时。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "各档min/typ/max及边沿须查Table11，不将典型档值作为保证阈值",
+      "evidence": [
+        {
+          "locator": "Table 11",
+          "pages": [
+            39
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "pvd-levels",
+      "statement": "PVD有PLS[2:0]八档，具有不同上升/下降阈值及典型100 mV迟滞。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "程序位置、温度、电压、外设和翻转率都影响电流；不能混用typ/max测量条件",
+      "evidence": [
+        {
+          "locator": "§5.3.5",
+          "pages": [
+            40,
+            46
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "current-basis",
+      "statement": "运行电流用等效Dhrystone2.1简化代码，I/O静态输入无负载，预取ON；最大值外设启用时PCLK1=HCLK/2、PCLK2=HCLK，典型值启用时PCLK1=HCLK/4、PCLK2=HCLK/2、ADCCLK=PCLK2/4。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "72MHz、85°C、8MHz外部时钟、PLL ON、全部外设启用；表征非量产测试；Table9条件，I/O无负载",
+      "evidence": [
+        {
+          "locator": "Table 13",
+          "pages": [
+            41
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "run-flash-max",
+      "quantity": {
+        "max": 50,
+        "unit": "mA"
+      },
+      "statement": "Flash运行电流上限"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "72MHz、85°C、8MHz外部时钟、PLL ON、全部外设禁用；表征非量产测试；Table9条件，I/O无负载",
+      "evidence": [
+        {
+          "locator": "Table 13",
+          "pages": [
+            41
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "run-flash-off",
+      "quantity": {
+        "max": 32.8,
+        "unit": "mA"
+      },
+      "statement": "Flash运行电流上限"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "72MHz、85°C、全部外设启用；基于表征，在VDDmax/fHCLKmax量产测试；Table9条件，I/O无负载",
+      "evidence": [
+        {
+          "locator": "Table 14",
+          "pages": [
+            41
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "run-ram-max",
+      "quantity": {
+        "max": 48,
+        "unit": "mA"
+      },
+      "statement": "RAM运行电流上限"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "72MHz、85°C、全部外设启用；在VDDmax/fHCLKmax量产测试；Table9条件，I/O无负载",
+      "evidence": [
+        {
+          "locator": "Table 15",
+          "pages": [
+            43
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "sleep-max",
+      "quantity": {
+        "max": 30,
+        "unit": "mA"
+      },
+      "statement": "Sleep电流上限"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Stop主稳压器，所有RC/HSE关闭、无IWDG；25°C/3.3V，典型值",
+      "evidence": [
+        {
+          "block_ids": [
+            "p44b0"
+          ],
+          "locator": "Table 16",
+          "pages": [
+            44
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "stop-mr-typ",
+      "quantity": {
+        "typ": 24,
+        "unit": "µA"
+      },
+      "statement": "该模式电源电流。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Stop主稳压器，所有RC/HSE关闭、无IWDG；85°C，Table9电源条件，最大值；VBAT最大值基于表征",
+      "evidence": [
+        {
+          "block_ids": [
+            "p44b0"
+          ],
+          "locator": "Table 16",
+          "pages": [
+            44
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "stop-mr-max",
+      "quantity": {
+        "max": 200,
+        "unit": "µA"
+      },
+      "statement": "该模式电源电流。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Stop低功耗稳压器，所有RC/HSE关闭、无IWDG；25°C/3.3V，典型值",
+      "evidence": [
+        {
+          "block_ids": [
+            "p44b0"
+          ],
+          "locator": "Table 16",
+          "pages": [
+            44
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "stop-lpr-typ",
+      "quantity": {
+        "typ": 14,
+        "unit": "µA"
+      },
+      "statement": "该模式电源电流。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Stop低功耗稳压器，所有RC/HSE关闭、无IWDG；85°C，Table9电源条件，最大值；VBAT最大值基于表征",
+      "evidence": [
+        {
+          "block_ids": [
+            "p44b0"
+          ],
+          "locator": "Table 16",
+          "pages": [
+            44
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "stop-lpr-max",
+      "quantity": {
+        "max": 180,
+        "unit": "µA"
+      },
+      "statement": "该模式电源电流。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Standby，LSI/IWDG/LSE/RTC关闭；25°C/3.3V，典型值",
+      "evidence": [
+        {
+          "block_ids": [
+            "p44b0"
+          ],
+          "locator": "Table 16",
+          "pages": [
+            44
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "standby-off-typ",
+      "quantity": {
+        "typ": 2,
+        "unit": "µA"
+      },
+      "statement": "该模式电源电流。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Standby，LSI/IWDG/LSE/RTC关闭；85°C，Table9电源条件，最大值；VBAT最大值基于表征",
+      "evidence": [
+        {
+          "block_ids": [
+            "p44b0"
+          ],
+          "locator": "Table 16",
+          "pages": [
+            44
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "standby-off-max",
+      "quantity": {
+        "max": 4,
+        "unit": "µA"
+      },
+      "statement": "该模式电源电流。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "备份域，LSE和RTC启用；25°C/3.3V，典型值",
+      "evidence": [
+        {
+          "block_ids": [
+            "p44b0"
+          ],
+          "locator": "Table 16",
+          "pages": [
+            44
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "vbat-current-typ",
+      "quantity": {
+        "typ": 1.4,
+        "unit": "µA"
+      },
+      "statement": "该模式电源电流。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "备份域，LSE和RTC启用；85°C，Table9电源条件，最大值；VBAT最大值基于表征",
+      "evidence": [
+        {
+          "block_ids": [
+            "p44b0"
+          ],
+          "locator": "Table 16",
+          "pages": [
+            44
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "vbat-current-max",
+      "quantity": {
+        "max": 1.9,
+        "unit": "µA"
+      },
+      "statement": "该模式电源电流。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Flash运行72MHz、所有外设启用；25°C/3.3V，8MHz外部时钟及PLL，使用上述典型总线条件；每ADC另加0.8mA模拟部分（ADON=1）",
+      "evidence": [
+        {
+          "locator": "Table 17",
+          "pages": [
+            47
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "run-typ",
+      "quantity": {
+        "typ": 36,
+        "unit": "mA"
+      },
+      "statement": "典型电源电流。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "Sleep72MHz、所有外设启用；25°C/3.3V，8MHz外部时钟及PLL，使用上述典型总线条件；每ADC另加0.8mA模拟部分（ADON=1）",
+      "evidence": [
+        {
+          "locator": "Table 18",
+          "pages": [
+            48
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "sleep-typ",
+      "quantity": {
+        "typ": 14.4,
+        "unit": "mA"
+      },
+      "statement": "典型电源电流。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "ADC表测HCLK56MHz/APB1=HCLK/2/APB2=HCLK/ADCCLK=APB2/4，ADON时每ADC另加0.65mA，不能与Table17/18的0.8mA条件混同",
+      "evidence": [
+        {
+          "block_ids": [
+            "p49b8"
+          ],
+          "locator": "Table 19 and notes",
+          "pages": [
+            49,
+            50
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "peripheral-current",
+      "statement": "Table19列各外设时钟增量µA/MHz，通过仅一个外设启用与全部关闭差值测量；BusMatrix在CPU或DMA至少一个master启用时自动激活。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "已看图但不从曲线生成插值或保证值；不得以图的105°C样点把后缀6无条件当后缀7",
+      "evidence": [
+        {
+          "block_ids": [
+            "p42b0",
+            "p42b1",
+            "p44b1",
+            "p45b0",
+            "p45b1",
+            "p46b0"
+          ],
+          "locator": "Figures 16–21",
+          "pages": [
+            42,
+            44,
+            45,
+            46
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "current-curves",
+      "statement": "Figure16–21为温度/频率/电压对运行、VBAT、Stop和Standby电流的典型曲线；漏电随温度显著变化。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "从事件到首条用户指令，8MHz HSI测量；Stop/Standby以RC唤醒，Sleep沿用原时钟；典型非最大",
+      "evidence": [
+        {
+          "block_ids": [
+            "p56b0"
+          ],
+          "locator": "Table26",
+          "pages": [
+            55,
+            56
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "wakeup",
+      "statement": "低功耗唤醒典型：Sleep1.8µs、Stop主稳压器3.6µs/低功耗5.4µs、Standby50µs。"
+    }
+  ],
+  "gaps": [
+    "未复制Table13–19各频率和105°C行；具体工作点须回看对应表，不能由代表值外推。",
+    "当前Rev18未给出本包可直接抽取的不用VBAT时接法；不得将未给出处理解释成可悬空。"
+  ],
+  "group_id": "power-lowpower",
+  "related_groups": [],
+  "requirements": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "LQFP48 VDD=24/36/48，VSS=23/35/47，VDDA=9，VSSA=8",
+      "evidence": [
+        {
+          "locator": "Table 6/7 note 1; Figure 8",
+          "pages": [
+            26,
+            37
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "all-rails",
+      "statement": "所有VDD/VDDA与VSS/VSSA引脚必须始终接外部电源/地并处于允许范围。",
+      "strength": "mandatory"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "Figure39独立VREF网络不适用于LQFP48；与Figure14供电图共同理解",
+      "evidence": [
+        {
+          "block_ids": [
+            "p77b6",
+            "p78b0"
+          ],
+          "locator": "General PCB guidelines; Figures39/40",
+          "pages": [
+            77,
+            78
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "analog-decoupling",
+      "statement": "模拟电源去耦按Figure39/40实施；C8T6采用内部参考与VDDA相连的Figure40关系，VDDA（9脚）与VSSA（8脚）之间并联1µF及10nF，10nF应优质陶瓷并靠近芯片。",
+      "strength": "mandatory"
+    }
+  ],
+  "schema_version": "0.2-draft",
+  "summary": "电源连接、复位监控及Sleep/Stop/Standby数据保持。",
+  "title": "电源、备份域与低功耗"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1-draft",
+  "task_id": "synthetic-schema-example",
+  "request_summary": "结构示例：外部供电经电源模块供给控制模块；没有真实器件选型或参数。",
+  "requirements": [
+    {"id": "req-power", "statement": "外部电源供给控制模块。", "basis": "user_required", "conditions": "本次示例范围", "source_ids": ["src-user"]}
+  ],
+  "blocks": [
+    {
+      "id": "blk-power", "name": "电源模块", "purpose": "为控制模块提供所需供电。", "state": "included",
+      "requirement_ids": ["req-power"], "part_ids": ["part-supply"],
+      "ports": [{"id": "out", "name": "供电输出", "role": "供电接口"}],
+      "design_rules": [{"id": "rule-supply", "statement": "供电能力应覆盖控制模块的工作需求。", "basis": "recommendation", "conditions": "待确定控制模块与负载后核对", "source_ids": ["src-reasoning"]}]
+    },
+    {
+      "id": "blk-control", "name": "控制模块", "purpose": "执行用户要求的控制功能。", "state": "included",
+      "requirement_ids": ["req-power"], "part_ids": [],
+      "ports": [{"id": "in", "name": "供电输入", "role": "供电接口"}], "design_rules": []
+    }
+  ],
+  "relations": [
+    {"id": "rel-power", "from": {"block_id": "blk-power", "port_id": "out"}, "to": {"block_id": "blk-control", "port_id": "in"}, "kind": "供电", "direction": "from_to", "statement": "电源模块向控制模块提供供电；不表示已连线。", "basis": "recommendation", "conditions": "具体电压与器件待确定", "source_ids": ["src-reasoning"]}
+  ],
+  "parts": [
+    {"id": "part-supply", "role": "电源转换器件", "manufacturer": null, "part_number": null, "package": null, "state": "unresolved", "rationale": "需要依据输入与负载选择器件，尚未作具体选择。", "source_ids": ["src-reasoning"]}
+  ],
+  "research_needs": [
+    {"id": "need-power", "part_id": "part-supply", "block_ids": ["blk-power"], "questions": ["选型后确认工作条件和必要外围。"], "reason": "main 先查已有知识，缺项才安排原文阅读。"}
+  ],
+  "sources": [
+    {"id": "src-user", "kind": "user_input", "title": "合成示例的输入", "locator": null, "note": "仅作格式演示，不是实际用户项目。"},
+    {"id": "src-reasoning", "kind": "inference", "title": "合成示例的功能推导", "locator": null, "note": "没有声称查阅实际资料，不用于真实电路验证。"}
+  ],
+  "gaps": [
+    {"id": "gap-supply", "question": "输入电源与控制模块供电需求是什么？", "blocking": true, "requirement_ids": ["req-power"], "block_ids": ["blk-power", "blk-control"], "part_ids": ["part-supply"]}
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cicada circuit knowledge map candidate 0.1-draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "request_summary", "requirements", "blocks", "relations", "parts", "research_needs", "sources", "gaps"],
+  "properties": {
+    "schema_version": {"const": "0.1-draft"},
+    "task_id": {"$ref": "#/$defs/text"},
+    "request_summary": {"$ref": "#/$defs/text"},
+    "requirements": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}},
+    "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}},
+    "parts": {"type": "array", "items": {"$ref": "#/$defs/part"}},
+    "research_needs": {"type": "array", "items": {"$ref": "#/$defs/researchNeed"}},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "gaps": {"type": "array", "items": {"$ref": "#/$defs/gap"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "nullableText": {"oneOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "basis": {"enum": ["user_required", "user_preferred", "recommendation", "assumption"]},
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "statement", "basis", "conditions", "source_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "statement": {"$ref": "#/$defs/text"},
+        "basis": {"$ref": "#/$defs/basis"},
+        "conditions": {"$ref": "#/$defs/text"},
+        "source_ids": {"allOf": [{"$ref": "#/$defs/ids"}, {"minItems": 1}]}
+      }
+    },
+    "block": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "purpose", "state", "requirement_ids", "part_ids", "ports", "design_rules"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"}, "name": {"$ref": "#/$defs/text"},
+        "purpose": {"$ref": "#/$defs/text"},
+        "state": {"enum": ["included", "optional", "excluded", "unresolved"]},
+        "requirement_ids": {"$ref": "#/$defs/ids"}, "part_ids": {"$ref": "#/$defs/ids"},
+        "ports": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "name", "role"],
+          "properties": {"id": {"$ref": "#/$defs/text"}, "name": {"$ref": "#/$defs/text"}, "role": {"$ref": "#/$defs/text"}}
+        }},
+        "design_rules": {"type": "array", "items": {"$ref": "#/$defs/claim"}}
+      }
+    },
+    "endpoint": {
+      "type": "object", "additionalProperties": false, "required": ["block_id", "port_id"],
+      "properties": {"block_id": {"$ref": "#/$defs/text"}, "port_id": {"$ref": "#/$defs/text"}}
+    },
+    "relation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "from", "to", "kind", "direction", "statement", "basis", "conditions", "source_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"}, "from": {"$ref": "#/$defs/endpoint"}, "to": {"$ref": "#/$defs/endpoint"},
+        "kind": {"$ref": "#/$defs/text"}, "direction": {"enum": ["from_to", "bidirectional", "unspecified"]},
+        "statement": {"$ref": "#/$defs/text"}, "basis": {"$ref": "#/$defs/basis"},
+        "conditions": {"$ref": "#/$defs/text"},
+        "source_ids": {"allOf": [{"$ref": "#/$defs/ids"}, {"minItems": 1}]}
+      }
+    },
+    "part": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "role", "manufacturer", "part_number", "package", "state", "rationale", "source_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"}, "role": {"$ref": "#/$defs/text"},
+        "manufacturer": {"$ref": "#/$defs/nullableText"}, "part_number": {"$ref": "#/$defs/nullableText"},
+        "package": {"$ref": "#/$defs/nullableText"},
+        "state": {"enum": ["user_specified", "proposed", "alternative", "unresolved"]},
+        "alternative_to": {"$ref": "#/$defs/text"},
+        "rationale": {"$ref": "#/$defs/text"},
+        "source_ids": {"allOf": [{"$ref": "#/$defs/ids"}, {"minItems": 1}]}
+      },
+      "allOf": [{"if": {"properties": {"state": {"const": "alternative"}}, "required": ["state"]}, "then": {"required": ["alternative_to"]}, "else": {"not": {"required": ["alternative_to"]}}}]
+    },
+    "researchNeed": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "part_id", "block_ids", "questions", "reason"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"}, "part_id": {"$ref": "#/$defs/nullableText"},
+        "block_ids": {"$ref": "#/$defs/ids"},
+        "questions": {"allOf": [{"$ref": "#/$defs/ids"}, {"minItems": 1}]}, "reason": {"$ref": "#/$defs/text"}
+      }
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "title", "locator", "note"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "kind": {"enum": ["user_input", "document", "web_page", "search_preview", "engineering_practice", "inference"]},
+        "title": {"$ref": "#/$defs/text"}, "locator": {"$ref": "#/$defs/nullableText"}, "note": {"$ref": "#/$defs/text"}
+      }
+    },
+    "gap": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "question", "blocking", "requirement_ids", "block_ids", "part_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"}, "question": {"$ref": "#/$defs/text"}, "blocking": {"type": "boolean"},
+        "requirement_ids": {"$ref": "#/$defs/ids"}, "block_ids": {"$ref": "#/$defs/ids"}, "part_ids": {"$ref": "#/$defs/ids"}
+      }
+    }
+  }
+}

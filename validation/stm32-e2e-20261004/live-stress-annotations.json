@@ -1,0 +1,1407 @@
+{
+  "writes": [
+    {
+      "args": {
+        "id": "stm32-power-test",
+        "title": "受控5V输入与3.3V稳压",
+        "reason": "本次工具压力测试选用有既有局部知识和原生库符号的 AMS1117-3.3，代替未找到库符号的研究候选。输出采用原文给出的22uF固体钽稳定方案；输入10uF为设计初选，不冒充厂商要求。输入输出及回流已按当前网表核对。",
+        "targets": [
+          {
+            "reference": "U2"
+          },
+          {
+            "reference": "C1"
+          },
+          {
+            "reference": "C2"
+          },
+          {
+            "reference": "J1"
+          }
+        ],
+        "dependencies": [
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "U2"
+            },
+            "field": "lib_id"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C1"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C2"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U2",
+              "pin": "3"
+            },
+            "to": {
+              "reference": "J1",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U2",
+              "pin": "2"
+            },
+            "to": {
+              "reference": "C2",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U2",
+              "pin": "1"
+            },
+            "to": {
+              "reference": "C2",
+              "pin": "2"
+            }
+          }
+        ],
+        "sources": [
+          "validation/stm32-e2e-20261004/research/knowledge_map.json:blk_power (candidate not adopted)",
+          "validation/ams1117-e2e-20261002/knowledge-library/bundles/advanced-monolithic-systems-ams1117-3-3/groups/fixed-application-stability.json:solid-tantalum-22uf"
+        ],
+        "conditions": [
+          "受控5V直流输入；本次不是持续负载/热设计或具体电容采购验收。"
+        ],
+        "action": "put",
+        "origin": "design_decision",
+        "context_token": "ba18c599-f0d1-4cd8-af89-07b98bbc3b04"
+      },
+      "result": {
+        "changed": true,
+        "id": "stm32-power-test",
+        "projection": {
+          "content_revision": "f36f9a1cfb00d4c81a70b66987be535b028817af60ea6baa6c7083421e33b92e",
+          "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+          "id": "stm32-power-test",
+          "mismatch_count": 0,
+          "missing_target_count": 0,
+          "origin": "design_decision",
+          "status": "matched",
+          "targets": [
+            {
+              "kind": "component",
+              "symbol_uuid": "9ba18adf-862d-4edc-890a-1fd6ae58f276",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "912f22e6-303d-4afe-808f-14d42989d2bf",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "408c9445-cee3-4d07-ab9d-33ba7becf53d",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "46a1d449-3505-4263-a6dd-a68ca83a0834",
+              "unit": 1
+            }
+          ],
+          "title": "受控5V输入与3.3V稳压"
+        },
+        "schematic_changed": false,
+        "snapshot_id": "6672eab98352af795a755c97c25b693be8191207829c06437d7d5984fdf99d0b"
+      }
+    },
+    {
+      "args": {
+        "id": "stm32-supply-bypass",
+        "title": "全部供电入口、堆叠地与去耦",
+        "reason": "三对数字电源各规划100nF，集中4.7uF接VDD_3；模拟域采用当前datasheet候选Figure14/40的1uF与10nF，而不是照抄其他修订应用说明的100nF。VBAT采用知识图景建议同源3.3V和100nF。原生重叠的23/35/47物理引脚全部保留，均接GND。",
+        "targets": [
+          {
+            "reference": "U1"
+          },
+          {
+            "reference": "C3"
+          },
+          {
+            "reference": "C4"
+          },
+          {
+            "reference": "C5"
+          },
+          {
+            "reference": "C6"
+          },
+          {
+            "reference": "C7"
+          },
+          {
+            "reference": "C8"
+          },
+          {
+            "reference": "C9"
+          }
+        ],
+        "dependencies": [
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "U1"
+            },
+            "field": "lib_id"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C3"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C4"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C5"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C6"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C7"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C8"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C9"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "48"
+            },
+            "to": {
+              "reference": "C6",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "9"
+            },
+            "to": {
+              "reference": "C7",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "8"
+            },
+            "to": {
+              "reference": "C7",
+              "pin": "2"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "23"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "35"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "23"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "47"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "1"
+            },
+            "to": {
+              "reference": "C9",
+              "pin": "1"
+            }
+          }
+        ],
+        "sources": [
+          "validation/stm32-e2e-20261004/research/stm32-knowledge/groups/power.json",
+          "validation/stm32-e2e-20261004/research/knowledge_map.json:rule_backup"
+        ],
+        "conditions": [
+          "仅原理图拓扑；实际去耦物理位置未做PCB；VBAT接法采用已有knowledge建议，局部datasheet候选本身仍有该缺口。"
+        ],
+        "action": "put",
+        "origin": "design_decision",
+        "context_token": "ba18c599-f0d1-4cd8-af89-07b98bbc3b04"
+      },
+      "result": {
+        "changed": true,
+        "id": "stm32-supply-bypass",
+        "projection": {
+          "content_revision": "049acd04a685b8b874145d6c7347f3061a6e7302a160e79e754b210ec13c2db4",
+          "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+          "id": "stm32-supply-bypass",
+          "mismatch_count": 0,
+          "missing_target_count": 0,
+          "origin": "design_decision",
+          "status": "matched",
+          "targets": [
+            {
+              "kind": "component",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "bf1271e5-8855-4488-b766-0824c3454c53",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "e4734c55-054b-44d9-af23-9de2bf3d7e0e",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "69a303fd-c564-4772-97de-7b68ab3300ba",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "f9215a84-34b2-4353-9102-c0adc61cf373",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "055827ba-2726-45b3-8273-ad45f89d016f",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "9f8e45aa-5755-4464-a147-51873179f232",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "6fcd856e-2103-401d-be88-668d1d63a042",
+              "unit": 1
+            }
+          ],
+          "title": "全部供电入口、堆叠地与去耦"
+        },
+        "schematic_changed": false,
+        "snapshot_id": "6672eab98352af795a755c97c25b693be8191207829c06437d7d5984fdf99d0b"
+      }
+    },
+    {
+      "args": {
+        "id": "stm32-reset",
+        "title": "内部上拉、手动及调试复位",
+        "reason": "采用datasheet推荐的NRST到地100nF及常开按键，不把芯片内部上拉误画为必须的外部电阻；同一NRST标签提供调试复位访问。",
+        "targets": [
+          {
+            "reference": "U1",
+            "pin": "7"
+          },
+          {
+            "reference": "C10"
+          },
+          {
+            "reference": "SW1"
+          },
+          {
+            "reference": "J2",
+            "pin": "5"
+          }
+        ],
+        "dependencies": [
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C10"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "SW1"
+            },
+            "field": "lib_id"
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "7"
+            },
+            "to": {
+              "reference": "C10",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "7"
+            },
+            "to": {
+              "reference": "SW1",
+              "pin": "2"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "7"
+            },
+            "to": {
+              "reference": "J2",
+              "pin": "5"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "SW1",
+              "pin": "1"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "23"
+            }
+          }
+        ],
+        "sources": [
+          "validation/stm32-e2e-20261004/research/stm32-knowledge/groups/reset-boot-debug.json:nrst-network"
+        ],
+        "conditions": [
+          "匹配低有效复位驱动；实际调试器电气兼容性尚未验收。"
+        ],
+        "action": "put",
+        "origin": "design_decision",
+        "context_token": "ba18c599-f0d1-4cd8-af89-07b98bbc3b04"
+      },
+      "result": {
+        "changed": true,
+        "id": "stm32-reset",
+        "projection": {
+          "content_revision": "afb08dbba9129dfd7d1849bc08487a5a3c02159f3aa358de297c65b96c4be158",
+          "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+          "id": "stm32-reset",
+          "mismatch_count": 0,
+          "missing_target_count": 0,
+          "origin": "design_decision",
+          "status": "matched",
+          "targets": [
+            {
+              "kind": "pin",
+              "pin": {
+                "number": "7",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              }
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "1ee12fd3-335c-44a5-9d84-695ff8ae1e0d",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "11250020-91ff-4bb5-ba4d-ec899cb9c233",
+              "unit": 1
+            },
+            {
+              "kind": "pin",
+              "pin": {
+                "number": "5",
+                "symbol_uuid": "c6797b45-eebb-424f-af58-c6dc0a094c08",
+                "unit": 1
+              }
+            }
+          ],
+          "title": "内部上拉、手动及调试复位"
+        },
+        "schematic_changed": false,
+        "snapshot_id": "6672eab98352af795a755c97c25b693be8191207829c06437d7d5984fdf99d0b"
+      }
+    },
+    {
+      "args": {
+        "id": "stm32-boot",
+        "title": "固定Flash启动偏置",
+        "reason": "采用knowledge图景的固定Flash启动建议，BOOT0以10k下拉，BOOT1/PB2也以10k下拉；不增加可切换启动开关。阻值为设计初选而非datasheet候选保证值。",
+        "targets": [
+          {
+            "reference": "U1",
+            "pin": "44"
+          },
+          {
+            "reference": "U1",
+            "pin": "20"
+          },
+          {
+            "reference": "R1"
+          },
+          {
+            "reference": "R2"
+          }
+        ],
+        "dependencies": [
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "R1"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "R2"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "44"
+            },
+            "to": {
+              "reference": "R1",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "20"
+            },
+            "to": {
+              "reference": "R2",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "R1",
+              "pin": "2"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "23"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "R2",
+              "pin": "2"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "23"
+            }
+          }
+        ],
+        "sources": [
+          "validation/stm32-e2e-20261004/research/knowledge_map.json:rule_boot_default"
+        ],
+        "conditions": [
+          "本次固定启动；datasheet局部候选缺少启动真值表，采用knowledge的AN2586依据，未重新通读参考手册。"
+        ],
+        "action": "put",
+        "origin": "design_decision",
+        "context_token": "ba18c599-f0d1-4cd8-af89-07b98bbc3b04"
+      },
+      "result": {
+        "changed": true,
+        "id": "stm32-boot",
+        "projection": {
+          "content_revision": "893603bdc962ed524f0bc6d809f45193a8949f3858d9870adc86cd2fea65114c",
+          "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+          "id": "stm32-boot",
+          "mismatch_count": 0,
+          "missing_target_count": 0,
+          "origin": "design_decision",
+          "status": "matched",
+          "targets": [
+            {
+              "kind": "pin",
+              "pin": {
+                "number": "44",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              }
+            },
+            {
+              "kind": "pin",
+              "pin": {
+                "number": "20",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              }
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "4ada36e6-3a7d-440f-ba6f-b5317762594d",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "9a3c7edc-7560-4ecf-bad3-f7855f4ba764",
+              "unit": 1
+            }
+          ],
+          "title": "固定Flash启动偏置"
+        },
+        "schematic_changed": false,
+        "snapshot_id": "6672eab98352af795a755c97c25b693be8191207829c06437d7d5984fdf99d0b"
+      }
+    },
+    {
+      "args": {
+        "id": "stm32-swd",
+        "title": "五针自定义SWD测试接口",
+        "reason": "本次定义J2为1=VTREF、2=SWDIO、3=SWCLK、4=GND、5=NRST。VTREF是板上3.3V电平参考，不默认为调试器供电输入；不是宣称某种标准连接器脚序。",
+        "targets": [
+          {
+            "reference": "J2"
+          },
+          {
+            "reference": "U1",
+            "pin": "34"
+          },
+          {
+            "reference": "U1",
+            "pin": "37"
+          }
+        ],
+        "dependencies": [
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "J2"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "J2",
+              "pin": "1"
+            },
+            "to": {
+              "reference": "U2",
+              "pin": "2"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "J2",
+              "pin": "2"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "34"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "J2",
+              "pin": "3"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "37"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "J2",
+              "pin": "4"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "23"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "J2",
+              "pin": "5"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "7"
+            }
+          }
+        ],
+        "sources": [
+          "validation/stm32-e2e-20261004/research/stm32-knowledge/groups/identity-pins.json",
+          "validation/stm32-e2e-20261004/research/knowledge_map.json:blk_debug"
+        ],
+        "conditions": [
+          "使用线缆须按本自定义脚序接线，不直接插接未知标准调试口。"
+        ],
+        "action": "put",
+        "origin": "design_decision",
+        "context_token": "ba18c599-f0d1-4cd8-af89-07b98bbc3b04"
+      },
+      "result": {
+        "changed": true,
+        "id": "stm32-swd",
+        "projection": {
+          "content_revision": "89dd9e737b821ccf8d95c7f48a40136e7b0fcca63df14bb45cd8f5831898ffc2",
+          "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+          "id": "stm32-swd",
+          "mismatch_count": 0,
+          "missing_target_count": 0,
+          "origin": "design_decision",
+          "status": "matched",
+          "targets": [
+            {
+              "kind": "component",
+              "symbol_uuid": "c6797b45-eebb-424f-af58-c6dc0a094c08",
+              "unit": 1
+            },
+            {
+              "kind": "pin",
+              "pin": {
+                "number": "34",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              }
+            },
+            {
+              "kind": "pin",
+              "pin": {
+                "number": "37",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              }
+            }
+          ],
+          "title": "五针自定义SWD测试接口"
+        },
+        "schematic_changed": false,
+        "snapshot_id": "6672eab98352af795a755c97c25b693be8191207829c06437d7d5984fdf99d0b"
+      }
+    },
+    {
+      "args": {
+        "id": "stm32-hse-provisional",
+        "title": "HSE拓扑与未定参数",
+        "reason": "原理图保留晶体两端负载电容及OSC_OUT串联REXT位置。8MHz晶体具体料号尚未确定，22pF和0R明确是压力测试初值，不能代表启动裕量、驱动功率或精度已验证。",
+        "targets": [
+          {
+            "reference": "Y1"
+          },
+          {
+            "reference": "C11"
+          },
+          {
+            "reference": "C12"
+          },
+          {
+            "reference": "R3"
+          },
+          {
+            "reference": "U1",
+            "pin": "5"
+          },
+          {
+            "reference": "U1",
+            "pin": "6"
+          }
+        ],
+        "dependencies": [
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "Y1"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C11"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "C12"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "component_field",
+            "target": {
+              "reference": "R3"
+            },
+            "field": "value"
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "5"
+            },
+            "to": {
+              "reference": "Y1",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "Y1",
+              "pin": "1"
+            },
+            "to": {
+              "reference": "C11",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "Y1",
+              "pin": "2"
+            },
+            "to": {
+              "reference": "C12",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "Y1",
+              "pin": "2"
+            },
+            "to": {
+              "reference": "R3",
+              "pin": "1"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "U1",
+              "pin": "6"
+            },
+            "to": {
+              "reference": "R3",
+              "pin": "2"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "C11",
+              "pin": "2"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "23"
+            }
+          },
+          {
+            "kind": "connected",
+            "from": {
+              "reference": "C12",
+              "pin": "2"
+            },
+            "to": {
+              "reference": "U1",
+              "pin": "23"
+            }
+          }
+        ],
+        "sources": [
+          "validation/stm32-e2e-20261004/research/stm32-knowledge/groups/hse.json:hse-endpoints",
+          "validation/stm32-e2e-20261004/research/knowledge_map.json:gap_crystal"
+        ],
+        "conditions": [
+          "具体晶体CL/ESR/驱动等级、寄生与REXT需要核对；本次不作制造或上电验收。"
+        ],
+        "action": "put",
+        "origin": "design_decision",
+        "context_token": "ba18c599-f0d1-4cd8-af89-07b98bbc3b04"
+      },
+      "result": {
+        "changed": true,
+        "id": "stm32-hse-provisional",
+        "projection": {
+          "content_revision": "f9df9604e621b2221e4ebec335369d326ea79f1998955d28343787f1179349de",
+          "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+          "id": "stm32-hse-provisional",
+          "mismatch_count": 0,
+          "missing_target_count": 0,
+          "origin": "design_decision",
+          "status": "matched",
+          "targets": [
+            {
+              "kind": "component",
+              "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9",
+              "unit": 1
+            },
+            {
+              "kind": "component",
+              "symbol_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11",
+              "unit": 1
+            },
+            {
+              "kind": "pin",
+              "pin": {
+                "number": "5",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              }
+            },
+            {
+              "kind": "pin",
+              "pin": {
+                "number": "6",
+                "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+                "unit": 1
+              }
+            }
+          ],
+          "title": "HSE拓扑与未定参数"
+        },
+        "schematic_changed": false,
+        "snapshot_id": "6672eab98352af795a755c97c25b693be8191207829c06437d7d5984fdf99d0b"
+      }
+    }
+  ],
+  "readback": {
+    "annotation": {
+      "conditions": [
+        "具体晶体CL/ESR/驱动等级、寄生与REXT需要核对；本次不作制造或上电验收。"
+      ],
+      "id": "stm32-hse-provisional",
+      "origin": "design_decision",
+      "reason": "原理图保留晶体两端负载电容及OSC_OUT串联REXT位置。8MHz晶体具体料号尚未确定，22pF和0R明确是压力测试初值，不能代表启动裕量、驱动功率或精度已验证。",
+      "sources": [
+        "validation/stm32-e2e-20261004/research/stm32-knowledge/groups/hse.json:hse-endpoints",
+        "validation/stm32-e2e-20261004/research/knowledge_map.json:gap_crystal"
+      ],
+      "targets": [
+        {
+          "kind": "component",
+          "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+          "unit": 1
+        },
+        {
+          "kind": "component",
+          "symbol_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d",
+          "unit": 1
+        },
+        {
+          "kind": "component",
+          "symbol_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9",
+          "unit": 1
+        },
+        {
+          "kind": "component",
+          "symbol_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11",
+          "unit": 1
+        },
+        {
+          "kind": "pin",
+          "pin": {
+            "number": "5",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          }
+        },
+        {
+          "kind": "pin",
+          "pin": {
+            "number": "6",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          }
+        }
+      ],
+      "title": "HSE拓扑与未定参数",
+      "watches": [
+        {
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+              "unit": 1
+            }
+          },
+          "expected": "8MHz (part TBD)"
+        },
+        {
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d",
+              "unit": 1
+            }
+          },
+          "expected": "22p (provisional)"
+        },
+        {
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9",
+              "unit": 1
+            }
+          },
+          "expected": "22p (provisional)"
+        },
+        {
+          "dependency": {
+            "field": "value",
+            "kind": "component_field",
+            "target": {
+              "kind": "component",
+              "symbol_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11",
+              "unit": 1
+            }
+          },
+          "expected": "0R (provisional)"
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "5",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+              "unit": 1
+            }
+          },
+          "expected": true
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "1",
+              "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d",
+              "unit": 1
+            }
+          },
+          "expected": true
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9",
+              "unit": 1
+            }
+          },
+          "expected": true
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "1",
+              "symbol_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11",
+              "unit": 1
+            }
+          },
+          "expected": true
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "6",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "2",
+              "symbol_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11",
+              "unit": 1
+            }
+          },
+          "expected": true
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "23",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          },
+          "expected": true
+        },
+        {
+          "dependency": {
+            "from": {
+              "number": "2",
+              "symbol_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9",
+              "unit": 1
+            },
+            "kind": "connected",
+            "to": {
+              "number": "23",
+              "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+              "unit": 1
+            }
+          },
+          "expected": true
+        }
+      ]
+    },
+    "dependency_observations": [
+      {
+        "current": "8MHz (part TBD)",
+        "dependency": {
+          "field": "value",
+          "kind": "component_field",
+          "target": {
+            "kind": "component",
+            "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+            "unit": 1
+          }
+        },
+        "expected": "8MHz (part TBD)",
+        "resolved": true
+      },
+      {
+        "current": "22p (provisional)",
+        "dependency": {
+          "field": "value",
+          "kind": "component_field",
+          "target": {
+            "kind": "component",
+            "symbol_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d",
+            "unit": 1
+          }
+        },
+        "expected": "22p (provisional)",
+        "resolved": true
+      },
+      {
+        "current": "22p (provisional)",
+        "dependency": {
+          "field": "value",
+          "kind": "component_field",
+          "target": {
+            "kind": "component",
+            "symbol_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9",
+            "unit": 1
+          }
+        },
+        "expected": "22p (provisional)",
+        "resolved": true
+      },
+      {
+        "current": "0R (provisional)",
+        "dependency": {
+          "field": "value",
+          "kind": "component_field",
+          "target": {
+            "kind": "component",
+            "symbol_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11",
+            "unit": 1
+          }
+        },
+        "expected": "0R (provisional)",
+        "resolved": true
+      },
+      {
+        "current": true,
+        "dependency": {
+          "from": {
+            "number": "5",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "1",
+            "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+            "unit": 1
+          }
+        },
+        "expected": true,
+        "resolved": true
+      },
+      {
+        "current": true,
+        "dependency": {
+          "from": {
+            "number": "1",
+            "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "1",
+            "symbol_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d",
+            "unit": 1
+          }
+        },
+        "expected": true,
+        "resolved": true
+      },
+      {
+        "current": true,
+        "dependency": {
+          "from": {
+            "number": "2",
+            "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "1",
+            "symbol_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9",
+            "unit": 1
+          }
+        },
+        "expected": true,
+        "resolved": true
+      },
+      {
+        "current": true,
+        "dependency": {
+          "from": {
+            "number": "2",
+            "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "1",
+            "symbol_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11",
+            "unit": 1
+          }
+        },
+        "expected": true,
+        "resolved": true
+      },
+      {
+        "current": true,
+        "dependency": {
+          "from": {
+            "number": "6",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "2",
+            "symbol_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11",
+            "unit": 1
+          }
+        },
+        "expected": true,
+        "resolved": true
+      },
+      {
+        "current": true,
+        "dependency": {
+          "from": {
+            "number": "2",
+            "symbol_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "23",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          }
+        },
+        "expected": true,
+        "resolved": true
+      },
+      {
+        "current": true,
+        "dependency": {
+          "from": {
+            "number": "2",
+            "symbol_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9",
+            "unit": 1
+          },
+          "kind": "connected",
+          "to": {
+            "number": "23",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          }
+        },
+        "expected": true,
+        "resolved": true
+      }
+    ],
+    "projection": {
+      "content_revision": "f9df9604e621b2221e4ebec335369d326ea79f1998955d28343787f1179349de",
+      "dependency_revision": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+      "id": "stm32-hse-provisional",
+      "mismatch_count": 0,
+      "missing_target_count": 0,
+      "origin": "design_decision",
+      "status": "matched",
+      "targets": [
+        {
+          "kind": "component",
+          "symbol_uuid": "7a8071f3-3d9c-40b6-b757-090abdf95513",
+          "unit": 1
+        },
+        {
+          "kind": "component",
+          "symbol_uuid": "1b6a3c02-4868-432d-bb8a-e761f6de006d",
+          "unit": 1
+        },
+        {
+          "kind": "component",
+          "symbol_uuid": "cb395bc3-f8df-4f8e-96ef-11e29306fab9",
+          "unit": 1
+        },
+        {
+          "kind": "component",
+          "symbol_uuid": "f57c63d2-e852-4bd0-b115-3476ddb8ee11",
+          "unit": 1
+        },
+        {
+          "kind": "pin",
+          "pin": {
+            "number": "5",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          }
+        },
+        {
+          "kind": "pin",
+          "pin": {
+            "number": "6",
+            "symbol_uuid": "60f162f6-7a1e-49c4-b43c-e42d79a71e75",
+            "unit": 1
+          }
+        }
+      ],
+      "title": "HSE拓扑与未定参数"
+    },
+    "snapshot_id": "6672eab98352af795a755c97c25b693be8191207829c06437d7d5984fdf99d0b"
+  }
+}

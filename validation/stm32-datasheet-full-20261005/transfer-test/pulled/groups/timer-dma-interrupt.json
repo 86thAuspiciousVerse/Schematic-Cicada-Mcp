@@ -1,0 +1,165 @@
+{
+  "device_id": "st-stm32f103-ds5319-rev18",
+  "facts": [
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "目标37 GPIO；系列80不是目标数量",
+      "evidence": [
+        {
+          "locator": "§2.3.6",
+          "pages": [
+            15
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "exti",
+      "statement": "EXTI有19条边沿检测线，可独立配置上升/下降/双沿及屏蔽；GPIO映射16条外部线，pending寄存器保存请求。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "通道请求映射需参考手册",
+      "evidence": [
+        {
+          "locator": "§2.3.13",
+          "pages": [
+            17
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "dma",
+      "statement": "7通道DMA支持memory-memory、peripheral-memory和memory-peripheral，循环缓冲、硬件请求/软件触发及源目的独立尺寸；支持SPI/I2C/USART/TIM/ADC。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "实际引出取决于封装和复用",
+      "evidence": [
+        {
+          "block_ids": [
+            "p17b10"
+          ],
+          "locator": "Table 4; §2.3.15",
+          "pages": [
+            17,
+            18
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "tim",
+      "statement": "TIM1和TIM2/3/4均16位、上下/双向计数、1–65536整数预分频、4捕获比较通道和DMA；仅TIM1有互补PWM、可编程死区及紧急停止。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "TIM1调试禁用PWM不构成外部功率级安全承诺",
+      "evidence": [
+        {
+          "locator": "§2.3.15",
+          "pages": [
+            18
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "tim-link",
+      "statement": "TIM可同步/事件链接、输入捕获/输出比较/边沿或中心PWM/单脉冲；通用TIM处理增量编码器及1–3 Hall数字信号。调试可冻结。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "二者可调试冻结；周期考虑LSI容差",
+      "evidence": [
+        {
+          "locator": "§2.3.15",
+          "pages": [
+            18
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "watchdogs",
+      "statement": "IWDG为12位向下计数和8位预分频，独立典型40 kHz RC，在Stop/Standby运行，option bytes选择硬/软件；WWDG是主时钟驱动7位向下计数器，有早期告警。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "descriptive",
+      "conditions": "OS或普通计数用途",
+      "evidence": [
+        {
+          "locator": "§2.3.15",
+          "pages": [
+            19
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "systick",
+      "statement": "SysTick为24位向下计数、自动重载、零点可屏蔽中断和可选时钟。"
+    },
+    {
+      "applicability": {
+        "scope": "variants",
+        "variant_ids": [
+          "STM32F103C8T6"
+        ]
+      },
+      "classification": "electrical_characteristic",
+      "conditions": "设计规定非量产测试；总线定时器倍频关系见clock-boot-debug",
+      "evidence": [
+        {
+          "block_ids": [
+            "p67b4"
+          ],
+          "locator": "Table39",
+          "pages": [
+            67
+          ],
+          "source_id": "ds5319-rev18"
+        }
+      ],
+      "id": "tim-electrical",
+      "statement": "TIM1–4最小分辨1个TIMCLK周期（72MHz时13.9ns）；外部CH1–CH4时钟最高TIMCLK/2（72MHz时36MHz）；16位预分频后计数周期1–65536 TIMCLK、最长计数65536×65536 TIMCLK（72MHz时59.6s）。"
+    }
+  ],
+  "gaps": [],
+  "group_id": "timer-dma-interrupt",
+  "related_groups": [],
+  "schema_version": "0.2-draft",
+  "summary": "捕获/PWM/编码器、互补死区、看门狗及传输触发。",
+  "title": "定时器、看门狗、DMA与事件"
+}

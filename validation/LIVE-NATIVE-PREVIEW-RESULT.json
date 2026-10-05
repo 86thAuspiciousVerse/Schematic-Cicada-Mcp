@@ -1,0 +1,28 @@
+{
+  "consistency": "non_atomic_bracketed_item_topology_snapshot",
+  "editor_pixels": false,
+  "height_px": 156,
+  "not_pinned_by_token": [
+    "page settings",
+    "theme/fonts/project text variables"
+  ],
+  "page_export": "A4 scaled, 300 dpi; drawing sheet omitted; ink bounds cropped; white ground",
+  "schematic_uuid": "7d864466-1bad-4ebf-aa05-24c31efedfff",
+  "selection_highlight": false,
+  "snapshot_id": "a169716108545c28eec08e28b15bb9b07a99d75b6ebb77af82d15cc8b70645a7",
+  "source": "live_native_plot",
+  "transient_ABA_changes_not_detectable": true,
+  "variant": "default",
+  "width_px": 577,
+  "disk_hash": "1945169123c585909b362b5440cfe4c4cfb919a09d572270e758586c61d13d1d",
+  "minimized_before": true,
+  "minimized_after": true,
+  "image_sha256": "84707d1bb5084df7f222e2ef8d5bc59051cba4f9cbf9f885d8afebd0966de2cd",
+  "live_components": [
+    "R2"
+  ],
+  "unknown_token_refused": true,
+  "selection_preserved": true,
+  "snapshot_preserved": true,
+  "disk_preserved": true
+}
